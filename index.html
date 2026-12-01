@@ -448,10 +448,15 @@ const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+Stri
 const kind=s=>s.length>10?"ev":P(s).getDay()===0?"sun":"wed";
 const fmt=(s,l)=>{const d=P(s);return (l?DOW[d.getDay()]+" ":"")+d.getDate()+" "+MON[d.getMonth()]};
 const fmtLong=s=>{const d=P(s);return DOWL[d.getDay()]+" "+d.getDate()+" "+MONL[d.getMonth()]};
-// band events from the Hub plus the church calendar's Wednesday and Sunday events (D.cal, added by the Apps Script)
-const evKey=e=>e.date+"|"+String(e.title||"").toLowerCase();
-const evAll=()=>{const own=D.events||[],seen=new Set(own.map(evKey));
-  return own.concat((D.cal||[]).filter(e=>e&&e.date&&e.title&&!seen.has(evKey(e))).map(e=>({date:e.date,end:e.endDate||e.date,title:e.title,time:e.time||""})))};
+// band events from the Hub plus the church calendar's events (D.cal, added by the Apps Script), less any Hub event that the
+// calendar has on that day under a similar title: the calendar's copy wins. evSimilar is a copy of eventsSimilar in packages/core/band-data.ts:
+// keep them the same (tests/event-dedupe.test.js checks).
+const EV_PLAIN=["the","and","for","with","from","day","days","night","morning","afternoon","evening","sunday","worship","service","services","church","corps","community","christmas","easter","band","lunch","dinner","breakfast","party","event","time","meeting","last","year","new"];
+const evWords=t=>String(t||"").toLowerCase().replace(/[^a-z0-9]+/g," ").split(" ").filter(w=>w.length>2&&!EV_PLAIN.includes(w));
+const evSimilar=(a,b)=>{const ae=a.endDate||a.end||a.date,be=b.endDate||b.end||b.date;if(!a.date||!b.date||a.date>be||b.date>ae)return false;const w=evWords(a.title);return evWords(b.title).some(x=>w.includes(x))};
+const evAll=()=>{const own=D.events||[];
+  const cal=(D.cal||[]).filter(e=>e&&e.date&&e.title);
+  return own.filter(o=>!cal.some(c=>evSimilar(o,c))).concat(cal.map(e=>({date:e.date,end:e.endDate||e.date,title:e.title,time:e.time||""})))};
 const evOn=s=>evAll().filter(e=>s>=e.date&&s<=e.end);
 // Extra band events: D.extra (coming up) and D.past.extra, each {k: key, d: date, t: title, s and e: start and end "18:30",
 // pl: place, n: note, list: music}, with each member's xcells and pxcells. mergeX() puts them in among the Wednesdays and
@@ -1268,7 +1273,7 @@ function setUpd(){const u=$("updNow"),b=$("refreshNow"),st=window.__bandStatus||
 (function(){
 "use strict";
 var API="https://script.google.com/macros/s/AKfycbyicvqPU2m1jZ4yLrbjZCFO2o-fEr2UdV1A44Wgd8dOGOhgwjMjfH__ndfWq8qbjNDX/exec",KK="band.k",KD="band.data";
-window.__bandAppVer="8.0";
+window.__bandAppVer="8.1";
 var st={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 var $=function(id){return document.getElementById(id)};
 function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2)}).join("")})}
