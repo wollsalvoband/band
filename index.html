@@ -971,9 +971,9 @@ function loadJsPdf(){if(window.jspdf)return Promise.resolve(window.jspdf);if(jsp
     sc.src=JSPDF_URL;sc.onload=()=>{clearTimeout(t);window.jspdf?ok(window.jspdf):(jspdfP=null,no(new Error("not loaded")))};
     sc.onerror=()=>{clearTimeout(t);jspdfP=null;no(new Error("load failed"))};document.head.appendChild(sc)})}
 const pdfSafe=t=>String(t==null?"":t).normalize("NFKC").replace(/[‘’‚′]/g,"'").replace(/[“”„″]/g,'"').replace(/[–—−]/g,"-").replace(/…/g,"...").replace(/[•●]/g,"-").replace(/[^\x20-\x7E\xA0-\xFF]/g,"");
-// A band journal piece (US, NJS, TS) is its whole A4 pages stacked into one picture (tunes.py stack(), 24 pixels around each page):
+// A band journal piece (US, NJS, TS) or a KG Music piece (KG) is its whole A4 pages stacked into one picture (tunes.py stack(), 24 pixels around each page):
 // landscape for a Full Score, portrait for a part. a4Pages() gives each page's place in the picture, or null for any other picture.
-function a4Pages(id,W,H){if(!/^(US|NJS|TS)-/.test(id||""))return null;
+function a4Pages(id,W,H){if(!/^(US|NJS|TS|KG)-/.test(id||""))return null;
   const pad=24,a4=(W-2*pad)*(W<2000?842/595:595/842),n=Math.round((H-pad)/(a4+pad));if(n<1)return null;const h=(H-pad)/n-pad;if(Math.abs(h-a4)>a4*.02)return null;
   return Array.from({length:n},(_,i)=>({x:pad,y:Math.round(pad+i*(h+pad)),w:W-2*pad,h:Math.round(h)}))}
 // one page on each A4 sheet, turned the way the page is, with the heading (and the page number, if there are more) along the top
@@ -1628,7 +1628,7 @@ function setUpd(){const u=$("updNow"),b=$("refreshNow"),st=window.__bandStatus||
 (function(){
 "use strict";
 var API="https://script.google.com/macros/s/AKfycbyicvqPU2m1jZ4yLrbjZCFO2o-fEr2UdV1A44Wgd8dOGOhgwjMjfH__ndfWq8qbjNDX/exec",KK="band.k",KD="band.data";
-window.__bandAppVer="8.4";
+window.__bandAppVer="8.5";
 var st={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 var $=function(id){return document.getElementById(id)};
 function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2)}).join("")})}
