@@ -203,6 +203,37 @@ ol.mp li.band .mbtns{margin-top:8px}ol.mp li.band .mbtns .musb{margin-top:0}
 .mvn small{display:block;font-size:1.05rem;font-weight:600;color:#36415c}
 .mvn[hidden]{display:none}
 .mvb .mvm.err{color:#a8231b}
+/* v8.4: marks over the music (an SVG the size of the picture), and the Mark up toolbar along the bottom */
+.mvh .mvmk{margin-top:8px;min-height:50px;padding:0 16px;border-color:var(--navy)}.mvh .mvmk svg{width:22px;height:22px}.mvh .mvmk[hidden]{display:none}
+.mvw{position:relative}
+.mko{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mko.hid{display:none}
+.mv.mking .mko{pointer-events:auto;touch-action:pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+.mv.mking.mkmove .mko{pointer-events:none}
+.mkn{background:#e3f3e8;border-left:6px solid #138a36;color:#18213a;padding:8px 14px;font-weight:700}
+.mkn[hidden]{display:none}
+.mkbar{position:relative;border-top:2px solid var(--line);background:var(--surface);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));display:grid;gap:6px}
+.mkbar[hidden]{display:none}
+.mkhint{margin:0;text-align:center;font-size:.9rem;color:var(--muted)}
+.mkbtns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.mkb{appearance:none;min-height:58px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:700 .95rem var(--f-body);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;text-align:center;line-height:1.15}
+.mkb svg{width:24px;height:24px;flex:none}
+.mkb[aria-pressed="true"]{border-color:var(--navy);background:var(--brass-soft)}
+.mkb:disabled{opacity:.45;cursor:default}
+.mkbtns .mkdone{grid-column:span 2;min-height:58px}
+.mktray{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.mkt{appearance:none;min-width:58px;min-height:58px;border:2px solid var(--line);border-radius:12px;background:#fff;color:#18213a;font:700 1rem var(--f-body);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:2px 6px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.mkt svg{width:36px;height:36px}.mkt small{font-size:.75rem;font-weight:600;line-height:1}
+.mkt[aria-pressed="true"]{border-color:var(--navy);box-shadow:0 0 0 3px var(--brass)}
+.mkcol{flex-direction:row;gap:8px;padding:0 14px}.mkcol i{display:inline-block;width:22px;height:22px;border-radius:50%}
+.mkc{position:absolute;inset:0;z-index:5;background:var(--scrim);display:grid;place-items:center;padding:16px}
+.mkc[hidden]{display:none}
+.mkc>div{background:var(--surface);border-radius:16px;padding:18px;display:grid;gap:10px;width:min(380px,100%)}
+.mkc p{margin:0;font-size:1.15rem;font-weight:700}
+.mkc .btn.red{background:var(--bad);border-color:var(--bad);color:var(--surface)}
+.bml{display:grid;gap:8px;margin-top:10px}
+.bml .mvpo small{display:inline}
+.bmq{width:100%;min-height:52px;font-size:1.1rem;padding:0 12px;border:2px solid var(--line-strong);border-radius:12px;margin-top:12px;background:var(--surface);color:var(--ink)}
 /* Meeting Plan: the whole order of service, the band's items in gold */
 ol.mp{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 ol.mp li{padding:10px 12px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
@@ -390,7 +421,7 @@ label.f{display:grid;gap:6px;font-weight:700}
 </nav>
 <div id="toast" class="toast" role="status" hidden></div>
 <div id="pick" class="pick" hidden><div class="pickcard"><h1><small>Wollongong Salvos</small>Who are you?</h1><p class="muted">Choose your name once. This phone will remember it.</p><label class="f">Your name<select id="who"><option value="">Choose your name</option></select></label><button class="btn send" id="pickGo" disabled>Continue</button><p class="err" id="pickErr" role="alert" hidden></p></div></div>
-<div id="mv" class="mv" hidden role="dialog" aria-modal="true" aria-labelledby="mvT"><div class="mvh"><div><b id="mvT"></b><span id="mvS"></span><span class="yp" id="mvP"></span></div><div class="mvacts"><button type="button" class="btn brass mvpr" id="mvMenu" aria-label="Print or choose a part" title="Print or choose a part" aria-haspopup="true" aria-expanded="false" aria-controls="mvPop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button type="button" class="btn navy" id="mvClose">Close</button></div><div class="mvpop" id="mvPop" hidden><button type="button" class="btn brass" id="mvPrint" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>Print this music</button><div class="mvpl" id="mvPl"></div></div></div><div class="mvn" id="mvN" hidden></div><div class="mvb" id="mvB"></div></div>
+<div id="mv" class="mv" hidden role="dialog" aria-modal="true" aria-labelledby="mvT"><div class="mvh"><div><b id="mvT"></b><span id="mvS"></span><span class="yp" id="mvP"></span><button type="button" class="btn mvmk" id="mvMk" data-mk="start" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z M14 6l3 3"/></svg>Mark up</button></div><div class="mvacts"><button type="button" class="btn brass mvpr" id="mvMenu" aria-label="Print or choose a part" title="Print or choose a part" aria-haspopup="true" aria-expanded="false" aria-controls="mvPop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button type="button" class="btn navy" id="mvClose">Close</button></div><div class="mvpop" id="mvPop" hidden><button type="button" class="btn brass" id="mvPrint" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>Print this music</button><div class="mvpl" id="mvPl"></div><div class="mvpl" id="mkMenu"></div></div></div><div class="mvn" id="mvN" hidden></div><div class="mkn" id="mkN" hidden></div><div class="mvb" id="mvB"></div><div class="mkbar" id="mkBar" hidden></div><div class="mkc" id="mkC" hidden><div role="alertdialog" aria-modal="true"><p></p><button type="button" class="btn red" data-mk="clearyes">Clear the marks</button><button type="button" class="btn" data-mk="clearno">Keep them</button></div></div></div>
 <div id="sheet" class="sheet" hidden><div class="inner" id="sheetInner" role="dialog" aria-modal="true"></div></div>
 
 <style>
@@ -561,9 +592,9 @@ let recs=[];
 // flexible player (D.alloc), else their own part. D.pics lists the parts with a picture, so a player only gets a View
 // button for their own part, and api=music only sends that part. Only in the band app (the Apps Script sends the picture).
 const partOn=(m,s)=>((D.alloc||{})[s]||{})[m.id]||m.part||"";
-function viewBtn(p,s,t,i){const m=me();if(!p||!m||!window.__bandApi||!(isViewer(m)?mvParts(p,"").length:((D.pics||{})[p]||[]).includes(partOn(m,s))))return "";
+function viewBtn(p,s,t,i,lid){const m=me();if(!p||!m||!window.__bandApi||!(isViewer(m)?mvParts(p,"").length:((D.pics||{})[p]||[]).includes(partOn(m,s))))return "";
   mpNote(p,s);
-  return '<button type="button" class="musb" data-mv="'+esc(p)+'" data-s="'+s+'" data-t="'+esc(t)+'" data-i="'+esc(i||"")+'" aria-label="View your music for '+esc(t)+'">'+ICON.note+'View</button>'}
+  return '<button type="button" class="musb" data-mv="'+esc(p)+'"'+(lid?' data-lid="'+esc(lid)+'"':'')+' data-s="'+s+'" data-t="'+esc(t)+'" data-i="'+esc(i||"")+'" aria-label="View your music for '+esc(t)+'">'+ICON.note+'View</button>'}
 // on a past date, poSun is the Sunday a play-out was planned for, so its label names the date. s = the date (for the part)
 // Words (v5.6): wk = the key of the piece's Words in D.words, opened in big print
 function wordsBtn(wk,t){return wk&&(D.words||{})[wk]?'<button type="button" class="wdb" data-wk="'+esc(wk)+'" data-t="'+esc(t)+'" aria-label="Words of '+esc(t)+'">Words</button>':""}
@@ -571,7 +602,7 @@ function openWords(b){const h=(D.words||{})[b.dataset.wk];if(!h)return;
   openSheet('<div class="dvtop"><h2>'+esc(b.dataset.t)+'</h2><button type="button" class="btn navy" data-close>Done</button></div><div class="wds">'+h+'</div>',"words")}
 function musicHtml(list,none,poSun,s){if(!list.length)return '<p class="muted">'+(none||"Not set yet")+'</p>';
   return '<ol class="mus">'+list.map(r=>{let lb="";if(r.l){lb='<button type="button" class="recb" data-rec="'+recs.length+'" aria-label="Listen to '+esc(r.t)+'">'+ICON.play+'Listen</button>';recs.push(r)}
-    const btn=slots(viewBtn(r.p,s,r.t,r.i),lb,wordsBtn(r.wk,r.t));
+    const btn=slots(viewBtn(r.p,s,r.t,r.i,r.lid),lb,wordsBtn(r.wk,r.t));
     const tag=r.cat?r.cat:r.po?r.po+(poSun?" "+fmt(poSun,true):" this Sunday"):"";
     return '<li><div class="mrow"><div><b>'+esc(r.t)+'</b>'+(tag?' <span class="tag">'+esc(tag)+'</span>':'')+(r.i?'<span class="mi">'+esc(r.i)+'</span>':'')+'</div>'+btn+'</div></li>'}).join("")+'</ol>'}
 // Meeting Plan (only when the Bandmaster made that Sunday's music visible): wh "b" before / "a" after the service, b = a band item,
@@ -581,7 +612,7 @@ function mpHtml(L,s,list){return '<ol class="mp">'+L.map(r=>{const pc=(r.p&&(lis
   let lb="";if(r.b&&r.l){lb='<button type="button" class="recb" data-rec="'+recs.length+'" aria-label="Listen to '+esc(nm)+'">'+ICON.play+'Listen</button>';recs.push({t:nm,l:r.l})}
   return '<li'+(r.b?' class="band"':'')+'>'+(r.wh==="b"?'<span class="mpwh">Before the service</span>':r.wh==="a"?'<span class="mpwh">After the service</span>':'')
   +esc(r.t)+(r.w?'<span class="mpw">'+esc(r.w)+'</span>':'')+(r.d?'<div class="mpd">'+esc(r.d)+'</div>':'')+(r.c?'<div class="mpd">'+esc(r.c)+'</div>':'')
-  +(r.b?slots(viewBtn(r.p,s,nm,pc?pc.i:""),lb,wordsBtn(r.wk,nm)):"")+'</li>'}).join("")+'</ol>'}
+  +(r.b?slots(viewBtn(r.p,s,nm,pc?pc.i:"",r.lid||(pc&&pc.lid)),lb,wordsBtn(r.wk,nm)):"")+'</li>'}).join("")+'</ol>'}
 // v7.9: View, Listen and Words always in the same three places (left, middle, right). A missing one leaves its space empty.
 // A piece with none of the three gets no button row.
 const slots=(v,l,w)=>v||l||w?'<div class="mbtns slots">'+[v,l,w].map(b=>b||'<span class="slotgap" aria-hidden="true"></span>').join("")+'</div>':"";
@@ -902,12 +933,15 @@ function partLabel(q){return q==="Bandmaster"?"The Bandmaster's part":q}
 // a viewer has no part of their own: their music opens on Solo Cornet, or the first part this piece has
 function viewerPart(id){const L=mvParts(id,"");return L.includes("Solo Cornet")?"Solo Cornet":L[0]||"Solo Cornet"}
 function viewMusic(b){const m=me();if(!m||!window.__bandApi)return;const s=b.dataset.s,own=isViewer(m)?viewerPart(b.dataset.mv):partOn(m,s);
-  mvCur={id:b.dataset.mv,s:s,t:b.dataset.t,i:b.dataset.i||"",own:own};
+  mvOpen({id:b.dataset.mv,s:s,t:b.dataset.t,i:b.dataset.i||"",lid:b.dataset.lid||"",own:own},own)}
+// v8.4: lid = the piece's Library id (for its marks); bm = the player whose marks the Bandmaster is looking at (his marks screen)
+function mvOpen(c,q){mvCur=c;
   $("mvT").textContent=mvCur.t;$("mvS").textContent=mvCur.i;$("mvS").hidden=!mvCur.i;
   $("mv").hidden=false;document.body.style.overflow="hidden";$("mvClose").focus({preventScroll:true});
-  showPart(own)}
-async function showPart(q){const m=me(),c=mvCur;if(!m||!c)return;const id=c.id,at=++mvAt,vw=isViewer(m),mine=q===c.own&&!vw;mvPic=id;c.q=q;mvMenu(false);
-  $("mvP").textContent=vw?q:mine?(q==="Bandmaster"?"The Bandmaster's part":"Your part: "+q):"Not yours: "+q;$("mvP").classList.toggle("oth",!mine&&!vw);$("mvP").classList.toggle("vw",vw);
+  showPart(q)}
+async function showPart(q){const m=me(),c=mvCur;if(!m||!c)return;const id=c.id,at=++mvAt,vw=isViewer(m),mine=q===c.own&&!vw&&!c.bm;mvPic=id;c.q=q;mvMenu(false);
+  mkStop(true);mk=null;$("mvMk").hidden=true;mkNote("");
+  $("mvP").textContent=c.bm?c.bmName+(q===c.own?"'s part: ":" · not their part: ")+q:vw?q:mine?(q==="Bandmaster"?"The Bandmaster's part":"Your part: "+q):"Not yours: "+q;$("mvP").classList.toggle("oth",!mine&&!vw);$("mvP").classList.toggle("vw",vw);
   const fill=q==="Percussion"?(D.picFill||{})[id]:"";$("mvN").hidden=!fill;$("mvN").innerHTML=fill?'No percussion part<small>This is the '+esc(fill)+' part</small>':'';   // page text: the picture stays as printed
   $("mvB").innerHTML='<p class="mvm">Opening the music…</p>';$("mvPrint").disabled=true;
   const k=id+"|"+q;let src=mvCache.get(k);
@@ -917,15 +951,16 @@ async function showPart(q){const m=me(),c=mvCur;if(!m||!c)return;const id=c.id,a
       else if(r&&r.error==="none")throw new Error("none");
       else{src=await mpGet(m.id,id,q);if(!src)throw new Error("failed")}}
     if(at!==mvAt||$("mv").hidden)return;
-    $("mvB").innerHTML='<img alt="Music for '+esc(c.t)+'" src="'+src+'">';$("mvPrint").disabled=false}
+    $("mvB").innerHTML='<div class="mvw"><img alt="Music for '+esc(c.t)+'" src="'+src+'"><svg class="mko" id="mkO" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg></div>';$("mvPrint").disabled=false;
+    mkOpen($("mvB").querySelector("img"),src)}
   catch(err){if(at!==mvAt||$("mv").hidden)return;
     $("mvB").innerHTML='<p class="mvm err">'+(err.message==="none"?"This music isn't ready for "+(mine?"your":"that")+" part yet.":"Couldn't open the music. Check you're connected to the internet, then try again.")+'</p>'}}
 // open or close the menu's pop-up. The parts are listed afresh each time it opens.
 function mvMenu(open){const pop=$("mvPop"),btn=$("mvMenu"),c=mvCur;
   if(open&&c){const own=c.own,ownHas=((D.pics||{})[c.id]||[]).includes(own),cur=c.q||own;
-    const vw=isViewer(me()),row=(p,mineRow)=>'<button type="button" class="mvpo" data-mvp="'+esc(p)+'"'+(p===cur?' aria-current="true"':'')+'><span>'+esc(partLabel(p))+'</span>'+(mineRow?'<small>Your part</small>':'')+'</button>';
+    const vw=isViewer(me()),row=(p,mineRow)=>'<button type="button" class="mvpo" data-mvp="'+esc(p)+'"'+(p===cur?' aria-current="true"':'')+'><span>'+esc(partLabel(p))+'</span>'+(mineRow?'<small>'+(c.bm?'Their part':'Your part')+'</small>':'')+'</button>';
     const others=mvParts(c.id,own);
-    $("mvPl").innerHTML=(ownHas||others.length?'<div class="sec">'+(vw?'Choose a part':'Show a different part')+'</div>':'')+(ownHas?row(own,!vw):'')+others.map(p=>row(p,false)).join("")}
+    $("mvPl").innerHTML=(ownHas||others.length?'<div class="sec">'+(vw?'Choose a part':'Show a different part')+'</div>':'')+(ownHas?row(own,!vw):'')+others.map(p=>row(p,false)).join("");$("mkMenu").innerHTML=mkMenuHtml()}
   pop.hidden=!open;btn.setAttribute("aria-expanded",String(!!open));
   if(open){const f=$("mvPrint").disabled?pop.querySelector(".mvpo"):$("mvPrint");if(f)f.focus({preventScroll:true})}}
 // PRINT (v6.0: the printer button beside Close): an A4 PDF of the music on screen (the piece, the part, then the picture as large as fits), like the Hub's Print.
@@ -971,9 +1006,324 @@ async function printMusic(){const img=$("mvB").querySelector("img"),b=$("mvPrint
     setTimeout(()=>URL.revokeObjectURL(url),120000)}
   catch(err){if(win&&!win.closed)try{win.close()}catch(e){}showMsg("Couldn't make the PDF","Check you're connected to the internet, then try again.")}
   finally{b.removeAttribute("aria-label");b.disabled=!$("mvB").querySelector("img")}}
-function closeMusic(){mvAt++;mvMenu(false);mvCur=null;$("mv").hidden=true;$("mvB").innerHTML="";document.body.style.overflow=""}
+function closeMusic(){mvAt++;mvMenu(false);mkStop(true);mk=null;mvCur=null;$("mv").hidden=true;$("mvB").innerHTML="";document.body.style.overflow=""}
 // Escape closes the menu first, then the music
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("mv").hidden){e.stopPropagation();if(!$("mvPop").hidden){mvMenu(false);$("mvMenu").focus()}else closeMusic()}},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("mv").hidden){e.stopPropagation();if(!$("mkC").hidden)$("mkC").hidden=true;else if(!$("mvPop").hidden){mvMenu(false);$("mvMenu").focus()}else if(mk&&mk.on)mkStop(false);else closeMusic()}},true);
+// ---- marks: start ----
+// v8.4: music markup. A pilot player (the Hub's "Use the new band server" tick, not a viewer) taps Mark up in the music
+// and writes on whatever part is showing: Pen (pencil grey, red, blue), see-through yellow Highlighter, Rubber (a tap
+// takes away a whole mark), Stamps (dynamics, hairpins, sharp, flat, natural, breath, pause, glasses), Undo, Move (one
+// finger scrolls instead of drawing) and Done. One finger (or a stylus, with its pressure) draws; two fingers scroll and zoom.
+// Marks are an SVG over the picture, in units of the picture's width (x, y from 0 to 1 of the width), so they line up at any size.
+// Every change is kept on the phone at once (localStorage band.mk.<member>.<piece>.<part>, never the music cache, so a music
+// push doesn't clear them) and sent to the new band server 2 seconds after the last one, on Done, when the phone comes back
+// online and when the app opens. Marks only ever go to the new server (window.__bandMarks), never the Apps Script; while it
+// can't be reached they wait on the phone. The piece is its Library id (lid) when it has one, else "pic:" + its picture id.
+// Marks the Bandmaster made (by "bm", from the Bandmaster marks screen, ?marks=<memberId>) show in green.
+// tests/marks.test.js runs the code between the "marks" markers.
+// The stroke smoother below (PF.getStroke: a pressure-sensitive outline drawn around the points of a stroke) is the app's
+// own, written after the approach of perfect-freehand by Steve Ruiz (MIT licence, https://github.com/steveruizok/perfect-freehand).
+// It is not a copy of that library.
+const PF=(function(){
+  const neg=A=>[-A[0],-A[1]],add=(A,B)=>[A[0]+B[0],A[1]+B[1]],sub=(A,B)=>[A[0]-B[0],A[1]-B[1]],mul=(A,n)=>[A[0]*n,A[1]*n],div=(A,n)=>[A[0]/n,A[1]/n],
+    per=A=>[A[1],-A[0]],dpr=(A,B)=>A[0]*B[0]+A[1]*B[1],isEqual=(A,B)=>A[0]===B[0]&&A[1]===B[1],len=A=>Math.hypot(A[0],A[1]),
+    dist2=(A,B)=>{const d=sub(A,B);return d[0]*d[0]+d[1]*d[1]},uni=A=>div(A,len(A)),dist=(A,B)=>Math.hypot(A[1]-B[1],A[0]-B[0]),
+    rotAround=(A,C,r)=>{const s=Math.sin(r),c=Math.cos(r),px=A[0]-C[0],py=A[1]-C[1];return [px*c-py*s+C[0],px*s+py*c+C[1]]},
+    lrp=(A,B,t)=>add(A,mul(sub(B,A),t)),prj=(A,B,c)=>add(A,mul(B,c));
+  const radius=(size,thinning,pressure,easing)=>size*easing(0.5-thinning*(0.5-pressure));
+  function getStrokePoints(points,o){const streamline=o.streamline==null?0.5:o.streamline,size=o.size||16,isComplete=!!o.last;
+    if(!points.length)return [];
+    const t=0.15+(1-streamline)*0.85;let pts=points.slice();
+    if(pts.length===2){const last=pts[1];pts=pts.slice(0,-1);for(let i=1;i<5;i++)pts.push(lrp(pts[0],last,i/4))}
+    if(pts.length===1)pts=[pts[0],add(pts[0],[1,1]).concat(pts[0].slice(2))];
+    const sp=[{point:[pts[0][0],pts[0][1]],pressure:pts[0][2]>=0?pts[0][2]:0.25,vector:[1,1],distance:0,runningLength:0}];
+    let reached=false,run=0,prev=sp[0];const max=pts.length-1;
+    for(let i=1;i<pts.length;i++){const point=isComplete&&i===max?pts[i].slice(0,2):lrp(prev.point,pts[i],t);
+      if(isEqual(prev.point,point))continue;
+      const distance=dist(point,prev.point);run+=distance;
+      if(i<max&&!reached){if(run<size)continue;reached=true}
+      prev={point:point,pressure:pts[i][2]>=0?pts[i][2]:0.5,vector:uni(sub(prev.point,point)),distance:distance,runningLength:run};sp.push(prev)}
+    sp[0].vector=sp[1]?sp[1].vector:[0,0];
+    return sp}
+  const RATE=0.275,FPI=Math.PI+0.0001;
+  function getStrokeOutlinePoints(points,o){const size=o.size||16,smoothing=o.smoothing==null?0.5:o.smoothing,thinning=o.thinning==null?0.5:o.thinning,
+      sim=o.simulatePressure!==false,easing=o.easing||(t=>t),isComplete=!!o.last;
+    if(!points.length||size<=0)return [];
+    const total=points[points.length-1].runningLength,minD=Math.pow(size*smoothing,2),L=[],R=[];
+    let prevP=points.slice(0,10).reduce((acc,c)=>{let p=c.pressure;if(sim){const s=Math.min(1,c.distance/size),rp=Math.min(1,1-s);p=Math.min(1,acc+(rp-acc)*(s*RATE))}return (acc+p)/2},points[0].pressure);
+    let r=radius(size,thinning,points[points.length-1].pressure,easing),firstR,prevV=points[0].vector,pl=points[0].point,pr=pl,tl=pl,tr=pr,prevSharp=false;
+    for(let i=0;i<points.length;i++){let pressure=points[i].pressure;const point=points[i].point,vector=points[i].vector,distance=points[i].distance,rl=points[i].runningLength;
+      if(i<points.length-1&&total-rl<3)continue;
+      if(thinning){if(sim){const s=Math.min(1,distance/size),rp=Math.min(1,1-s);pressure=Math.min(1,prevP+(rp-prevP)*(s*RATE))}r=radius(size,thinning,pressure,easing)}
+      else r=size/2;
+      if(firstR===undefined)firstR=r;
+      r=Math.max(0.01,r);
+      const nextV=(i<points.length-1?points[i+1]:points[i]).vector,nextD=i<points.length-1?dpr(vector,nextV):1,prevD=dpr(vector,prevV);
+      const sharp=prevD<0&&!prevSharp,nextSharp=nextD<0;
+      if(sharp||nextSharp){const off=mul(per(prevV),r);
+        for(let step=1/13,t=0;t<=1;t+=step){tl=rotAround(sub(point,off),point,FPI*t);L.push(tl);tr=rotAround(add(point,off),point,FPI*-t);R.push(tr)}
+        pl=tl;pr=tr;if(nextSharp)prevSharp=true;continue}
+      prevSharp=false;
+      if(i===points.length-1){const off=mul(per(vector),r);L.push(sub(point,off));R.push(add(point,off));continue}
+      const off=mul(per(lrp(nextV,vector,nextD)),r);
+      tl=sub(point,off);if(i<=1||dist2(pl,tl)>minD){L.push(tl);pl=tl}
+      tr=add(point,off);if(i<=1||dist2(pr,tr)>minD){R.push(tr);pr=tr}
+      prevP=pressure;prevV=vector}
+    const first=points[0].point.slice(0,2),last=points.length>1?points[points.length-1].point.slice(0,2):add(points[0].point,[1,1]),sc=[],ec=[];
+    if(points.length===1){const st=prj(first,uni(per(sub(first,last))),-(firstR||r)),dot=[];for(let step=1/13,t=step;t<=1;t+=step)dot.push(rotAround(st,first,FPI*2*t));return dot}
+    if(!R.length||!L.length)return [];
+    for(let step=1/13,t=step;t<=1;t+=step)sc.push(rotAround(R[0],first,FPI*t));
+    const dir=per(neg(points[points.length-1].vector)),st=prj(last,dir,r);
+    for(let step=1/29,t=step;t<1;t+=step)ec.push(rotAround(st,last,FPI*3*t));
+    return L.concat(ec,R.reverse(),sc)}
+  return {getStroke:(points,o)=>{o=o||{};return getStrokeOutlinePoints(getStrokePoints(points,o),o)}}})();
+const MK_MAX=2000,MK_GONE=500;
+const MK_COL={pencil:"#555b66",red:"#c62828",blue:"#1554c0",hl:"#ffd400",bm:"#138a36"};
+const MK_PENS=[["pencil","Pencil"],["red","Red"],["blue","Blue"]];
+// [stamp, words for a screen reader, the word under it in the tray]
+const MK_STAMPS=[["pp","pianissimo"],["p","piano"],["mp","mezzo piano"],["mf","mezzo forte"],["f","forte"],["ff","fortissimo"],
+  ["cresc","Getting louder","louder"],["dim","Getting softer","softer"],["sharp","Sharp","sharp"],["flat","Flat","flat"],["natural","Natural","natural"],
+  ["breath","Breath","breath"],["fermata","Pause","pause"],["glasses","Watch this","watch"]];
+const MK_DYN=/^(pp|p|mp|mf|f|ff)$/;
+// each stamp drawn in a 100 by 100 box around 0,0
+function mkStampBody(s){
+  if(MK_DYN.test(s))return '<text x="0" y="2" text-anchor="middle" dominant-baseline="central" stroke="none" font-family="Georgia,\'Times New Roman\',serif" font-style="italic" font-weight="700" font-size="'+(s.length>1?64:78)+'">'+s+'</text>';
+  if(s==="cresc")return '<path d="M48 -20L-48 0L48 20" fill="none" stroke-width="5"/>';
+  if(s==="dim")return '<path d="M-48 -20L48 0L-48 20" fill="none" stroke-width="5"/>';
+  if(s==="sharp")return '<path d="M-11 -44V42M11 -50V36" fill="none" stroke-width="6"/><path d="M-28 -6L28 -22M-28 24L28 8" fill="none" stroke-width="11"/>';
+  if(s==="flat")return '<path d="M-14 -50V36" fill="none" stroke-width="7"/><path d="M-14 36C8 24 28 8 20 -6C12 -18 -4 -10 -14 0" fill="none" stroke-width="7"/>';
+  if(s==="natural")return '<path d="M-13 -48V20M13 -20V48" fill="none" stroke-width="6"/><path d="M-13 -6L13 -16M-13 22L13 12" fill="none" stroke-width="10"/>';
+  if(s==="breath")return '<circle cx="2" cy="-18" r="13" stroke="none"/><path d="M13 -14Q12 10 -10 28" fill="none" stroke-width="8"/>';
+  if(s==="fermata")return '<path d="M-44 22A44 44 0 0 1 44 22" fill="none" stroke-width="8"/><circle cx="0" cy="12" r="9" stroke="none"/>';
+  if(s==="glasses")return '<circle cx="-25" cy="6" r="18" fill="none" stroke-width="7"/><circle cx="25" cy="6" r="18" fill="none" stroke-width="7"/><path d="M-7 3Q0 -6 7 3M-43 2L-50 -14M43 2L50 -14" fill="none" stroke-width="6"/>';
+  return ""}
+const mkSz=s=>s==="cresc"||s==="dim"?0.12:0.045;   // a stamp's size, as part of the picture's width
+const mkR=(v,n)=>Math.round(v*n)/n;
+let mk=null;   // the part on screen: {mid, pc piece, pt part, by, rec, fp, h, on, tool, col, stamp, move, undo}
+const mkPilot=m=>!!m&&!isViewer(m)&&(m.srv==="new"||!!(window.__bandSrv&&window.__bandSrv().pilot));
+const mkIsBm=m=>!!m&&(m.roles||[]).includes("bandmaster");
+const mkPieceKey=c=>c.lid?String(c.lid):"pic:"+c.id;
+// Mark up shows for a pilot player on any part (their own or another), and for the Bandmaster on his marks screen
+function mkCan(){const m=me(),c=mvCur;if(!m||!c)return false;return c.bm?mkIsBm(m):mkPilot(m)}
+const mkKey=(mid,pc,pt)=>"band.mk."+mid+"."+pc+"."+pt;
+const mkMetaKey=(mid,pc,pt)=>"band.mkm."+mid+"."+pc+"."+pt;
+function mkClean(r){r=r&&typeof r==="object"?r:{};
+  return {v:1,pic:String(r.pic||""),items:Array.isArray(r.items)?r.items.filter(x=>x&&typeof x==="object"&&x.id&&x.k):[],gone:Array.isArray(r.gone)?r.gone.slice(-MK_GONE):[]}}
+const mkLoad=(mid,pc,pt)=>mkClean(store.get(mkKey(mid,pc,pt),null));
+function mkMeta(mid,pc,pt){const o=store.get(mkMetaKey(mid,pc,pt),null);return Object.assign({m:mid,pc:pc,pt:pt,rev:0,dirty:false,n:0},o&&typeof o==="object"?o:{})}
+const mkSetMeta=o=>store.set(mkMetaKey(o.m,o.pc,o.pt),o);
+// a change: kept on the phone at once, sent 2 seconds after the last one
+function mkSave(mid,pc,pt,rec){store.set(mkKey(mid,pc,pt),rec);const o=mkMeta(mid,pc,pt);o.dirty=true;o.n=(o.n||0)+1;delete o.err;mkSetMeta(o);mkQueue(2000)}
+// two copies of a part's marks made into one: every mark either has, less any mark either took away (ours wins for a moved stamp)
+function mkMerge(a,b){a=mkClean(a);b=mkClean(b);const g=new Set(b.gone.concat(a.gone)),by=new Map();
+  for(const x of b.items)by.set(x.id,x);for(const x of a.items)by.set(x.id,x);
+  return {v:1,pic:a.pic||b.pic,items:[...by.values()].filter(x=>!g.has(x.id)),gone:[...g].slice(-MK_GONE)}}
+function mkMetas(){const L=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf("band.mkm.")===0){const o=store.get(k,null);if(o&&o.m&&o.pc&&o.pt)L.push(o)}}}catch(e){}return L}
+const mkWaiting=()=>mkMetas().some(o=>o.dirty&&!o.err);
+// ----- sending -----
+let mkT=0,mkBusy=false,mkAgain=false;
+function mkQueue(ms){clearTimeout(mkT);mkT=setTimeout(mkFlush,ms)}
+async function mkFlush(){if(!window.__bandMarks)return;if(mkBusy){mkAgain=true;return}mkBusy=true;mkAgain=false;let down=false;
+  try{for(const o0 of mkMetas()){if(!o0.dirty||o0.err)continue;const mid=o0.m,pc=o0.pc,pt=o0.pt;
+      for(let n=0;n<4;n++){const o=mkMeta(mid,pc,pt),body={piece:pc,part:pt,data:mkLoad(mid,pc,pt),base:o.rev||0};
+        if(mid!==who)body.member=mid;   // the Bandmaster's marks on a player's music
+        let r=null;try{r=await window.__bandMarks("put",body)}catch(e){down=true;break}   // offline, or the server is down: try later
+        const o2=mkMeta(mid,pc,pt);
+        if(r&&r.ok){o2.rev=r.rev;if(r.at)o2.at=r.at;if(o2.n===o.n)o2.dirty=false;mkSetMeta(o2);if(!o2.dirty)break;continue}   // changed while sending: again
+        if(r&&r.error==="stale"){store.set(mkKey(mid,pc,pt),mkMerge(mkLoad(mid,pc,pt),r.data));o2.rev=r.rev||0;mkSetMeta(o2);mkRedraw(mid,pc,pt);continue}
+        if(r&&r.error==="unavailable"){down=true;break}
+        // refused (too many marks, not a pilot, not allowed): the marks stay on the phone and aren't sent again until they change
+        o2.err=(r&&r.error)||"failed";mkSetMeta(o2);
+        if(o2.err==="too_big")showMsg("Too many marks to save","Rub some out on "+pt+" and they'll be saved.");
+        break}
+      if(down)break}}
+  finally{mkBusy=false}
+  if(down)mkQueue(30000);else if(mkAgain)mkQueue(0)}
+// marks from the server: after each data load (pilots), and for the Bandmaster's marks screen (member). A copy waiting to be
+// sent is merged with the server's; any other is replaced by it. Returns the last reply, with every row in marks.
+async function mkPull(member){const mid=member||who;if(!mid||!window.__bandMarks)return null;const sk="band.mkSince."+mid,all=[];
+  let since=member?"":store.get(sk,""),r=null,redo=false;
+  for(let page=0;page<50;page++){const body={};if(member)body.member=member;if(since)body.since=since;
+    r=await window.__bandMarks("list",body);if(!r||!r.ok)return r;
+    for(const x of Array.isArray(r.marks)?r.marks:[]){if(!x||!x.piece||!x.part)continue;all.push(x);const o=mkMeta(mid,x.piece,x.part);
+      if((o.rev||0)>=(x.rev||0))continue;   // already have it
+      if(o.dirty){store.set(mkKey(mid,x.piece,x.part),mkMerge(mkLoad(mid,x.piece,x.part),x.data));redo=true}
+      else store.set(mkKey(mid,x.piece,x.part),mkClean(x.data));
+      o.rev=x.rev||0;if(x.at)o.at=x.at;o.by=x.by||"";mkSetMeta(o);mkRedraw(mid,x.piece,x.part)}
+    if(r.now)since=r.now;
+    if(!r.more||!r.now)break}
+  if(!member&&since)store.set(sk,since);
+  if(redo)mkQueue(500);
+  return Object.assign({},r,{marks:all})}
+// ----- drawing them -----
+function mkFp(src){const b=String(src||"").split(",")[1]||"";let h=2166136261;for(let i=0;i<b.length;i++){h^=b.charCodeAt(i);h=Math.imul(h,16777619)>>>0}
+  return (Math.floor(b.length*3/4)-(b.endsWith("==")?2:b.endsWith("=")?1:0))+"-"+h.toString(36)}
+function mkPathD(o){if(!o.length)return "";const d=["M",mkR(o[0][0],10),mkR(o[0][1],10),"Q"];
+  for(let i=0;i<o.length;i++){const a=o[i],b=o[(i+1)%o.length];d.push(mkR(a[0],10),mkR(a[1],10),mkR((a[0]+b[0])/2,10),mkR((a[1]+b[1])/2,10))}
+  d.push("Z");return d.join(" ")}
+const mkDs=new Map();
+function mkStrokeD(it,live){const k=it.id+"|"+(it.pts||[]).length;if(!live&&mkDs.has(k))return mkDs.get(k);
+  const hl=it.k==="hl",pts=(it.pts||[]).map(p=>[p[0]*1000,p[1]*1000,p[2]==null?0.5:p[2]]),sim=!pts.some(p=>p[2]!==0.5);
+  const d=mkPathD(PF.getStroke(pts,{size:(it.w||(hl?0.025:0.006))*1000,thinning:hl?0:0.6,smoothing:0.5,streamline:0.5,simulatePressure:sim&&!hl,last:!live}));
+  if(!live){if(mkDs.size>5000)mkDs.clear();mkDs.set(k,d)}return d}
+const mkColOf=it=>it.by==="bm"?MK_COL.bm:it.k==="hl"?MK_COL.hl:(MK_COL[it.c]||MK_COL.pencil);
+function mkItemSvg(it,live){const c=mkColOf(it);
+  if(it.k==="stamp")return '<g data-id="'+esc(it.id)+'" transform="translate('+mkR(it.x*1000,10)+' '+mkR(it.y*1000,10)+') scale('+mkR((it.sz||mkSz(it.s))*10,1000)+')" fill="'+c+'" stroke="'+c+'" stroke-linecap="round" stroke-linejoin="round">'+mkStampBody(String(it.s))+'</g>';
+  if(it.k==="hl")return '<path data-id="'+esc(it.id)+'" d="'+mkStrokeD(it,live)+'" fill="'+c+'" fill-opacity="'+(it.by==="bm"?0.3:0.45)+'" style="mix-blend-mode:multiply"/>';
+  return '<path data-id="'+esc(it.id)+'" d="'+mkStrokeD(it,live)+'" fill="'+c+'"/>'}
+// highlighter first, so it sits under the pen and the stamps
+function mkSvg(rec){const L=rec.items;return L.filter(x=>x.k==="hl").concat(L.filter(x=>x.k!=="hl")).map(x=>mkItemSvg(x)).join("")}
+const mkHidden=()=>!!store.get("band.mkHide",false);
+function mkRender(){if(!mk||!mk.svg)return;const s=mk.svg;s.setAttribute("viewBox","0 0 1000 "+mkR(mk.h*1000,10));
+  s.classList.toggle("hid",mkHidden()&&!mk.on);s.innerHTML=mkSvg(mk.rec)+'<path class="mklive"/>'}
+function mkRedraw(mid,pc,pt){if(mk&&mk.mid===mid&&mk.pc===pc&&mk.pt===pt&&!mkDraw){mk.rec=mkLoad(mid,pc,pt);mkRender()}}
+function mkNote(t){const n=$("mkN");if(!n)return;n.textContent=t||"";n.hidden=!t}
+// the picture is on screen (showPart): put its marks over it
+function mkOpen(img,src){mkStop(true);mk=null;const c=mvCur,m=me();if(!c||!m||!img)return;
+  const mid=c.bm||m.id,pc=mkPieceKey(c),pt=c.q;
+  mk={mid:mid,pc:pc,pt:pt,by:c.bm?"bm":"self",rec:mkLoad(mid,pc,pt),fp:mkFp(src),h:1.4,on:false,tool:"pen",col:"pencil",stamp:"",move:false,undo:[],img:img,svg:$("mkO")};
+  const ready=()=>{if(!mk||mk.img!==img)return;if(img.naturalWidth)mk.h=img.naturalHeight/img.naturalWidth;mkRender()};
+  if(img.complete&&img.naturalWidth)ready();else{mkRender();img.addEventListener("load",ready,{once:true})}
+  if(mk.svg){mk.svg.addEventListener("pointerdown",mkDown);mk.svg.addEventListener("pointermove",mkMoveEv);mk.svg.addEventListener("pointerup",mkUp);mk.svg.addEventListener("pointercancel",mkCancelEv)}
+  $("mvMk").hidden=!mkCan();
+  const notes=[],bmIds=mk.rec.items.filter(x=>x.by==="bm").map(x=>x.id);
+  if(!c.bm&&bmIds.length){const o=mkMeta(mid,pc,pt),seen=new Set(o.seenBm||[]);
+    if(bmIds.some(id=>!seen.has(id))){notes.push("The Bandmaster added marks to this part.");o.seenBm=bmIds;mkSetMeta(o)}}
+  if(mk.rec.items.length&&mk.rec.pic&&mk.rec.pic!==mk.fp)notes.push("This music has changed since the marks were made, so they may not line up.");
+  mkNote(notes.join(" "))}
+// ----- Mark up mode -----
+function mkStart(){if(!mk||!mkCan())return;mk.on=true;mk.move=false;mk.undo=[];$("mv").classList.add("mking");$("mv").classList.remove("mkmove");
+  $("mvMk").hidden=true;mvMenu(false);mkBar();mkRender()}
+// Done (or the music closing, or another part): out of Mark up, and send what changed straight away
+function mkStop(quiet){mkDraw=null;if(mk&&mk.on){mk.on=false;mk.undo=[];mkRender()}const v=$("mv");if(v)v.classList.remove("mking","mkmove");
+  const b=$("mkBar");if(b)b.hidden=true;const c=$("mkC");if(c)c.hidden=true;
+  if(!quiet&&mk)$("mvMk").hidden=!mkCan();if(mkWaiting())mkQueue(quiet?2000:0)}
+const MK_IC={pen:'<path d="M4 20l4-1 11-11-3-3L5 16z M14 6l3 3"/>',hl:'<path d="M9 14l-4 6h6l2-3 M9 14l7-10 4 3-7 10z"/>',rub:'<path d="M8 20h12 M4 15l8-9 7 7-6 7H9z"/>',
+  stamp:'<path d="M8 21h8 M6 17h12v-3H6z M10 14V9a2 2 0 1 1 4 0v5"/>',move:'<path d="M12 3v18 M3 12h18 M12 3l-3 3 M12 3l3 3 M12 21l-3-3 M12 21l3-3 M3 12l3-3 M3 12l3 3 M21 12l-3-3 M21 12l-3 3"/>',
+  undo:'<path d="M9 7L4 12l5 5 M4 12h11a5 5 0 0 1 0 10h-3"/>'};
+const mkIcon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+MK_IC[k]+'</svg>';
+function mkBar(){const b=$("mkBar");if(!b||!mk)return;const on=k=>mk.tool===k&&!mk.move,btn=(k,t)=>'<button type="button" class="mkb" data-mk="'+k+'" aria-pressed="'+on(k)+'">'+mkIcon(k)+t+'</button>';
+  let tray="";
+  if(mk.tool==="pen"&&!mk.move&&mk.by!=="bm")tray=MK_PENS.map(p=>'<button type="button" class="mkt mkcol" data-mk="col:'+p[0]+'" aria-pressed="'+(mk.col===p[0])+'"><i style="background:'+MK_COL[p[0]]+'"></i>'+p[1]+'</button>').join("");
+  if(mk.tool==="stamp"&&!mk.move)tray=MK_STAMPS.map(s=>'<button type="button" class="mkt" data-mk="st:'+s[0]+'" aria-pressed="'+(mk.stamp===s[0])+'" aria-label="'+esc(s[1])+'"><svg viewBox="-55 -55 110 110" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" transform="scale('+(s[0]==="cresc"||s[0]==="dim"?0.95:1.1)+')">'+mkStampBody(s[0])+'</g></svg>'+(s[2]?'<small>'+s[2]+'</small>':'')+'</button>').join("");
+  const hint=mk.move?"Move is on: one finger scrolls the music. Tap Move again to draw.":mk.tool==="rub"?"Tap a mark to rub it out.":mk.tool==="stamp"?(mk.stamp?"Tap the music to put it there. Drag a stamp to move it.":"Choose a stamp, then tap the music."):"Draw with one finger. Two fingers scroll.";
+  b.innerHTML=(tray?'<div class="mktray">'+tray+'</div>':'')+'<p class="mkhint">'+hint+'</p><div class="mkbtns">'+btn("pen","Pen")+btn("hl","High&shy;lighter")+btn("rub","Rubber")+btn("stamp","Stamps")
+    +'<button type="button" class="mkb" data-mk="move" aria-pressed="'+mk.move+'">'+mkIcon("move")+'Move</button><button type="button" class="mkb" data-mk="undo"'+(mk.undo.length?'':' disabled')+'>'+mkIcon("undo")+'Undo</button><button type="button" class="btn navy mkdone" data-mk="done">Done</button></div>';
+  b.hidden=false;$("mv").classList.toggle("mkmove",mk.move)}
+function mkAct(b){const a=b.dataset.mk;if(!a)return;
+  if(a==="start"){mkStart();return}
+  if(a==="hide"){store.set("band.mkHide",!mkHidden());mvMenu(false);mkRender();return}
+  if(a==="clear"){mvMenu(false);mkAsk();return}
+  if(a==="clearno"){$("mkC").hidden=true;return}
+  if(a==="clearyes"){$("mkC").hidden=true;mkClear();return}
+  if(!mk||!mk.on)return;
+  if(a==="done"){mkStop(false);return}
+  if(a==="move")mk.move=!mk.move;
+  else if(a==="undo")mkUndo();
+  else if(a.indexOf("col:")===0)mk.col=a.slice(4);
+  else if(a.indexOf("st:")===0)mk.stamp=mk.stamp===a.slice(3)?"":a.slice(3);
+  else{mk.tool=a;mk.move=false}
+  mkBar()}
+// ----- changes -----
+const mkId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function mkChanged(){mk.rec.pic=mk.fp;mkSave(mk.mid,mk.pc,mk.pt,mk.rec);mkRender();if(mk.on)mkBar()}
+function mkAdd(it){if(mk.rec.items.length>=MK_MAX){showMsg("This part is full of marks","Rub some out to add more.");return false}
+  mk.rec.items.push(it);mk.undo.push({t:"add",id:it.id});mkChanged();return true}
+function mkGone(id){mk.rec.gone.push(id);if(mk.rec.gone.length>MK_GONE)mk.rec.gone=mk.rec.gone.slice(-MK_GONE)}
+function mkRemove(id){const i=mk.rec.items.findIndex(x=>x.id===id);if(i<0)return null;const it=mk.rec.items.splice(i,1)[0];mkGone(id);return it}
+function mkUndo(){const u=mk.undo.pop();if(!u)return;
+  if(u.t==="add")mkRemove(u.id);
+  else if(u.t==="del")mk.rec.items.push(Object.assign({},u.it,{id:mkId()}));   // back as a new mark, so a copy elsewhere can't take it away again
+  else if(u.t==="move"){const it=mk.rec.items.find(x=>x.id===u.id);if(it){it.x=u.x;it.y=u.y}}
+  mkChanged()}
+function mkAsk(){const c=$("mkC");if(!c||!mk)return;c.querySelector("p").textContent="Take away all the marks on "+mk.pt+", the Bandmaster's too? This can't be undone.";c.hidden=false}
+// Clear takes away every mark on the part, the player's and the Bandmaster's
+function mkClear(){if(!mk)return;const all=mk.rec.items.slice();if(!all.length)return;for(const x of all)mkRemove(x.id);mk.undo=[];mkChanged();mkQueue(0)}
+// ----- finger, stylus and mouse -----
+let mkDraw=null;const mkTouch=new Set();
+function mkPt(e){const r=mk.svg.getBoundingClientRect();return [mkR((e.clientX-r.left)/r.width,1e4),mkR((e.clientY-r.top)/r.width,1e4)]}
+function mkHit(x,y,stampsOnly){const L=mk.rec.items;
+  for(let i=L.length-1;i>=0;i--){const it=L[i];   // any mark: a player may move or rub out the Bandmaster's marks in their copy too
+    if(it.k==="stamp"){const sz=it.sz||mkSz(it.s),hw=it.s==="cresc"||it.s==="dim"?sz/2:sz*0.7;if(Math.abs(x-it.x)<=hw&&Math.abs(y-it.y)<=Math.max(sz*0.7,0.03))return it;continue}
+    if(stampsOnly)continue;
+    const tol=Math.max((it.w||0.005)/2,0.012),P=it.pts||[];
+    for(let j=0;j<P.length;j++){const a=P[j],b=P[j+1]||a,dx=b[0]-a[0],dy=b[1]-a[1],l2=dx*dx+dy*dy,t=l2?Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/l2)):0;
+      if(Math.hypot(x-(a[0]+t*dx),y-(a[1]+t*dy))<=tol)return it}}
+  return null}
+function mkCap(e){try{mk.svg.setPointerCapture(e.pointerId)}catch(x){}}
+function mkDown(e){if(!mk||!mk.on||mk.move)return;
+  if(e.pointerType==="touch"){mkTouch.add(e.pointerId);if(mkTouch.size>1){mkCancel();return}}   // two fingers: scrolling or zooming
+  if(e.pointerType==="mouse"&&e.button!==0)return;
+  const p=mkPt(e),x=p[0],y=p[1];
+  if(mk.tool==="rub"){e.preventDefault();const it=mkHit(x,y,false);if(it){mkRemove(it.id);mk.undo.push({t:"del",it:it});mkChanged()}return}
+  if(mk.tool==="stamp"){const it=mkHit(x,y,true);
+    if(it){e.preventDefault();mkDraw={id:e.pointerId,drag:it,dx:x-it.x,dy:y-it.y,ox:it.x,oy:it.y};mkCap(e);return}
+    if(mk.stamp){e.preventDefault();mkAdd({id:mkId(),by:mk.by,k:"stamp",s:mk.stamp,c:mk.col,x:x,y:y,sz:mkSz(mk.stamp)})}
+    return}
+  e.preventDefault();
+  mkDraw={id:e.pointerId,pen:e.pointerType==="pen",pts:[[x,y,e.pointerType==="pen"&&e.pressure>0?mkR(e.pressure,100):0.5]]};mkCap(e);mkLive()}
+function mkMoveEv(e){if(!mkDraw||e.pointerId!==mkDraw.id)return;e.preventDefault();
+  if(mkDraw.drag){const p=mkPt(e);mkDraw.drag.x=mkR(p[0]-mkDraw.dx,1e4);mkDraw.drag.y=mkR(p[1]-mkDraw.dy,1e4);mkRender();return}
+  const evs=(e.getCoalescedEvents&&e.getCoalescedEvents())||[];
+  for(const ev of evs.length?evs:[e]){const p=mkPt(ev),l=mkDraw.pts[mkDraw.pts.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])<0.0015)continue;
+    mkDraw.pts.push([p[0],p[1],mkDraw.pen&&ev.pressure>0?mkR(ev.pressure,100):0.5])}
+  mkLive()}
+function mkLive(){const l=mk.svg.querySelector(".mklive");if(!l||!mkDraw||mkDraw.drag)return;const hl=mk.tool==="hl",it={id:"live",k:hl?"hl":"pen",c:mk.col,by:mk.by,w:hl?0.025:0.006,pts:mkDraw.pts};
+  l.setAttribute("d",mkStrokeD(it,true));l.setAttribute("fill",mkColOf(it));l.setAttribute("fill-opacity",hl?"0.45":"1")}
+function mkUp(e){if(e.pointerType==="touch")mkTouch.delete(e.pointerId);if(!mkDraw||e.pointerId!==mkDraw.id)return;const d=mkDraw;mkDraw=null;
+  if(d.drag){if(d.drag.x!==d.ox||d.drag.y!==d.oy){mk.undo.push({t:"move",id:d.drag.id,x:d.ox,y:d.oy});mkChanged()}return}
+  const hl=mk.tool==="hl";if(!mkAdd({id:mkId(),by:mk.by,k:hl?"hl":"pen",c:hl?"hl":mk.col,w:hl?0.025:0.006,pts:d.pts}))mkRender()}
+function mkCancelEv(e){if(e.pointerType==="touch")mkTouch.delete(e.pointerId);if(mkDraw&&e.pointerId===mkDraw.id)mkCancel()}
+function mkCancel(){if(!mkDraw)return;if(mkDraw.drag){mkDraw.drag.x=mkDraw.ox;mkDraw.drag.y=mkDraw.oy}mkDraw=null;mkRender()}
+// the menu's lines for marks: Hide / Show my marks, and Clear all marks on this part
+function mkMenuHtml(){if(!mk||!mvCur)return "";const any=mk.rec.items.length;if(!any)return "";
+  return '<div class="sec">Marks</div><button type="button" class="mvpo" data-mk="hide"><span>'+(mkHidden()?'Show my marks':'Hide my marks')+'</span></button>'
+    +(mkCan()?'<button type="button" class="mvpo" data-mk="clear"><span>Clear all marks on this part</span></button>':'')}
+// after every data load (the shell calls this): a pilot gets marks made on their other phones, and anything waiting is sent
+window.__bandMarksLoad=function(){const m=me();if(mkPilot(m))mkPull().catch(()=>{});if(mkWaiting())mkQueue(1500)};
+addEventListener("online",()=>{if(mkWaiting())mkQueue(500)});
+setTimeout(()=>{if(mkWaiting())mkQueue(0)},3000);   // left from last time the app was open
+// ----- the Bandmaster's marks screen: the app opened with ?marks=<memberId> (from the Hub) -----
+let bm=null;
+function bmPieces(){const out=[],seen=new Set(),pics=D.pics||{};
+  const take=(r,s)=>{if(!r||!r.p||!(pics[r.p]||[]).length)return;const k=mkPieceKey({lid:r.lid,id:r.p});if(seen.has(k))return;seen.add(k);out.push({k:k,p:r.p,lid:r.lid||"",t:r.t,i:r.i||"",s:s})};
+  const walk=M=>{if(!M)return;for(const w of M.weds||[])for(const r of w.reh||[])take(r,w.d);
+    for(const x of M.suns||[]){for(const r of x.list||[])take(r,x.d);for(const r of x.mp||[])take(r,x.d)}
+    for(const e of M.extra||[])for(const r of e.list||[])take(r,e.d)};
+  walk(D.music);walk({extra:D.extra});walk(D.past);return out}
+function bmGo(mid){const m=me(),p=memberById(mid);
+  if(!mkIsBm(m)){openSheet('<div class="dvtop"><h2>Players\' marks</h2><button type="button" class="btn navy" data-close>Close</button></div><p class="err" role="alert">Only the Bandmaster can open other players\' marks</p>',"bmmarks");return}
+  if(!p){openSheet('<div class="dvtop"><h2>Players\' marks</h2><button type="button" class="btn navy" data-close>Close</button></div><p class="muted">That player isn\'t in the band list.</p>',"bmmarks");return}
+  bm={mid:mid,name:p.name,has:new Map(),q:"",sel:null,note:"Looking for their marks…",no:false};
+  for(const o of mkMetas())if(o.m===mid&&mkLoad(mid,o.pc,o.pt).items.length)bm.has.set(o.pc,1);
+  bmShow();
+  mkPull(mid).then(r=>{if(!bm||bm.mid!==mid)return;
+    if(r&&r.ok){bm.note="";for(const x of r.marks||[])if(mkLoad(mid,x.piece,x.part).items.length)bm.has.set(x.piece,1)}
+    else if(r){bm.no=true}
+    else bm.note="";
+    bmShow()}).catch(()=>{if(!bm)return;bm.note="Couldn't reach the band server. Marks from their phone may be missing.";bmShow()})}
+function bmShow(){if(!bm)return;const top='<div class="dvtop"><h2>'+esc(bm.name)+'\'s marks</h2><button type="button" class="btn navy" data-close>Close</button></div>';
+  if(bm.no){openSheet(top+'<p class="err" role="alert">Only the Bandmaster can open other players\' marks</p>',"bmmarks");return}
+  if(bm.sel){const x=bm.sel,p=memberById(bm.mid),own=p?partOn(p,x.s):"",have=(D.pics||{})[x.p]||[],L=mvParts(x.p,own);bm.own=own;
+    openSheet(top+'<p class="sub"><b>'+esc(x.t)+'</b>'+(x.i?'<br>'+esc(x.i):'')+'</p><div class="sec">Choose a part</div><div class="bml">'
+      +(have.includes(own)?'<button type="button" class="btn brass" data-bmq="'+esc(own)+'">'+esc(own)+' (their part)</button>':'')
+      +L.map(q=>'<button type="button" class="btn" data-bmq="'+esc(q)+'">'+esc(q)+'</button>').join("")
+      +'</div><button type="button" class="btn" data-bmback>Back to the pieces</button>',"bmmarks");return}
+  openSheet(top+(bm.note?'<p class="small muted" role="status">'+esc(bm.note)+'</p>':'')+'<input type="search" id="bmQ" class="bmq" placeholder="Find a piece" aria-label="Find a piece" value="'+esc(bm.q)+'"><div class="bml" id="bmL"></div>',"bmmarks");
+  bmList()}
+function bmList(){const box=$("bmL");if(!box||!bm)return;const q=bm.q.trim().toLowerCase();
+  const L=bmPieces().map(x=>Object.assign(x,{m:bm.has.has(x.k)})).filter(x=>!q||(x.t+" "+x.i).toLowerCase().includes(q)).sort((a,b)=>(b.m-a.m)||String(a.t).localeCompare(String(b.t)));
+  bm.list=L;
+  box.innerHTML=L.length?L.map((x,i)=>'<button type="button" class="mvpo" data-bmp="'+i+'"><span>'+esc(x.t)+(x.i?'<small> · '+esc(x.i)+'</small>':'')+'</span>'+(x.m?'<small>Has marks</small>':'')+'</button>').join(""):'<p class="muted">No pieces with music match.</p>'}
+function bmPick(i){if(!bm||!bm.list||!bm.list[i])return;bm.sel=bm.list[i];bmShow()}
+function bmView(q){if(!bm||!bm.sel)return;const x=bm.sel,p=memberById(bm.mid);
+  mvOpen({id:x.p,s:x.s,t:x.t,i:x.i,lid:x.lid,own:bm.own,bm:bm.mid,bmName:p?shortName(p.name):"The player"},q)}
+document.addEventListener("input",e=>{if(e.target&&e.target.id==="bmQ"&&bm){bm.q=e.target.value;bmList()}});
+let bmAsk=(()=>{try{return new URLSearchParams(location.search).get("marks")||""}catch(e){return ""}})();
+function bmTry(){if(!bmAsk||!me())return;const id=bmAsk;bmAsk="";
+  try{const u=new URL(location.href);u.searchParams.delete("marks");history.replaceState(null,"",u.pathname+u.search+u.hash)}catch(e){}
+  bmGo(id)}
+// ---- marks: end ----
 function recSheet(r){const url=String(r.l||"").trim();let body="";
   const yt=ytId(url);
   if(yt)body='<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/'+yt.id+'?rel=0&playsinline=1&autoplay=1&mute=1&enablejsapi=1'+(yt.start?'&start='+yt.start:'')+'" id="recVid" title="'+esc(r.t)+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><button type="button" class="snd" id="recSnd"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Tap for sound</span></button></div><a class="btn wide" href="'+esc(url)+'" target="_blank" rel="noopener">Open in YouTube</a><p class="small muted">If the video won\'t play here, tap Open in YouTube.</p>';
@@ -1167,6 +1517,10 @@ document.addEventListener("click",e=>{
   if(t.closest("#mvClose")){closeMusic();return}
   if(t.closest("#mvMenu")){mvMenu($("mvPop").hidden);return}
   if(t.closest("#mvPrint")){printMusic();return}
+  const mkb=t.closest("[data-mk]");if(mkb&&!mkb.disabled){mkAct(mkb);return}
+  const bmp=t.closest("button[data-bmp]");if(bmp){bmPick(+bmp.dataset.bmp);return}
+  const bmq=t.closest("button[data-bmq]");if(bmq){bmView(bmq.dataset.bmq);return}
+  if(t.closest("button[data-bmback]")){if(bm){bm.sel=null;bmShow()}return}
   const pb=t.closest("button[data-mvp]");if(pb){if(mvCur&&pb.dataset.mvp!==mvCur.q)showPart(pb.dataset.mvp);else mvMenu(false);return}
   if(!$("mvPop").hidden&&!t.closest("#mvPop")){mvMenu(false);return}
   const nb=t.closest("button[data-noted]");if(nb){const n=(D.notes||[]).find(x=>x.id===nb.dataset.noted);if(!n)return;markNoted(n);return}
@@ -1212,7 +1566,7 @@ sel.innerHTML+=D.members.filter(m=>m.player||m.viewer).slice().sort((a,b)=>pickR
 sel.addEventListener("change",()=>{$("pickGo").disabled=!sel.value;pickErr("")});
 function pickDone(id){who=id;store.set("band.who",who);store.set("band.whoSince",D.pwSince||"");if(!(memberById(id)||{}).test)store.set("band.lastWho",id);$("pick").hidden=true;
   const seen=store.get("band.noted",{}),m=me();if(m)myNotes().forEach(n=>{if(seen[n.id]===n.v)markNoted(n)});   // notes read before picking a name
-  loadNotedFor();renderAll();window.scrollTo(0,0);if(window.__bandSrvDecide)window.__bandSrvDecide();if(window.__bandPush)window.__bandPush.resync()}
+  loadNotedFor();renderAll();window.scrollTo(0,0);if(window.__bandSrvDecide)window.__bandSrvDecide();if(window.__bandPush)window.__bandPush.resync();setTimeout(bmTry,300)}
 // ---- role pick: start ----
 function pickErr(t){const el=$("pickErr");el.textContent=t;el.hidden=!t}
 // Anyone holding a role that needs a PIN (D.pinRoles) enters their PIN to get in, unless this phone already holds it.
@@ -1262,6 +1616,7 @@ if(me()&&!store.get("band.notedSynced",false)){const seen=store.get("band.noted"
   (D.notes||[]).forEach(n=>{if(seen[n.id]===n.v&&!q.some(y=>y.id===n.id))q.push({m:who,id:n.id,v:n.v})});store.set("band.notedQ",q);store.set("band.notedSynced",true)}
 setTimeout(flushNoted,1200);loadNotedFor();
 renderAll();
+setTimeout(bmTry,300);   // v8.4: the Bandmaster's marks screen (?marks=<memberId>)
 window.__bandSafe=()=>!queue&&$("sheet").hidden&&$("pick").hidden;
 window.__bandToast=(t,sub)=>showMsg(t,sub);
 window.__bandRerender=function(){mergeX();setTop();if(!D.members.some(m=>m.id===who)){who="";$("pick").hidden=false}tidy();renderAll();setUpd()};
@@ -1273,7 +1628,7 @@ function setUpd(){const u=$("updNow"),b=$("refreshNow"),st=window.__bandStatus||
 (function(){
 "use strict";
 var API="https://script.google.com/macros/s/AKfycbyicvqPU2m1jZ4yLrbjZCFO2o-fEr2UdV1A44Wgd8dOGOhgwjMjfH__ndfWq8qbjNDX/exec",KK="band.k",KD="band.data";
-window.__bandAppVer="8.3";
+window.__bandAppVer="8.4";
 var st={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 var $=function(id){return document.getElementById(id)};
 function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2)}).join("")})}
@@ -1283,7 +1638,7 @@ function callOld(p){var q=Object.keys(p).map(function(k){return encodeURICompone
 // band server (NEW) with a device token instead. Anything going wrong there sends the phone quietly back to the Apps
 // Script for 6 hours. Everyone else only ever calls the Apps Script, as before.
 var NEW="https://band-api.band-api.workers.dev",KS="band.srv",KTK="band.tok",KTM="band.tokM",KDN="band.srvDown",DOWN_MS=6*3600000;
-var EP={data:"/v1/data",send:"/v1/send",noted:"/v1/noted",reply:"/v1/reply",pin:"/v1/pin",setpin:"/v1/setpin",devo:"/v1/devo",sub:"/v1/push/subscribe",unsub:"/v1/push/unsubscribe"};
+var EP={data:"/v1/data",send:"/v1/send",noted:"/v1/noted",reply:"/v1/reply",pin:"/v1/pin",setpin:"/v1/setpin",devo:"/v1/devo",sub:"/v1/push/subscribe",unsub:"/v1/push/unsubscribe",marksPut:"/v1/marks/put",marksList:"/v1/marks/list"};
 function whoNow(){try{return JSON.parse(localStorage.getItem("band.who")||'""')||""}catch(e){return ""}}
 function onNew(){return !!NEW&&st.get(KS)==="new"&&!!st.get(KTK)&&st.get(KTM)===whoNow()}
 function signIn(){var m=whoNow(),k=st.get(KK)||"";if(!NEW||!m||!k)return Promise.resolve(false);
@@ -1313,6 +1668,12 @@ function srvDecide(d){if(!NEW||srvBusy||!whoNow())return;var me=(d&&d.members||[
   else if(!want&&st.get(KS)==="new")leaveNew()}
 function leaveNew(){var was=onNew();st.del(KS);var done=function(){st.del(KTK);st.del(KTM)};
   (was?movePush("new"):Promise.resolve()).catch(function(){}).then(done,done)}
+// v8.4: music marks go only to the new server, with this phone's device token (signing in first if it has none),
+// never to the Apps Script, and a failure never moves the phone off the new server: the app keeps them and tries again.
+window.__bandMarks=function(kind,b){if(!NEW)return Promise.reject(new Error("no server"));if(navigator.onLine===false)return Promise.reject(new Error("offline"));
+  var p=Object.assign({},b,{api:kind==="list"?"marksList":"marksPut"});
+  var ready=st.get(KTK)&&st.get(KTM)===whoNow()?Promise.resolve(true):signIn();
+  return ready.then(function(ok){if(!ok)throw new Error("signin");return callNew(p)})};
 window.__bandSrv=function(){return {pilot:!!window.__bandSrvPilot,on:onNew()}};
 // v7.6: picking a name, or Refresh now, also ends the 6-hour hold a server error put on this phone, so a fault seen
 // once (perhaps under another profile) doesn't keep every profile on the old server for hours
@@ -1348,7 +1709,8 @@ function check(){if(busy)return;busy=true;var k=st.get(KK)||"";var first=!booted
   else status({checking:true,checked:+st.get(KT)||0});
   call({api:"data",k:k,m:whoNow()}).then(function(r){
     if(r&&r.ok){var t=Date.now();st.set(KD,JSON.stringify(r.data));st.set(KT,String(t));srvDecide(r.data);
-      if(first){window.__bandStatus={checked:t};boot(r.data)}else{apply(r.data);status({checked:t})}return}
+      if(first){window.__bandStatus={checked:t};boot(r.data)}else{apply(r.data);status({checked:t})}
+      if(window.__bandMarksLoad)try{window.__bandMarksLoad()}catch(e){}return}
     if(r&&r.error==="password"){st.del(KK);st.del(KD);if(booted){location.reload();return}askPw(k?"The password has changed. Please enter the new one.":"");return}
     throw new Error((r&&r.error)||"unavailable")
   }).catch(function(){
