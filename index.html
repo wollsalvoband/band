@@ -60,6 +60,7 @@ ul.ticks input:disabled+.tk{opacity:.5}
 #noteTop:empty{display:none}   /* no gap above This week when there's no new announcement */
 .wrap>*{min-width:0}
 h1.pg{margin:0;font:800 1.6rem/1.15 var(--f-body)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 .sec{font-weight:700;color:var(--muted);margin-top:4px}
 .month{font:800 1.15rem var(--f-body);margin-top:6px}
 /* notes */
@@ -72,11 +73,6 @@ details.fold .fb{padding:0 14px 14px}
 details.fold .upd{display:block;font-weight:400;font-size:.92rem;color:var(--muted)}
 details.fold .bmw{white-space:pre-wrap;overflow-wrap:anywhere;font-size:1.05rem}
 details.fold .bmw.h{white-space:normal}details.fold .bmw p{margin:0 0 .8em}details.fold .bmw p:last-child{margin-bottom:0}
-.dvban{appearance:none;width:100%;display:flex;align-items:flex-start;gap:10px;text-align:left;background:color-mix(in srgb,var(--navy) 10%,var(--bg));border:0;border-left:4px solid var(--navy);border-radius:4px 10px 10px 4px;padding:10px 12px;font:600 1rem/1.35 var(--f-body);color:var(--ink);cursor:default;-webkit-tap-highlight-color:transparent}
-.dvban .ico{width:20px;height:20px;flex:none;margin-top:1px;color:var(--navy)}.dvban>span:not(.chev){flex:1;min-width:0}
-button.dvban{cursor:pointer}
-.dvban small{display:block;font-weight:400;color:var(--muted)}.dvban .chev{font-size:1.3rem;line-height:1;color:var(--muted);align-self:center}
-.dvban.none{color:var(--muted)}
 article.dc.hl{outline:4px solid var(--brass);outline-offset:2px}
 .dvst{margin-top:4px;font-size:.92rem}.pill{display:inline-block;font-size:.85rem;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--off);color:var(--off-ink)}
 .pill.ok{background:var(--ok-soft);color:var(--ok)}.pill.wait{background:var(--wait-soft);color:var(--wait)}.pill.bad{background:var(--bad-soft);color:var(--bad)}
@@ -242,11 +238,29 @@ ol.mp .mpwh{display:block;font-weight:400;font-size:.85rem;color:var(--muted)}
 ol.mp .mpw{display:block;font-weight:400;color:var(--muted)}
 ol.mp .mpd{font-weight:400;margin-top:3px;white-space:pre-line}
 /* my dates */
-.dhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.seg{display:inline-grid;grid-template-columns:1fr 1fr;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
-.seg button{appearance:none;border:0;background:none;color:var(--muted);min-height:48px;padding:0 12px;font:700 .92rem var(--f-body);display:flex;align-items:center;gap:6px;cursor:pointer}
-.seg button svg{width:20px;height:20px}
-.seg button[aria-pressed="true"]{background:var(--navy);color:var(--on-navy)}
+/* v8.7: one row of raised buttons stays at the top: Past weeks (or Go to this week), Devotions, Calendar (or List). Gold takes you
+   to a date. --dtop is how much is fixed above the row (measured in the script). */
+.dts{overflow-anchor:none}
+.dts .hdr,.dts .updbar{position:sticky;top:0;z-index:13}
+.dts .updbar{top:var(--hdrh,0px)}
+.dhead{position:sticky;top:var(--dtop,0px);z-index:11;background:var(--bg);border-bottom:2px solid var(--line-strong);margin:-10px -16px 0;padding:10px 10px 8px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.1fr) minmax(0,.95fr);gap:6px}
+.dhead.nod{grid-template-columns:minmax(0,1.11fr) minmax(0,1.21fr) minmax(0,.92fr)}
+.dhead.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dhead button{appearance:none;min-width:0;min-height:62px;display:grid;justify-items:center;align-content:center;gap:2px;padding:4px 0;border:2px solid var(--navy);border-bottom-width:5px;border-radius:14px;background:var(--surface);color:var(--navy);font:800 clamp(18px,1rem,19px)/1.15 var(--f-body);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.dhead button:active{border-bottom-width:2px;padding-top:7px}
+.dhead button svg{width:22px;height:22px}
+.dhead button span{font-weight:700}
+.dhead .gold{background:var(--brass-soft);border-color:var(--brass);color:var(--ink)}
+.dhead button.dvn{background:var(--off);border:2px solid var(--off-line);color:var(--off-ink);padding:4px 0;font-size:18px;font-weight:700}
+.dhead .dvn span{font-weight:400}
+@media (max-width:359px){.dhead button{white-space:normal;text-align:center;letter-spacing:-.4px;padding-left:2px;padding-right:2px}.dhead button svg{display:none}}
+@media (max-height:480px){.dts .hdr,.dts .updbar{position:relative;top:auto}}
+#rangeBtn svg{width:26px;height:26px;flex:none}
+#dpast{display:grid;gap:12px}
+#myarea.lst{min-height:calc(100vh - 100px);min-height:calc(100dvh - 100px);align-content:start}
+.dh.nx{grid-template-columns:minmax(0,1fr) auto;column-gap:8px}.dh.nx>*{grid-column:1}.dh.nx>.ntag{grid-column:2;grid-row:1/3;align-self:center}
+.ntag{font:800 max(1rem,18px)/1.2 var(--f-body);background:var(--brass-soft);border:2px solid var(--brass);color:var(--ink);border-radius:999px;padding:3px 12px}
+.dvs{padding:8px 12px;border-left:6px solid var(--brass);border-radius:4px 10px 10px 4px;background:var(--brass-soft);font-weight:800}
 .cal{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:8px}
 .cal .ch{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .cal .ch b{font:800 1.15rem var(--f-body)}
@@ -371,8 +385,10 @@ label.f{display:grid;gap:6px;font-weight:700}
 .pc .tbar{position:sticky;top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line);grid-template-columns:repeat(4,auto);justify-content:center;gap:10px;padding:8px 16px}
 .pc .tbar button{grid-auto-flow:column;align-items:center;gap:10px;min-height:52px;padding:8px 22px;font-size:16px}
 .pc .tbar button svg{width:24px;height:24px}
-.pc #week,.pc #myarea{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
-.pc #myarea>.month,.pc #myarea>#moreBtn,.pc #myarea>p{grid-column:1/-1}
+.pc.dts .hdr,.pc.dts .updbar{position:relative;top:auto}
+.pc .dhead{margin:-20px -24px 0;padding:12px 24px 10px;grid-template-columns:repeat(3,200px)}.pc .dhead.two{grid-template-columns:repeat(2,200px)}
+.pc #week,.pc #myarea,.pc #dpast{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.pc #dpast>.month,.pc #myarea>.month,.pc #myarea>#moreBtn,.pc #myarea>p{grid-column:1/-1}
 .pc .sheet{align-items:center}
 .pc .sheet .inner{border-radius:22px;max-width:560px;max-height:85vh}
 .pc .toast{bottom:24px}
@@ -386,7 +402,7 @@ label.f{display:grid;gap:6px;font-weight:700}
 .dk .leave{align-items:center}
 .dk .leavecard{border-radius:22px;max-width:480px;padding:20px}
 }
-@media (min-width:1024px) and (max-width:1279px){.dk.side #week,.dk.side #myarea{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:1024px) and (max-width:1279px){.dk.side #week,.dk.side #myarea,.dk.side #dpast{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header class="hdr"><div class="hdr-in"><div class="brand"><span id="tbupd"></span></div><div class="hbtns"></div></div></header>
 <div id="updbar" class="updbar" role="status" hidden><div class="updin"><div><b>A new version is ready</b><span>Tap below to get the latest. It takes a moment.</span></div><button type="button" class="btn brass wide" id="updGo">Update now</button></div></div>
@@ -398,9 +414,9 @@ label.f{display:grid;gap:6px;font-weight:700}
   <div id="week" style="display:grid;gap:14px"></div>
 </div>
 <div class="wrap" id="v-dates" hidden>
-  <div class="dhead"><h1 class="pg">My dates</h1><div class="seg" role="group" aria-label="How to show your dates"><button type="button" data-view="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>List</button><button type="button" data-view="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendar</button></div></div>
-  <div id="devoArea"></div>
-  <div class="mgrp"><button class="mrow" id="rangeBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></svg><span>Update Multiple Dates</span><span class="chev" aria-hidden="true">›</span></button></div>
+  <h1 class="vh">My dates</h1>
+  <div class="dhead" id="dhead"></div>
+  <div id="dpast" hidden></div>
   <div id="myarea" style="display:grid;gap:12px"></div>
 </div>
 <div class="wrap" id="v-msg" hidden>
@@ -414,7 +430,7 @@ label.f{display:grid;gap:6px;font-weight:700}
 </main>
 
 <nav class="tbar" id="tbar" aria-label="Sections">
-  <button type="button" data-tab="week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>This week</button>
+  <button type="button" data-tab="week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Home</button>
   <button type="button" data-tab="dates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>My dates</button>
   <button type="button" data-tab="msg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l6 4V6L7 10z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>Announcements<span class="badge" id="mBadge" hidden></span></button>
   <button type="button" data-tab="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button>
@@ -625,19 +641,23 @@ function devoWho(s,M){const w=(M.weds||[]).find(x=>x.d===s),dv=w&&(w.reh||[]).fi
 function offOf(s){return (D.off||{})[s]||null}
 // an extra event's card: purple border, an Extra event tag, its title, date, times, place and note, the same In / away
 // buttons, and its music (This week shows it, My dates has it closed until tapped)
-function evCardHtml(m,i,full){const s=D.sessions[i],x=xOf(s)||{},L=x.list||[];
-  let h='<article class="dc evc" data-s="'+s+'"><span class="evtag">★ Extra event</span><div class="dh"><span class="evt">'+esc(x.t||"Band event")+'</span><span class="dk"><b class="dd" style="font-size:1rem">'+fmt(s,true)+'</b>'+(xWhen(x)?' · '+esc(xWhen(x)):'')+(x.pl?'<br>'+richText(x.pl):'')+'</span></div>'
+// v8.7: My dates marks the next date (nx), and a Wednesday this member is on devotions
+const nxTag=s=>'<span class="ntag">'+(s.slice(0,10)===iso(new Date())?"Today":"Next date")+'</span>';
+function devoStrip(m,s){const W=myDevo(m);if(!W.includes(s))return "";const o=W.filter(x=>x!==s);
+  return '<div class="dvs">You\'re on devotions'+(o.length?'<br>Also '+esc(o.map(x=>fmt(x,true)).join(", ")):'')+'</div>'}
+function evCardHtml(m,i,full,nx){const s=D.sessions[i],x=xOf(s)||{},L=x.list||[];
+  let h='<article class="dc evc" data-s="'+s+'"><span class="evtag">★ Extra event</span><div class="dh'+(nx?' nx':'')+'"><span class="evt">'+esc(x.t||"Band event")+'</span>'+(nx?nxTag(s):'')+'<span class="dk"><b class="dd" style="font-size:1rem">'+fmt(s,true)+'</b>'+(xWhen(x)?' · '+esc(xWhen(x)):'')+(x.pl?'<br>'+richText(x.pl):'')+'</span></div>'
    +(x.n?'<div class="evn">'+richText(x.n)+'</div>':'')+statusHtml(m,i)+pairHtml(m,i);
   if(L.length)h+=full?'<div class="sec">Music</div>'+musicHtml(L,"",null,s):fold("mus-"+s,"Music",musicHtml(L,"",null,s));
   return h+awayHtml(m,i)+visHtml(s)+'</article>'}
-function cardHtml(m,i,full){const s=D.sessions[i],k=kind(s),M=D.music||{},off=offOf(s);
-  if(k==="ev")return evCardHtml(m,i,full);
-  let h='<article class="dc'+(off?' off':'')+'" data-s="'+s+'"><div class="dh"><span class="dd">'+fmt(s,true)+'</span>'+(off?'':'<span class="dk">'+kindLabel(s)+'</span>')+evHtml(s)+'</div>'
+function cardHtml(m,i,full,nx){const s=D.sessions[i],k=kind(s),M=D.music||{},off=offOf(s);
+  if(k==="ev")return evCardHtml(m,i,full,nx);
+  let h='<article class="dc'+(off?' off':'')+'" data-s="'+s+'"><div class="dh'+(nx?' nx':'')+'"><span class="dd">'+fmt(s,true)+'</span>'+(off?'':'<span class="dk">'+kindLabel(s)+'</span>')+evHtml(s)+(nx?nxTag(s):'')+'</div>'
    +(off?'<div class="offst">'+esc(off.l)+(off.n?'<small>'+esc(off.n)+'</small>':'')+'</div>':'')+statusHtml(m,i)+(off?'':pairHtml(m,i));
   if(full&&!off)h+=fullMusicHtml(s,M);
   // My dates: the Sunday's music, Meeting Plan and Band Message Words, each closed until tapped (only when the Bandmaster made them visible)
   // My dates: who's on devotions, the same line This week shows (its two Wednesdays from D.music, later ones from the roster)
-  if(!full&&!off&&k==="wed")h+='<div class="who"><b>Devotions:</b> '+esc(devoWho(s,M)||"Not set yet")+'</div>';
+  if(!full&&!off&&k==="wed")h+=devoStrip(m,s)||'<div class="who"><b>Devotions:</b> '+esc(devoWho(s,M)||"Not set yet")+'</div>';
   if(!full&&!off&&k==="sun"){const w=(M.suns||[]).find(x=>x.d===s);if(w&&(w.list||[]).length)h+=fold("mus-"+s,"Music",musicHtml(w.list,"",null,s));h+=planHtml(s,w)+wordsHtml(s,w)}
   return h+awayHtml(m,i)+visHtml(s)+'</article>'}
 // a section that opens and closes; stays as the member left it until the app is closed (never saved)
@@ -678,26 +698,66 @@ function renderWeek(){const m=me();recs=[];
   const xs=up.filter(i=>kind(D.sessions[i])==="ev"&&D.sessions[i].slice(0,10)<=last);
   $("week").innerHTML=(isViewer(m)?VBAR:"")+([wi,si,...xs].filter(i=>i!=null).sort((a,b)=>a-b).map(i=>cardHtml(m,i,true)).join("")||'<p class="muted">No band dates coming up.</p>')}
 const VBAR='<div class="vbar" role="note"><b>You\'re viewing only</b><span>You can see everything, but you aren\'t on the band\'s player list.</span></div>';
-function renderDates(){const m=me(),area=$("myarea");
-  for(const b of document.querySelectorAll("[data-view]"))b.setAttribute("aria-pressed",String(b.dataset.view===dview));
-  const dva=$("devoArea");if(!m){area.innerHTML="";if(dva)dva.innerHTML="";return}
-  const up=upcoming(),banner="";if(dva)dva.innerHTML=devoBanner(m);$("rangeBtn").parentNode.hidden=isViewer(m);if(dva&&isViewer(m))dva.innerHTML="";
-  if(dview==="cal"){area.innerHTML=banner+calHtml(m,up);return}
-  // 10 dates, then 10 more with each tap of Show more dates, up to the 12 months the app has
-  const list=up.slice(0,shown);let h="",mon=null;
-  for(const i of list){const s=D.sessions[i],mm=P(s).getMonth();if(mm!==mon){mon=mm;h+='<div class="month">'+MONL[mm]+'</div>'}h+=cardHtml(m,i,false)}
+// v8.7: one list. Past weeks sit above the next date, where My dates always opens. While you are well down the coming dates
+// the past weeks are put away (pastOff), so a scroll up stops at the next date; once the list has come to rest there they go
+// back in above it, without the screen moving. Each refresh redraws the list, so it holds the place you were reading.
+let pastOff=false,dTouch=false,dRestT=null;
+const DGAP=14,onDates=()=>tab==="dates"&&!$("v-dates").hidden;
+const DI={up:'<path d="M6 15l6-6 6 6"/>',cal:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'};
+const dIco=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+DI[k]+'</svg>';
+const MULTI=id=>'<button type="button" class="btn wide" id="'+id+'">'+dIco("cal")+'Update Multiple Dates</button>';
+// the part of the page the fixed rows cover: the header and any "new version" bar, or the tabs on a PC
+function dTop(){const R=document.documentElement,H=document.querySelector(".hdr"),U=$("updbar"),T=$("tbar");let h=0;
+  if(T&&getComputedStyle(T).position==="sticky")h=T.offsetHeight;
+  else if(H&&getComputedStyle(H).position==="sticky"){h=H.offsetHeight;R.style.setProperty("--hdrh",h+"px");if(U&&!U.hidden)h+=U.offsetHeight}
+  R.style.setProperty("--dtop",h+"px");return h}
+// where the first thing under the fixed row belongs, measured from the top of the screen
+const dLine=()=>dTop()+$("dhead").offsetHeight+DGAP;
+const dAway=()=>$("myarea").getBoundingClientRect().top-dLine();   // above 0: in past weeks. Below 0: down the coming dates
+function dScroll(el,smooth){const y=Math.max(0,window.scrollY+el.getBoundingClientRect().top-dLine());
+  window.scrollTo({top:y,behavior:smooth&&!matchMedia("(prefers-reduced-motion:reduce)").matches?"smooth":"auto"})}
+function dHome(smooth){if(onDates())dScroll($("myarea"),smooth)}
+function dHead(){const m=me(),h=$("dhead");if(!h)return;if(!m){h.innerHTML="";return}
+  const cal=dview==="cal",vw=isViewer(m),W=vw?[]:myDevo(m),home=!cal&&(!onDates()||Math.abs(dAway())<=120),np=home&&!$("dpast").firstChild;
+  const cls="dhead"+(vw?" two":W.length?"":" nod");if(h.className!==cls)h.className=cls;
+  const x=(home?'<button type="button" data-dgo="past"'+(np?' disabled':'')+'>'+dIco("up")+'Past weeks</button>':'<button type="button" class="gold" data-dgo="home"><span>Go to</span>this week</button>')
+   +(vw?'':W.length?'<button type="button" class="gold" data-devogo="'+W[0]+'"><span>Devotions</span>'+esc(fmt(W[0],true))+'</button>':'<button type="button" class="dvn" data-dgo="nodevo"><span>Devotions</span>Not rostered</button>')
+   +'<button type="button" data-view="'+(cal?"list":"cal")+'">'+dIco(cal?"list":"cal")+(cal?"List":"Calendar")+'</button>';
+  if(h._x===x)return;const f=h.contains(document.activeElement)?[...h.children].indexOf(document.activeElement):-1;
+  h._x=x;h.innerHTML=x;if(f>=0&&h.children[f])h.children[f].focus({preventScroll:true})}
+// change the list without the screen moving: the first card in view stays where it was
+function dKeep(fn){if(!onDates()||dview==="cal"){fn();return}
+  const line=dLine(),c=[...document.querySelectorAll("#dpast article[data-s],#myarea article[data-s]")].find(a=>{const b=a.getBoundingClientRect();return b.height&&b.bottom>line}),s=c&&c.dataset.s,y=c&&c.getBoundingClientRect().top;
+  fn();const n=s&&[...document.querySelectorAll("#dpast article[data-s],#myarea article[data-s]")].find(a=>a.dataset.s===s&&a.getBoundingClientRect().height);
+  if(n){const d=n.getBoundingClientRect().top-y;if(Math.abs(d)>.5)window.scrollTo(0,window.scrollY+d)}}
+function pastShow(on){if(pastOff===!on)return;dKeep(()=>{pastOff=!on;$("dpast").hidden=!on||!$("dpast").firstChild})}
+function dRest(){if(dTouch||!onDates()||dview==="cal"||!$("sheet").hidden||!$("mv").hidden)return;
+  if(pastOff){if(window.scrollY<60)pastShow(true)}else if(dAway()<-250)pastShow(false);dHead()}
+function dGo(k){if(k==="nodevo"){if(!queue||queue.failed)showMsg("You're not on the devotions roster at the moment.");return}
+  if(k==="home"){if(dview==="cal"){dview="list";renderDates();dHome(false);dHead()}else dHome(true);return}
+  pastShow(true);const p=$("dpast").querySelectorAll("article");if(p.length)dScroll(p[p.length-1],true)}
+window.addEventListener("scroll",()=>{if(!onDates())return;dHead();clearTimeout(dRestT);dRestT=setTimeout(dRest,180)},{passive:true});
+document.addEventListener("touchstart",()=>{dTouch=true},{passive:true});
+for(const k of ["touchend","touchcancel"])document.addEventListener(k,e=>{dTouch=e.touches.length>0;if(onDates()){clearTimeout(dRestT);dRestT=setTimeout(dRest,180)}},{passive:true});
+window.addEventListener("resize",()=>{if(onDates()){dTop();dHead()}});
+function renderDates(){const m=me();if(!m){$("myarea").innerHTML=$("dpast").innerHTML="";$("dpast").hidden=true;dHead();return}
+  dKeep(()=>drawDates(m));dHead()}
+function drawDates(m){const area=$("myarea"),old=$("dpast"),up=upcoming();area.classList.toggle("lst",dview!=="cal");
+  if(dview==="cal"){old.innerHTML="";old.hidden=true;area.innerHTML=calHtml(m,up);return}
+  let h="",mon=null;
+  for(const s of pastDates(up)){const mm=P(s).getMonth();if(mm!==mon){mon=mm;h+='<div class="month">'+MONL[mm]+'</div>'}h+=pastCardHtml(m,s)}
+  old.innerHTML=h;old.hidden=pastOff||!h;
+  // 10 dates, then 10 more with each tap of Show more dates, up to the 12 months the app has. No month over the first date
+  const list=up.slice(0,shown);h="";mon=null;
+  for(const i of list){const s=D.sessions[i],mm=P(s).getMonth();if(mon!==null&&mm!==mon)h+='<div class="month">'+MONL[mm]+'</div>';mon=mm;h+=cardHtml(m,i,false,i===up[0])}
   if(up.length>list.length)h+='<button type="button" class="btn wide" id="moreBtn">Show more dates, to '+fmt(D.sessions[up[Math.min(up.length,shown+10)-1]],true)+'</button>';
-  area.innerHTML=banner+(h||'<p class="muted">No band dates coming up.</p>')}
-// Devotions banner at the top of My dates: this member's upcoming Wednesdays on the devotions roster (with the coordinator's
-// latest changes). Tapping it goes to the next one in the list and outlines it for a few seconds. Read-only.
-const DV_ICO='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>';
+  area.innerHTML=h||'<p class="muted">No band dates coming up.</p>'}
+// this member's upcoming Wednesdays on the devotions roster (with the coordinator's latest changes). The Devotions button goes
+// to the next one in the list and outlines it for a few seconds. Read-only.
 function myDevo(m){return upcoming().map(i=>D.sessions[i]).filter(s=>kind(s)==="wed"&&((D.devo||{})[s]||{}).m===m.id)}
-function devoBanner(m){const W=myDevo(m);
-  if(!W.length)return '<div class="dvban none" role="note">'+DV_ICO+'<span>Devotions: you\'re not rostered</span></div>';
-  return '<button type="button" class="dvban" data-devogo="'+W[0]+'">'+DV_ICO+'<span>Devotions: you\'re on '+esc(fmt(W[0],true))+(W.length>1?'<small>Also '+esc(W.slice(1).map(s=>fmt(s,true)).join(", "))+'</small>':'')+'</span><span aria-hidden="true" class="chev">›</span></button>'}
 function devoGo(s){const i=D.sessions.indexOf(s);if(i<0)return;dview="list";
   const k=upcoming().indexOf(i);if(k>=shown)shown=Math.ceil((k+1)/10)*10;renderDates();
-  const c=document.querySelector('#myarea article[data-s="'+s+'"]');if(!c)return;c.scrollIntoView({behavior:"smooth",block:"center"});
+  const c=document.querySelector('#myarea article[data-s="'+s+'"]');if(!c)return;dScroll(c,true);
   c.classList.add("hl");setTimeout(()=>c.classList.remove("hl"),3500)}
 // past band dates the calendar can show (D.past, the last 8 weeks), and its months, oldest first
 // plus any date in D.sessions that has finished since the data was published (e.g. today's Sunday after 1pm), so it
@@ -724,8 +784,8 @@ function calHtml(m,up){const past=pastDates(up);if(!up.length&&!past.length)retu
     else{const e=isViewer(m)?{st:"vo"}:eff(m,i),off=offOf(s);g+='<button type="button" class="d '+e.st+(off?' off':'')+(i===calSel?' sel':'')+'" data-day="'+i+'" aria-label="'+esc(fmtLong(s))+', '+esc(off?off.l:e.st==="vo"?"band date":ST[e.st][0])+'">'+d+(off?'<small aria-hidden="true">No band</small>':'')+'</button>'}}
   const pi=months.indexOf(calM);
   return '<div class="cal"><div class="ch"><button type="button" class="ib" data-cm="-1" aria-label="Previous month"'+(pi<=0?' disabled':'')+'>‹</button><b>'+MONL[mo-1]+' '+y+'</b><button type="button" class="ib" data-cm="1" aria-label="Next month"'+(pi>=months.length-1?' disabled':'')+'>›</button></div>'
-   +'<div class="grid7">'+g+'</div><div class="leg">'+(isViewer(m)?'':'<span><i style="background:var(--ok-soft);border:1px solid var(--ok)"></i>In</span><span><i style="background:var(--bad)"></i>Away</span><span><i style="border:2px dashed var(--wait)"></i>Sent</span>')+(pM.length?'<span><i style="background:var(--off);border:2px solid var(--line)"></i>Past</span>':'')+(inM.some(i=>offOf(D.sessions[i]))?'<span><i style="background:var(--off);border:2px dashed var(--off-line)"></i>No band</span>':'')+'</div></div>'
-   +(calPast?past.filter(k=>k.slice(0,10)===calPast.slice(0,10)).map(k=>pastCardHtml(m,k)).join(""):calSel!=null?up.filter(j=>D.sessions[j].slice(0,10)===D.sessions[calSel].slice(0,10)).map(j=>cardHtml(m,j,false)).join(""):'')}
+   +'<div class="grid7">'+g+'</div><div class="leg">'+(isViewer(m)?'':'<span><i style="background:var(--ok-soft);border:1px solid var(--ok)"></i>In</span><span><i style="background:var(--bad)"></i>Away</span><span><i style="border:2px dashed var(--wait)"></i>Sent</span>')+(pM.length?'<span><i style="background:var(--off);border:2px solid var(--line)"></i>Past</span>':'')+(inM.some(i=>offOf(D.sessions[i]))?'<span><i style="background:var(--off);border:2px dashed var(--off-line)"></i>No band</span>':'')+'</div></div>'+(isViewer(m)?'':MULTI("rangeBtn"))
+   +(calPast?past.filter(k=>k.slice(0,10)===calPast.slice(0,10)).map(k=>pastCardHtml(m,k)).join(""):calSel!=null?up.filter(j=>D.sessions[j].slice(0,10)===D.sessions[calSel].slice(0,10)).map(j=>cardHtml(m,j,false,j===up[0])).join(""):'')}
 // Every note asks for Noted (ack only adds one reminder), and can offer answers to tap (rs.k "one" or "many") or take a written reply (rs.k "text").
 // Sending a reply also counts as Noted. A member only ever sees their own reply (D.myReplies, or the one just sent).
 const rsel={};   // replies being chosen or typed, by note id, kept while the app is open so a refresh doesn't lose them
@@ -787,10 +847,12 @@ function renderNotes(){const {fresh,old}=notesSplit();
   $("noteTop").innerHTML=fresh.length?noteHtml(fresh[0],true)+(fresh.length>1?'<p class="more">'+(fresh.length-1)+' more in Announcements</p>':''):'';
   $("msgs").innerHTML=(fresh.map(n=>noteHtml(n,true)).join("")+old.map(n=>noteHtml(n,false)).join(""))||'<p class="muted">No announcements from the Bandmaster yet.</p>';
   const b=$("mBadge");b.hidden=!fresh.length;b.textContent=fresh.length}
-function renderTabs(){for(const v of ["week","dates","msg","menu"])$("v-"+v).hidden=v!==tab;
+function renderTabs(){document.documentElement.classList.toggle("dts",tab==="dates");for(const v of ["week","dates","msg","menu"])$("v-"+v).hidden=v!==tab;
   for(const b of document.querySelectorAll("#tbar button"))if(b.dataset.tab===tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")}
 function renderAll(){mpWant.clear();mergeX();renderTabs();renderNotes();renderWeek();renderDates();renderMenu();renderToast();mpSchedule()}
-function setTab(t){tab=t;if(PAGEK.includes(sheetKind))closeSheet();if(t==="menu")renderMenu();renderTabs();window.scrollTo(0,0)}
+function setTab(t){tab=t;if(PAGEK.includes(sheetKind))closeSheet();if(t==="menu")renderMenu();
+  if(t==="dates"){dview="list";pastOff=false;renderTabs();renderDates();dHome(false);dHead();return}   // always opens on the next date
+  renderTabs();window.scrollTo(0,0)}
 let hiddenAt=0;
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){hiddenAt=Date.now();return}
   if(hiddenAt&&Date.now()-hiddenAt>300000){dview="list";shown=10;calM=null;calSel=null;calPast=null;renderDates();setTab("week")}hiddenAt=0});
@@ -840,11 +902,12 @@ const PAGEK=["size","range","dvroster","switch","ownpin","dvchoose"];
 // a page's top line: a back arrow (leaves without saving) and its title
 const pageTop=(title,back,attr)=>'<div class="pgtop"><button type="button" class="back" '+(attr||"data-close")+' aria-label="Back to '+back+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2>'+title+'</h2></div>';
 // Settings and Update Multiple Dates are pages in the tab's space: it sits between the header and the tab bar (below both on a PC)
-function pageFit(sh){window.scrollTo(0,0);pageEdges(sh)}
+// (My dates keeps its place behind the page)
+function pageFit(sh){if(tab!=="dates")window.scrollTo(0,0);pageEdges(sh)}
 function pageEdges(sh){const hd=document.querySelector(".hdr"),tb=$("tbar"),ub=$("updbar");
   const atBot=!!tb&&getComputedStyle(tb).position==="fixed";
   let top=hd?hd.getBoundingClientRect().bottom:0;if(ub&&!ub.hidden)top=Math.max(top,ub.getBoundingClientRect().bottom);if(tb&&!atBot)top=Math.max(top,tb.getBoundingClientRect().bottom);
-  sh.style.setProperty("--pgTop",top+"px");sh.style.setProperty("--pgBot",(atBot?tb.offsetHeight:0)+"px")}
+  sh.style.setProperty("--pgTop",Math.max(0,top)+"px");sh.style.setProperty("--pgBot",(atBot?tb.offsetHeight:0)+"px")}
 // Settings (and Change my PIN), Update Multiple Dates, Devotions Manager and Switch profile are full-screen pages with a back arrow
 function openSheet(html,k){const was=sheetKind;sheetKind=k;const sh=$("sheet");const pg=PAGEK.includes(k);const fresh=sh.hidden;if(sh.classList){sh.classList.toggle("still",!fresh&&(was===k||!PAGEK.includes(was)));sh.classList.toggle("page",pg);sh.classList.remove("lv")}if(pg)pageFit(sh);$("sheetInner").innerHTML=html;$("sheet").hidden=false;if(fresh)$("sheetInner").scrollTop=0;deskOpen(pg,fresh)}
 function closeSheet(){const c=sheetKind==="dvpin"&&pinCtx;pinCtx=null;$("sheet").hidden=true;$("sheetInner").innerHTML="";sheetKind=null;deskClose();if(c&&c.cancel)c.cancel()}
@@ -868,14 +931,15 @@ window.addEventListener("scroll",()=>{if(isDk()&&!$("sheet").hidden&&$("sheet").
 const REASONS=["Holidays","Work","Unwell","Family","Other"];
 function reasonsHtml(){return '<div class="reasons">'+REASONS.map(r=>'<button type="button" data-reason="'+r+'" aria-pressed="'+(reason===r)+'">'+r+'</button>').join("")+'</div>'+(reason==="Other"?'<input type="text" id="rOther" maxlength="60" placeholder="Type a short reason (optional)">':'')}
 function confirmSheet(i,want){const s=D.sessions[i],x=xOf(s);pendingSet={i,want};reason="";
-  if(want==="away")openSheet('<h2>Away '+(x?'for '+esc(x.t)+', ':'on ')+esc(fmtLong(s))+'?</h2><p class="sub">Add a reason if you like. You can skip this.</p><div id="rbox">'+reasonsHtml()+'</div>'+noteBox(want)+'<button type="button" class="btn brass" data-confirm>Submit to Bandmaster for noting</button><button type="button" class="btn" data-close>Cancel the change</button>',"confirm");
+  if(want==="away")openSheet('<h2>Away '+(x?'for '+esc(x.t)+', ':'on ')+esc(fmtLong(s))+'?</h2><p class="sub">Add a reason if you like. You can skip this.</p><div id="rbox">'+reasonsHtml()+'</div>'+noteBox(want)+'<button type="button" class="btn brass" data-confirm>Submit to Bandmaster for noting</button><button type="button" class="btn" id="rangeMore">Away for more dates?<br>Update Multiple Dates</button><button type="button" class="btn" data-close>Cancel the change</button>',"confirm");
   else openSheet('<h2>Can make it '+(x?'to '+esc(x.t)+', ':'on ')+esc(fmtLong(s))+'?</h2><p class="sub">We\'ll let the Bandmaster know you\'ll be there.</p>'+noteBox(want)+'<button type="button" class="btn brass" data-confirm>Submit to Bandmaster for noting</button><button type="button" class="btn" data-close>Cancel the change</button>',"confirm")}
 function noteBox(want){return '<label class="fl" for="bNote"><span>Note for the Bandmaster <span class="opt">(optional)</span></span><textarea id="bNote" rows="2" maxlength="300" placeholder="'+(want==="away"?"For example, back for Thursday practice":"For example, I can bring the stands")+'"></textarea></label>'}
 function noteVal(){const n=$("bNote");return n?n.value.replace(/\s+/g," ").trim().slice(0,300):""}
 function reasonVal(){if(reason!=="Other")return reason;const o=$("rOther");return (o&&o.value.trim())||"Other"}
-function rangeSheet(){const m=me();if(!m||isViewer(m))return;reason="";
-  const t=new Date(),f=iso(t),l=iso(new Date(t.getFullYear(),t.getMonth(),t.getDate()+14));
-  openSheet(pageTop("Update Multiple Dates","My dates","data-rgback")+'<div class="two"><label class="fl">First day away<input type="date" id="rgF" value="'+f+'"></label><label class="fl">Day you\'re back<input type="date" id="rgT" value="'+l+'"></label></div><div id="rgList"></div><div class="sec">Reason (optional)</div><div id="rbox">'+reasonsHtml()+'</div>'+noteBox("away")+'<button type="button" class="btn brass" data-rgo>Submit to Bandmaster for noting</button><button type="button" class="btn" data-close>Cancel the change</button>'
+// from: the date of the I'm away box it was opened from, else today
+function rangeSheet(from){const m=me();if(!m||isViewer(m))return;reason="";
+  const t=from?P(from):new Date(),f=iso(t),l=iso(new Date(t.getFullYear(),t.getMonth(),t.getDate()+14));
+  openSheet(pageTop("Update Multiple Dates",tab==="dates"?"My dates":"Home","data-rgback")+'<div class="two"><label class="fl">First day away<input type="date" id="rgF" value="'+f+'"></label><label class="fl">Day you\'re back<input type="date" id="rgT" value="'+l+'"></label></div><div id="rgList"></div><div class="sec">Reason (optional)</div><div id="rbox">'+reasonsHtml()+'</div>'+noteBox("away")+'<button type="button" class="btn brass" data-rgo>Submit to Bandmaster for noting</button><button type="button" class="btn" data-close>Cancel the change</button>'
    +'<div class="leave" id="rgLeave" hidden><div class="leavecard" role="alertdialog" aria-labelledby="rgLvT"><h2 id="rgLvT">Leave without saving?</h2><p class="sub">The dates you entered won\'t be sent to the Bandmaster.</p><button type="button" class="btn brass" data-close>Leave without saving</button><button type="button" class="btn" data-rgstay>Keep editing</button></div></div>',"range");
   rangeSel=null;rangeDirty=false;rangeList()}
 // the back arrow on Update Multiple Dates: straight out if nothing was changed, otherwise ask first
@@ -1524,13 +1588,15 @@ document.addEventListener("click",e=>{
   const pb=t.closest("button[data-mvp]");if(pb){if(mvCur&&pb.dataset.mvp!==mvCur.q)showPart(pb.dataset.mvp);else mvMenu(false);return}
   if(!$("mvPop").hidden&&!t.closest("#mvPop")){mvMenu(false);return}
   const nb=t.closest("button[data-noted]");if(nb){const n=(D.notes||[]).find(x=>x.id===nb.dataset.noted);if(!n)return;markNoted(n);return}
-  const vb=t.closest("button[data-view]");if(vb){dview=vb.dataset.view;renderDates();return}
+  const vb=t.closest("button[data-view]");if(vb){dview=vb.dataset.view;renderDates();if(dview==="cal")window.scrollTo(0,0);else dHome(false);dHead();return}
+  const dgo=t.closest("button[data-dgo]");if(dgo){dGo(dgo.dataset.dgo);return}
   const cm=t.closest("button[data-cm]");if(cm){const months=calMonths(upcoming());const k=months.indexOf(calM)+(+cm.dataset.cm);if(months[k]){calM=months[k];calSel=null;calPast=null}renderDates();return}
   const dy=t.closest("button[data-day]");if(dy){calSel=+dy.dataset.day;calPast=null;renderDates();return}
   const pd=t.closest("button[data-pday]");if(pd){calPast=pd.dataset.pday;calSel=null;renderDates();return}
   if(t.closest("#moreBtn")){shown+=10;renderDates();return}
   const dg=t.closest("[data-devogo]");if(dg){devoGo(dg.dataset.devogo);return}
   if(t.closest("#rangeBtn")){rangeSheet();return}
+  if(t.closest("#rangeMore")){const s=pendingSet&&D.sessions[pendingSet.i];pendingSet=null;rangeSheet(s);return}
   if(t.closest("#sizeBtn")){sizeSheet();return}
   if(t.closest("#switchAsk")){switchSheet();return}
   if(t.closest("#dvOpen")){dvN=12;dvRoster();return}
@@ -1628,7 +1694,7 @@ function setUpd(){const u=$("updNow"),b=$("refreshNow"),st=window.__bandStatus||
 (function(){
 "use strict";
 var API="https://script.google.com/macros/s/AKfycbyicvqPU2m1jZ4yLrbjZCFO2o-fEr2UdV1A44Wgd8dOGOhgwjMjfH__ndfWq8qbjNDX/exec",KK="band.k",KD="band.data";
-window.__bandAppVer="8.5";
+window.__bandAppVer="8.7";
 var st={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 var $=function(id){return document.getElementById(id)};
 function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2)}).join("")})}
