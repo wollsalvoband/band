@@ -1929,22 +1929,32 @@ function setUpd(){const u=$("updNow"),b=$("refreshNow"),st=window.__bandStatus||
 (function(){
 "use strict";
 var API="https://script.google.com/macros/s/AKfycbyicvqPU2m1jZ4yLrbjZCFO2o-fEr2UdV1A44Wgd8dOGOhgwjMjfH__ndfWq8qbjNDX/exec",KK="band.k",KD="band.data";
-window.__bandAppVer="9.5";
+window.__bandAppVer="9.6";
 var st={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 var $=function(id){return document.getElementById(id)};
 function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2)}).join("")})}
-function callOld(p){var q=Object.keys(p).map(function(k){return encodeURIComponent(k)+"="+encodeURIComponent(p[k])}).join("&");
-  return fetch(API+"?"+q,{redirect:"follow",cache:"no-store",keepalive:p.api==="send"||p.api==="noted"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})}
+// v9.6: a fallback from the new server this phone hasn't reported yet goes along as fb (srvNote below), until the Apps Script has answered
+function callOld(p){var fb=srvPend();if(fb)p=Object.assign({},p,{fb:fb,fbm:whoNow()});var q=Object.keys(p).map(function(k){return encodeURIComponent(k)+"="+encodeURIComponent(p[k])}).join("&");
+  return fetch(API+"?"+q,{redirect:"follow",cache:"no-store",keepalive:p.api==="send"||p.api==="noted"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
+    .then(function(r){if(fb&&r&&r.error!=="password"&&r.error!=="unavailable"&&srvPend()===fb)st.del(KFB);return r})}
 // ----- Phase 3 pilot: a member ticked "Use the new band server" in the Hub (data member.srv "new") talks to the new
 // band server (NEW) with a device token instead. Anything going wrong there sends the phone quietly back to the Apps
 // Script for 6 hours. Everyone else only ever calls the Apps Script, as before.
 var NEW="https://band-api.band-api.workers.dev",KS="band.srv",KTK="band.tok",KTM="band.tokM",KDN="band.srvDown",DOWN_MS=6*3600000;
 var EP={data:"/v1/data",send:"/v1/send",noted:"/v1/noted",reply:"/v1/reply",pin:"/v1/pin",setpin:"/v1/setpin",devo:"/v1/devo",sub:"/v1/push/subscribe",unsub:"/v1/push/unsubscribe",marksPut:"/v1/marks/put",marksList:"/v1/marks/list"};
+// v9.6: for the Hub's migration tracker. The first failure not yet reported is kept as "<member>|<ms>|<why>" and callOld
+// sends it. A failed sign-in (tried again at every data load) is noted once an hour at most.
+var KFB="band.srvFb",KFT="band.srvFbAt";
+function srvPend(){var f=(st.get(KFB)||"").split("|");return f.length===3&&f[0]&&f[0]===whoNow()?f[1]+"|"+f[2]:""}
+function srvNote(why){if(navigator.onLine===false||srvPend()||!whoNow())return;var now=Date.now();
+  if(/^signin/.test(why)){if(now-(+st.get(KFT)||0)<3600000)return;st.set(KFT,String(now))}
+  st.set(KFB,whoNow()+"|"+now+"|"+String(why||"failed").replace(/[^A-Za-z0-9 .-]/g,"").slice(0,40))}
 function whoNow(){try{return JSON.parse(localStorage.getItem("band.who")||'""')||""}catch(e){return ""}}
 function onNew(){return !!NEW&&st.get(KS)==="new"&&!!st.get(KTK)&&st.get(KTM)===whoNow()}
 function signIn(){var m=whoNow(),k=st.get(KK)||"";if(!NEW||!m||!k)return Promise.resolve(false);
   return fetch(NEW+"/v1/auth/device",{method:"POST",cache:"no-store",headers:{"content-type":"application/json"},body:JSON.stringify({k:k,m:m})})
-    .then(function(r){return r.json()}).then(function(r){if(r&&r.ok&&r.token){st.set(KTK,r.token);st.set(KTM,m);return true}return false},function(){return false})}
+    .then(function(r){return r.json()}).then(function(r){if(r&&r.ok&&r.token){st.set(KTK,r.token);st.set(KTM,m);return true}srvNote("signin "+((r&&r.error)||"failed"));return false})
+    .catch(function(){srvNote("signin no answer");return false})}
 function callNew(p){var b={};Object.keys(p).forEach(function(x){if(x!=="api"&&x!=="k"&&x!=="m")b[x]=p[x]});
   var go=function(){var o={cache:"no-store",headers:{authorization:"Bearer "+(st.get(KTK)||"")},keepalive:p.api==="send"||p.api==="noted"};
     if(p.api!=="data"){o.method="POST";o.headers["content-type"]="application/json";o.body=JSON.stringify(b)}
@@ -1952,12 +1962,12 @@ function callNew(p){var b={};Object.keys(p).forEach(function(x){if(x!=="api"&&x!
   // a 401 means sign in again (once); if that fails too, the phone goes back to the Apps Script
   return go().then(function(r){if(r.status!==401)return r;return signIn().then(function(ok){if(!ok)throw new Error("signin");return go()})})
     .then(function(r){if(r.status===401||r.status>=500)throw new Error("HTTP "+r.status);return r.json()})}
-function srvDown(){st.set(KDN,String(Date.now()));leaveNew()}
+function srvDown(e){var w=String((e&&e.message)||"");if(w!=="signin")srvNote(/^HTTP /.test(w)?w:"no answer");st.set(KDN,String(Date.now()));leaveNew()}
 // reads fall back to the Apps Script at once; a write that failed isn't sent twice: it fails, and the next try goes to the Apps Script
 // v7.3: a phone that is offline (navigator.onLine false) stays on the new server: nothing there is wrong, and moving
 // servers offline used to drop its alerts.
 function call(p){if(!onNew()||!EP[p.api])return callOld(p);
-  return callNew(p).catch(function(e){if(navigator.onLine===false)throw e;srvDown();if(p.api==="data")return callOld(p);throw e})}
+  return callNew(p).catch(function(e){if(navigator.onLine===false)throw e;srvDown(e);if(p.api==="data")return callOld(p);throw e})}
 // after every data load, and (v7.5) as soon as a name is picked: move this phone to or from the new server as the Hub's
 // tick says for whoever is signed in. While nobody is (the name list after Switch profile), nothing changes: before v7.5 a
 // data load there took the phone off the new server, and picking a name didn't look again until the next data load.
