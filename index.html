@@ -65,7 +65,7 @@ h1.pg{margin:0;font:800 1.6rem/1.15 var(--f-body)}
 .month{font:800 1.15rem var(--f-body);margin-top:6px}
 /* notes */
 details.fold{border:2px solid var(--line);border-radius:14px;background:var(--bg)}
-details.fold summary{list-style:none;cursor:pointer;min-height:56px;display:flex;align-items:center;gap:10px;padding:10px 14px;font-weight:800;font-size:1.05rem;-webkit-tap-highlight-color:transparent}
+details.fold summary{list-style:none;cursor:pointer;min-height:56px;display:flex;align-items:center;gap:10px;padding:10px 14px;font-weight:800;font-size:1.1rem;-webkit-tap-highlight-color:transparent}
 details.fold summary::-webkit-details-marker{display:none}
 details.fold summary::before{content:"\25B6";color:var(--brass);font-size:.85rem}
 details.fold[open] summary::before{content:"\25BC"}
@@ -161,6 +161,8 @@ ol.mus{margin:0;padding-left:1.4em;display:grid;gap:8px}
 ol.mus .mrow{display:grid;gap:8px;justify-content:stretch}
 .mbtns{display:flex;gap:8px;flex-wrap:wrap}
 .mbtns.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:420px;box-sizing:border-box}ol.mus .mrow{grid-template-columns:minmax(0,1fr)}ol.mus>li{min-width:0}.mbtns.slots>button{width:100%;justify-content:center;padding:0 6px}.slotgap{min-height:46px}
+/* v8.8: on a phone, a closed-until-tapped list gives its buttons back the width the box takes, by starting them under the piece's number */
+@media(max-width:480px){details.fold ol.mus{margin:0 -6px}details.fold ol.mus .mbtns.slots{margin-left:-1.4em;width:calc(100% + 1.4em)}}
 .musb{appearance:none;flex:none;display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 18px;border-radius:999px;border:2px solid var(--brass);background:var(--brass);color:var(--on-brass);font:700 .95rem var(--f-body);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .musb svg{width:18px;height:18px}
 ol.mp li.band .musb{margin-top:8px}
@@ -640,39 +642,42 @@ function planHtml(s,w){return w&&(w.mp||[]).length?fold("mp-"+s,"Meeting Plan",m
 function devoWho(s,M){const w=(M.weds||[]).find(x=>x.d===s),dv=w&&(w.reh||[]).find(r=>r.devo);return dv?dv.i:((D.devo||{})[s]||{}).p||""}
 function offOf(s){return (D.off||{})[s]||null}
 // an extra event's card: purple border, an Extra event tag, its title, date, times, place and note, the same In / away
-// buttons, and its music (This week shows it, My dates has it closed until tapped)
+// buttons, and its music (closed until tapped)
 // v8.7: My dates marks the next date (nx), and a Wednesday this member is on devotions
 const nxTag=s=>'<span class="ntag">'+(s.slice(0,10)===iso(new Date())?"Today":"Next date")+'</span>';
 function devoStrip(m,s){const W=myDevo(m);if(!W.includes(s))return "";const o=W.filter(x=>x!==s);
   return '<div class="dvs">You\'re on devotions'+(o.length?'<br>Also '+esc(o.map(x=>fmt(x,true)).join(", ")):'')+'</div>'}
-function evCardHtml(m,i,full,nx){const s=D.sessions[i],x=xOf(s)||{},L=x.list||[];
+function evCardHtml(m,i,nx){const s=D.sessions[i],x=xOf(s)||{},L=x.list||[];
   let h='<article class="dc evc" data-s="'+s+'"><span class="evtag">★ Extra event</span><div class="dh'+(nx?' nx':'')+'"><span class="evt">'+esc(x.t||"Band event")+'</span>'+(nx?nxTag(s):'')+'<span class="dk"><b class="dd" style="font-size:1rem">'+fmt(s,true)+'</b>'+(xWhen(x)?' · '+esc(xWhen(x)):'')+(x.pl?'<br>'+richText(x.pl):'')+'</span></div>'
    +(x.n?'<div class="evn">'+richText(x.n)+'</div>':'')+statusHtml(m,i)+pairHtml(m,i);
-  if(L.length)h+=full?'<div class="sec">Music</div>'+musicHtml(L,"",null,s):fold("mus-"+s,"Music",musicHtml(L,"",null,s));
+  if(L.length)h+=musicSec(L,"",null,s);
   return h+awayHtml(m,i)+visHtml(s)+'</article>'}
 function cardHtml(m,i,full,nx){const s=D.sessions[i],k=kind(s),M=D.music||{},off=offOf(s);
-  if(k==="ev")return evCardHtml(m,i,full,nx);
+  if(k==="ev")return evCardHtml(m,i,nx);
   let h='<article class="dc'+(off?' off':'')+'" data-s="'+s+'"><div class="dh'+(nx?' nx':'')+'"><span class="dd">'+fmt(s,true)+'</span>'+(off?'':'<span class="dk">'+kindLabel(s)+'</span>')+evHtml(s)+(nx?nxTag(s):'')+'</div>'
    +(off?'<div class="offst">'+esc(off.l)+(off.n?'<small>'+esc(off.n)+'</small>':'')+'</div>':'')+statusHtml(m,i)+(off?'':pairHtml(m,i));
   if(full&&!off)h+=fullMusicHtml(s,M);
   // My dates: the Sunday's music, Meeting Plan and Band Message Words, each closed until tapped (only when the Bandmaster made them visible)
   // My dates: who's on devotions, the same line This week shows (its two Wednesdays from D.music, later ones from the roster)
   if(!full&&!off&&k==="wed")h+=devoStrip(m,s)||'<div class="who"><b>Devotions:</b> '+esc(devoWho(s,M)||"Not set yet")+'</div>';
-  if(!full&&!off&&k==="sun"){const w=(M.suns||[]).find(x=>x.d===s);if(w&&(w.list||[]).length)h+=fold("mus-"+s,"Music",musicHtml(w.list,"",null,s));h+=planHtml(s,w)+wordsHtml(s,w)}
+  if(!full&&!off&&k==="sun"){const w=(M.suns||[]).find(x=>x.d===s);if(w&&(w.list||[]).length)h+=musicSec(w.list,"",null,s);h+=planHtml(s,w)+wordsHtml(s,w)}
   return h+awayHtml(m,i)+visHtml(s)+'</article>'}
 // a section that opens and closes; stays as the member left it until the app is closed (never saved)
 const openFolds=new Set();
 function fold(k,title,body,sub){return '<details class="fold" data-fold="'+esc(k)+'"'+(openFolds.has(k)?' open':'')+'><summary>'+(sub?'<span>'+esc(title)+'<span class="upd">'+esc(sub)+'</span></span>':esc(title))+'</summary><div class="fb">'+body+'</div></details>'}
 document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.dataset&&d.dataset.fold){if(d.open)openFolds.add(d.dataset.fold);else openFolds.delete(d.dataset.fold)}},true);
+// v8.8: the Music list is closed until tapped everywhere, like the Meeting Plan. With no pieces there is nothing to open,
+// so "Not set yet" just shows
+function musicSec(list,none,poSun,s){const h=musicHtml(list,none,poSun,s);return list.length?fold("mus-"+s,"Music",h):'<div class="sec">Music</div>'+h}
 // wh = the words as HTML, already cleaned by builder/data.js to paragraphs, line breaks, bold and italic (w = plain text)
 function wordsHtml(s,w){if(D.words)return "";return w&&w.wh?fold("bmw-"+s,"Band Message Words",'<div class="bmw h">'+w.wh+'</div>'):w&&w.w?fold("bmw-"+s,"Band Message Words",'<div class="bmw">'+esc(w.w)+'</div>'):""}
 // This week's music for a date (M = D.music, or D.past for a past date): the practice list and devotions,
 // or the Sunday's music, Meeting Plan and Band Message Words
 function fullMusicHtml(s,M,none,past){
-  if(kind(s)==="ev")return '<div class="sec">Music</div>'+musicHtml((xOf(s)||{}).list||[],none,null,s);
+  if(kind(s)==="ev")return musicSec((xOf(s)||{}).list||[],none,null,s);
   if(kind(s)==="wed"){const w=(M.weds||[]).find(x=>x.d===s),reh=(w&&w.reh)||[],dv=reh.find(r=>r.devo),sun=P(s);sun.setDate(sun.getDate()+4);
-    return (dv?'<div class="who"><b>Devotions:</b> '+esc(dv.i||"Not set yet")+'</div>':'')+'<div class="sec">Music</div>'+musicHtml(reh.filter(r=>!r.devo),none,past?iso(sun):null,s)}
-  const w=(M.suns||[]).find(x=>x.d===s);return '<div class="sec">Music</div>'+musicHtml((w&&w.list)||[],none,null,s)+planHtml(s,w)+wordsHtml(s,w)}
+    return (dv?'<div class="who"><b>Devotions:</b> '+esc(dv.i||"Not set yet")+'</div>':'')+musicSec(reh.filter(r=>!r.devo),none,past?iso(sun):null,s)}
+  const w=(M.suns||[]).find(x=>x.d===s);return musicSec((w&&w.list)||[],none,null,s)+planHtml(s,w)+wordsHtml(s,w)}
 // A past band date (D.past, the last 8 weeks), picked in the calendar: shown like This week, but read-only
 const PST={in:"You were In",away:"You were away",usual:"Not usually on "};
 // a date that finished after the last publish isn't in D.past yet, so it reads from D.sessions, cells and D.music
@@ -1694,7 +1699,7 @@ function setUpd(){const u=$("updNow"),b=$("refreshNow"),st=window.__bandStatus||
 (function(){
 "use strict";
 var API="https://script.google.com/macros/s/AKfycbyicvqPU2m1jZ4yLrbjZCFO2o-fEr2UdV1A44Wgd8dOGOhgwjMjfH__ndfWq8qbjNDX/exec",KK="band.k",KD="band.data";
-window.__bandAppVer="8.7";
+window.__bandAppVer="8.8";
 var st={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 var $=function(id){return document.getElementById(id)};
 function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2)}).join("")})}
