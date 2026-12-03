@@ -26,6 +26,10 @@ html{font-size:var(--fs);-webkit-text-size-adjust:100%;scrollbar-gutter:stable} 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font:1rem/1.45 var(--f-body);margin:0;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));min-height:100vh;min-height:100dvh}
+/* v9.4: on a phone or tablet only #scr scrolls, never the page itself, so the tab bar can't be carried off the screen (an iPad
+   did that on My dates). On a PC (class "pc") #scr is a plain box and the window scrolls. In the script use sY, sTo and sOn, not window.scrollY */
+:root:not(.pc) body{overflow:hidden;padding-bottom:0}
+:root:not(.pc) #scr{position:fixed;inset:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 p{margin:0}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
@@ -280,7 +284,7 @@ ol.mp .mpd{font-weight:400;margin-top:3px;white-space:pre-line}
 /* my dates */
 /* v8.7: one row of raised buttons stays at the top: Past weeks (or Go to this week), Devotions, Calendar (or List). Gold takes you
    to a date. --dtop is how much is fixed above the row (measured in the script). */
-.dts{overflow-anchor:none}
+.dts,.dts #scr{overflow-anchor:none}
 .dts .hdr,.dts .updbar{position:sticky;top:0;z-index:13}
 .dts .updbar{top:var(--hdrh,0px)}
 .dhead{position:sticky;top:var(--dtop,0px);z-index:11;background:var(--bg);border-bottom:2px solid var(--line-strong);margin:-10px -16px 0;padding:10px 10px 8px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.1fr) minmax(0,.95fr);gap:6px}
@@ -445,6 +449,7 @@ label.f{display:grid;gap:6px;font-weight:700}
 }
 @media (min-width:1024px) and (max-width:1279px){.dk.side #week,.dk.side #myarea,.dk.side #dpast{grid-template-columns:minmax(0,1fr)}}
 </style>
+<div id="scr">
 <header class="hdr"><div class="hdr-in"><div class="brand"><span id="tbupd"></span></div><div class="hbtns"></div></div></header>
 <div id="updbar" class="updbar" role="status" hidden><div class="updin"><div><b>A new version is ready</b><span>Tap below to get the latest. It takes a moment.</span></div><button type="button" class="btn brass wide" id="updGo">Update now</button></div></div>
 
@@ -469,6 +474,7 @@ label.f{display:grid;gap:6px;font-weight:700}
   <div id="menuArea" style="display:grid;gap:18px"></div>
 </div>
 </main>
+</div>
 
 <nav class="tbar" id="tbar" aria-label="Sections">
   <button type="button" data-tab="week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Home</button>
@@ -522,6 +528,8 @@ const $=id=>document.getElementById(id);
 // On a computer (mouse, no touch screen) there is no installing or alerts, and wide windows get the PC layout.
 const PC=!/iphone|ipad|ipod|android/i.test(navigator.userAgent)&&!(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)&&!!(window.matchMedia&&matchMedia("(hover:hover) and (pointer:fine)").matches);
 window.__bandPC=PC;
+// what scrolls: #scr on a phone or tablet, the window on a PC (see the CSS for #scr)
+const SCR=PC?window:$("scr"),sY=()=>PC?window.scrollY:SCR.scrollTop,sTo=(y,how)=>SCR.scrollTo({top:y,behavior:how||"auto"}),sOn=f=>SCR.addEventListener("scroll",f,{passive:true});
 if(PC){document.documentElement.classList.add("pc");const tb=$("tbar"),hd=document.querySelector(".hdr");if(tb&&hd)hd.after(tb)}
 // a wide PC window (1024px and up, the same as the CSS) gets class "dk": side panel and centred dialogs
 const DKQ=PC&&window.matchMedia?matchMedia("(min-width:1024px)"):null;
@@ -758,8 +766,8 @@ function dTop(){const R=document.documentElement,H=document.querySelector(".hdr"
 // where the first thing under the fixed row belongs, measured from the top of the screen
 const dLine=()=>dTop()+$("dhead").offsetHeight+DGAP;
 const dAway=()=>$("myarea").getBoundingClientRect().top-dLine();   // above 0: in past weeks. Below 0: down the coming dates
-function dScroll(el,smooth){const y=Math.max(0,window.scrollY+el.getBoundingClientRect().top-dLine());
-  window.scrollTo({top:y,behavior:smooth&&!matchMedia("(prefers-reduced-motion:reduce)").matches?"smooth":"auto"})}
+function dScroll(el,smooth){const y=Math.max(0,sY()+el.getBoundingClientRect().top-dLine());
+  sTo(y,smooth&&!matchMedia("(prefers-reduced-motion:reduce)").matches?"smooth":"auto")}
 function dHome(smooth){if(onDates())dScroll($("myarea"),smooth)}
 function dHead(){const m=me(),h=$("dhead");if(!h)return;if(!m){h.innerHTML="";return}
   const cal=dview==="cal",vw=isViewer(m),W=vw?[]:myDevo(m),home=!cal&&(!onDates()||Math.abs(dAway())<=120),np=home&&!$("dpast").firstChild;
@@ -773,14 +781,14 @@ function dHead(){const m=me(),h=$("dhead");if(!h)return;if(!m){h.innerHTML="";re
 function dKeep(fn){if(!onDates()||dview==="cal"){fn();return}
   const line=dLine(),c=[...document.querySelectorAll("#dpast article[data-s],#myarea article[data-s]")].find(a=>{const b=a.getBoundingClientRect();return b.height&&b.bottom>line}),s=c&&c.dataset.s,y=c&&c.getBoundingClientRect().top;
   fn();const n=s&&[...document.querySelectorAll("#dpast article[data-s],#myarea article[data-s]")].find(a=>a.dataset.s===s&&a.getBoundingClientRect().height);
-  if(n){const d=n.getBoundingClientRect().top-y;if(Math.abs(d)>.5)window.scrollTo(0,window.scrollY+d)}}
+  if(n){const d=n.getBoundingClientRect().top-y;if(Math.abs(d)>.5)sTo(sY()+d)}}
 function pastShow(on){if(pastOff===!on)return;dKeep(()=>{pastOff=!on;$("dpast").hidden=!on||!$("dpast").firstChild})}
 function dRest(){if(dTouch||!onDates()||dview==="cal"||!$("sheet").hidden||!$("mv").hidden)return;
-  if(pastOff){if(window.scrollY<60)pastShow(true)}else if(dAway()<-250)pastShow(false);dHead()}
+  if(pastOff){if(sY()<60)pastShow(true)}else if(dAway()<-250)pastShow(false);dHead()}
 function dGo(k){if(k==="nodevo"){if(!queue||queue.failed)showMsg("You're not on the devotions roster at the moment.");return}
   if(k==="home"){if(dview==="cal"){dview="list";renderDates();dHome(false);dHead()}else dHome(true);return}
   pastShow(true);const p=$("dpast").querySelectorAll("article");if(p.length)dScroll(p[p.length-1],true)}
-window.addEventListener("scroll",()=>{if(!onDates())return;dHead();clearTimeout(dRestT);dRestT=setTimeout(dRest,180)},{passive:true});
+sOn(()=>{if(!onDates())return;dHead();clearTimeout(dRestT);dRestT=setTimeout(dRest,180)});
 document.addEventListener("touchstart",()=>{dTouch=true},{passive:true});
 for(const k of ["touchend","touchcancel"])document.addEventListener(k,e=>{dTouch=e.touches.length>0;if(onDates()){clearTimeout(dRestT);dRestT=setTimeout(dRest,180)}},{passive:true});
 window.addEventListener("resize",()=>{if(onDates()){dTop();dHead()}});
@@ -896,7 +904,7 @@ function renderTabs(){document.documentElement.classList.toggle("dts",tab==="dat
 function renderAll(){mpWant.clear();mergeX();renderTabs();renderNotes();renderWeek();renderDates();renderMenu();renderToast();mpSchedule()}
 function setTab(t){tab=t;if(PAGEK.includes(sheetKind))closeSheet();if(t==="menu")renderMenu();
   if(t==="dates"){dview="list";pastOff=false;renderTabs();renderDates();dHome(false);dHead();return}   // always opens on the next date
-  renderTabs();window.scrollTo(0,0)}
+  renderTabs();sTo(0)}
 let hiddenAt=0;
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){hiddenAt=Date.now();return}
   if(hiddenAt&&Date.now()-hiddenAt>300000){dview="list";shown=10;calM=null;calSel=null;calPast=null;renderDates();setTab("week")}hiddenAt=0});
@@ -947,7 +955,7 @@ const PAGEK=["size","range","dvroster","switch","ownpin","dvchoose"];
 const pageTop=(title,back,attr)=>'<div class="pgtop"><button type="button" class="back" '+(attr||"data-close")+' aria-label="Back to '+back+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2>'+title+'</h2></div>';
 // Settings and Update Multiple Dates are pages in the tab's space: it sits between the header and the tab bar (below both on a PC)
 // (My dates keeps its place behind the page)
-function pageFit(sh){if(tab!=="dates")window.scrollTo(0,0);pageEdges(sh)}
+function pageFit(sh){if(tab!=="dates")sTo(0);pageEdges(sh)}
 function pageEdges(sh){const hd=document.querySelector(".hdr"),tb=$("tbar"),ub=$("updbar");
   const atBot=!!tb&&getComputedStyle(tb).position==="fixed";
   let top=hd?hd.getBoundingClientRect().bottom:0;if(ub&&!ub.hidden)top=Math.max(top,ub.getBoundingClientRect().bottom);if(tb&&!atBot)top=Math.max(top,tb.getBoundingClientRect().bottom);
@@ -1778,7 +1786,7 @@ document.addEventListener("click",e=>{
   const mvs=t.closest("button[data-mvs]");if(mvs){mvStep(+mvs.dataset.mvs);return}
   if(t.closest("#mvB")){mvTap(e);return}
   const nb=t.closest("button[data-noted]");if(nb){const n=(D.notes||[]).find(x=>x.id===nb.dataset.noted);if(!n)return;markNoted(n);return}
-  const vb=t.closest("button[data-view]");if(vb){dview=vb.dataset.view;renderDates();if(dview==="cal")window.scrollTo(0,0);else dHome(false);dHead();return}
+  const vb=t.closest("button[data-view]");if(vb){dview=vb.dataset.view;renderDates();if(dview==="cal")sTo(0);else dHome(false);dHead();return}
   const dgo=t.closest("button[data-dgo]");if(dgo){dGo(dgo.dataset.dgo);return}
   const cm=t.closest("button[data-cm]");if(cm){const months=calMonths(upcoming());const k=months.indexOf(calM)+(+cm.dataset.cm);if(months[k]){calM=months[k];calSel=null;calPast=null}renderDates();return}
   const dy=t.closest("button[data-day]");if(dy){calSel=+dy.dataset.day;calPast=null;renderDates();return}
@@ -1823,7 +1831,7 @@ sel.innerHTML+=D.members.filter(m=>m.player||m.viewer).slice().sort((a,b)=>pickR
 sel.addEventListener("change",()=>{$("pickGo").disabled=!sel.value;pickErr("")});
 function pickDone(id){who=id;store.set("band.who",who);store.set("band.whoSince",D.pwSince||"");if(!(memberById(id)||{}).test)store.set("band.lastWho",id);$("pick").hidden=true;
   const seen=store.get("band.noted",{}),m=me();if(m)myNotes().forEach(n=>{if(seen[n.id]===n.v)markNoted(n)});   // notes read before picking a name
-  loadNotedFor();renderAll();window.scrollTo(0,0);if(window.__bandSrvDecide)window.__bandSrvDecide();if(window.__bandPush)window.__bandPush.resync();setTimeout(bmTry,300)}
+  loadNotedFor();renderAll();sTo(0);if(window.__bandSrvDecide)window.__bandSrvDecide();if(window.__bandPush)window.__bandPush.resync();setTimeout(bmTry,300)}
 // ---- role pick: start ----
 function pickErr(t){const el=$("pickErr");el.textContent=t;el.hidden=!t}
 // Anyone holding a role that needs a PIN (D.pinRoles) enters their PIN to get in, unless this phone already holds it.
@@ -1885,7 +1893,7 @@ function setUpd(){const u=$("updNow"),b=$("refreshNow"),st=window.__bandStatus||
 (function(){
 "use strict";
 var API="https://script.google.com/macros/s/AKfycbyicvqPU2m1jZ4yLrbjZCFO2o-fEr2UdV1A44Wgd8dOGOhgwjMjfH__ndfWq8qbjNDX/exec",KK="band.k",KD="band.data";
-window.__bandAppVer="9.3";
+window.__bandAppVer="9.4";
 var st={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 var $=function(id){return document.getElementById(id)};
 function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2)}).join("")})}
@@ -1981,12 +1989,12 @@ function start(){
 window.__bandRefresh=function(){srvRetry();return check()};
 // Pull down from the top of the page to refresh, like other phone apps.
 (function(){var el=$("ptr"),y0=null,dy=0,PULL=70;
-  function blocked(){return !booted||!$("gate").hidden||!$("pick").hidden||!$("sheet").hidden||(window.scrollY||document.documentElement.scrollTop)>0}
+  function blocked(){return !booted||!$("gate").hidden||!$("pick").hidden||!$("sheet").hidden||(window.scrollY||$("scr").scrollTop)>0}
   function show(d){var r=Math.min(d,PULL*1.4);el.classList.remove("anim");el.style.opacity=String(Math.min(1,r/PULL));el.style.transform="translate(-50%,"+(r-60)+"px)";
     var ok=d>=PULL;el.classList.toggle("ready",ok);el.querySelector("span").textContent=ok?"Release to refresh":"Pull to refresh"}
   function hide(){el.classList.add("anim");el.classList.remove("ready","spin");el.style.opacity="0";el.style.transform="translate(-50%,-80px)"}
   document.addEventListener("touchstart",function(e){if(e.touches.length!==1||blocked()){y0=null;return}y0=e.touches[0].clientY;dy=0},{passive:true});
-  document.addEventListener("touchmove",function(e){if(y0===null)return;dy=e.touches[0].clientY-y0;if(dy<=0||(window.scrollY||document.documentElement.scrollTop)>0){dy=0;hide();return}show(dy)},{passive:true});
+  document.addEventListener("touchmove",function(e){if(y0===null)return;dy=e.touches[0].clientY-y0;if(dy<=0||(window.scrollY||$("scr").scrollTop)>0){dy=0;hide();return}show(dy)},{passive:true});
   document.addEventListener("touchend",function(){if(y0===null)return;y0=null;
     if(dy>=PULL){el.classList.add("anim","spin");el.classList.remove("ready");el.style.opacity="1";el.style.transform="translate(-50%,10px)";el.querySelector("span").textContent="Checking for updates…";el.querySelector("i").innerHTML="&#8635;";
       check();var w=setInterval(function(){if(!busy){clearInterval(w);el.querySelector("i").innerHTML="&#8595;";hide()}},300)}
