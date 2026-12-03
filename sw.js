@@ -12,20 +12,23 @@ self.addEventListener("fetch", e => {
   e.respondWith(fetch(e.request, { cache: "no-cache" }).then(r => { if (r.ok) { const cp = r.clone(); caches.open(C).then(c => c.put(e.request, cp)); } return r; })
     .catch(() => caches.match(e.request).then(m => m || caches.match("./index.html"))));
 });
-// Alerts sent by the band's Apps Script or the new band server: {title, body, tag, data?: {url}}. The new server's
-// Bandmaster alerts carry the Note button's link in data.url; only links to its /v1/bm/ are opened.
-const BM_LINK = "https://band-api.band-api.workers.dev/v1/bm/";
+// Alerts sent by the band's Apps Script or the new band server: {title, body, tag, data?: {url}}.
+// Bandmaster alerts carry a link in data.url: a Noted page (either server's) or the Hub. No other link is opened.
+const BM_LINKS = ["https://band-api.band-api.workers.dev/v1/bm/",
+  "https://script.google.com/macros/s/AKfycbyicvqPU2m1jZ4yLrbjZCFO2o-fEr2UdV1A44Wgd8dOGOhgwjMjfH__ndfWq8qbjNDX/exec?page=bm&",
+  "https://claude.ai/artifact/DQs4JtkGwzenWsQPPEypD2#"];
+const bmLink = u => typeof u === "string" && BM_LINKS.some(l => u.indexOf(l) === 0);
 self.addEventListener("push", e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body: e.data ? e.data.text() : "" }; }
   const title = d.title || "Wollongong Salvos";
-  e.waitUntil(self.registration.showNotification(title, { body: d.body || "", tag: d.tag || undefined, icon: "icon-192.png", badge: "icon-192.png", data: { url: d.data && typeof d.data.url === "string" && d.data.url.indexOf(BM_LINK) === 0 ? d.data.url : "./" } })
+  e.waitUntil(self.registration.showNotification(title, { body: d.body || "", tag: d.tag || undefined, icon: "icon-192.png", badge: "icon-192.png", data: { url: d.data && bmLink(d.data.url) ? d.data.url : "./" } })
     .then(() => self.clients.matchAll({ type: "window" })).then(cs => cs.forEach(c => c.postMessage("refresh"))));
 });
 self.addEventListener("notificationclick", e => {
   e.notification.close();
   const u = e.notification.data && e.notification.data.url;
-  if (u && u.indexOf(BM_LINK) === 0) { e.waitUntil(self.clients.openWindow(u)); return; }
+  if (bmLink(u)) { e.waitUntil(self.clients.openWindow(u)); return; }
   e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(cs => {
     for (const c of cs) { if ("focus" in c) { c.postMessage("refresh"); return c.focus(); } }
     return self.clients.openWindow("./");
