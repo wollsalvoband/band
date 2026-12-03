@@ -207,20 +207,38 @@ ol.mp li.band .mbtns{margin-top:8px}ol.mp li.band .mbtns .musb{margin-top:0}
 .mvn[hidden]{display:none}
 .mvb .mvm.err{color:#a8231b}
 /* v8.4: marks over the music (an SVG the size of the picture), and the Edit toolbar along the bottom */
-/* v8.8: full screen: no title bar. A tap on the music shows a thin toolbar over the top of it for a few seconds */
+/* full screen: the title bar lies over the top of the music, and shows for a few seconds after a tap on the music */
 .mv.mvfs{padding-top:env(safe-area-inset-top,0px)}
-.mv.mvfs .mvh,.mv.mvfs .mvn,.mv.mvfs .mkn{display:none}
-.mvt{position:absolute;left:0;right:0;top:0;z-index:4;display:none;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:calc(6px + env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) 6px max(10px,env(safe-area-inset-left,0px));background:var(--surface);border-bottom:2px solid var(--navy);box-shadow:0 4px 14px rgba(0,0,0,.3)}
-.mv.mvfs:not(.mking) .mvt{display:flex;visibility:hidden;opacity:0;transition:opacity .2s,visibility 0s .2s}
-.mv.mvfs:not(.mking) .mvt.on{visibility:visible;opacity:1;transition:opacity .2s}
-.mvt b{flex:1;min-width:0;font:800 min(1.1rem,max(1rem,5.2vw))/1.2 var(--f-body);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.mvt .btn{flex:none;min-height:50px;padding:4px 14px}.mvt .btn svg{width:22px;height:22px}
-.mvt p{flex:0 0 100%;text-align:center;font-weight:700}
-@media (max-width:599px){.mvt .lng{display:none}}
+.mv.mvfs .mvn,.mv.mvfs .mkn,.mvh .mvth{display:none}
+.mv.mvfs .mvh{position:absolute;left:0;right:0;top:0;z-index:4;background:var(--surface);border-bottom:2px solid var(--navy);box-shadow:0 4px 14px rgba(0,0,0,.3);visibility:hidden;opacity:0;transition:opacity .2s,visibility 0s .2s}
+.mv.mvfs:not(.mking) .mvh.on{visibility:visible;opacity:1;transition:opacity .2s}
+.mv.mvfs .mvh .mvth{display:block;clear:both;padding-top:8px;text-align:center;font-weight:800}
+.mv.mvfs #mvClose{display:none}.mv.mvfs #mvFs{order:9}   /* v9.1: no cross in full screen; the button that closes full screen takes its place */
 .mvw{position:relative}
+/* v9.1: Tap to Turn: .mvc is a window the size of one page (or two), and .mvw, the whole picture, is moved behind it */
+.mv.mvturn .mvb{display:flex;padding:0;overflow:hidden;touch-action:manipulation}.mv.mvturn.mking .mvb{overflow:auto}
+.mv.mvturn .mvc{flex:none;margin:auto;overflow:hidden}
+.mvnav{display:none;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;background:var(--surface);border-top:2px solid var(--line);padding:4px 8px}
+.mv.mvturn.mking .mvnav{display:grid}.mvnav .btn{min-height:48px;padding:4px 12px}.mvnav span{font-weight:800;text-align:center}
+.mvpno{display:none;position:absolute;left:calc(8px + env(safe-area-inset-left,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:3;background:rgba(15,22,41,.72);color:#fff;font-weight:800;border-radius:10px;padding:4px 10px;pointer-events:none}
+.mv.mvturn:not(.mking) .mvpno{display:block}
+/* the floating pencil, in full screen only */
+.mvpen{appearance:none;display:none;position:absolute;right:calc(10px + env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:3;width:48px;height:48px;padding:0;border:2px solid #fff;border-radius:50%;background:rgba(34,48,90,.8);color:#fff;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.mvpen svg{width:24px;height:24px}.mv.mvfs:not(.mking) .mvpen:not([hidden]):not(:disabled){display:grid}
+/* the piece before and the piece after, along the bottom of full screen while the title bar shows */
+.mvpcs{display:none;position:absolute;left:0;right:0;bottom:0;z-index:4;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;background:var(--surface);border-top:2px solid var(--navy);box-shadow:0 -4px 14px rgba(0,0,0,.3);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+.mv.mvfs:not(.mking) .mvh.on~.mvpcs:not([hidden]){display:grid}
+.mvpcs button{appearance:none;min-width:0;min-height:60px;border:2px solid var(--navy);border-radius:12px;background:var(--surface);color:var(--ink);font:700 1.05rem/1.2 var(--f-body);display:flex;align-items:center;gap:10px;padding:4px 10px;text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.mvpcs button[hidden]{display:flex!important;visibility:hidden}   /* the first or last piece: its side stays empty */
+#mvNx{justify-content:flex-end;text-align:right}
+.mvpcs svg{flex:none;width:30px;height:30px;color:var(--navy)}.mvpcs span{min-width:0;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mv.mvfs .mvh.on~.mvpcs:not([hidden])~.mvpen,.mv.mvfs .mvh.on~.mvpcs:not([hidden])~.mvpno{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+/* shown once, the first time music opens in Tap to Turn: where to tap */
+.mvz{appearance:none;border:0;padding:0;background:none;position:absolute;inset:0;z-index:6;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));color:#fff;font:800 1.15rem/1.25 var(--f-body);text-align:center;cursor:pointer}
+.mvz[hidden]{display:none}.mvz span{display:grid;place-content:center;justify-items:center;gap:8px;background:rgba(15,22,41,.8);padding:8px}.mvz span:nth-child(2){background:rgba(15,22,41,.62)}.mvz svg{width:44px;height:44px}
+.mvtst{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:7;background:rgba(15,22,41,.88);color:#fff;font-weight:800;font-size:1.2rem;border-radius:14px;padding:12px 20px;pointer-events:none}.mvtst[hidden]{display:none}
 .mko{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.mv.mking .mko{pointer-events:auto;touch-action:pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair}
-.mv.mking.mkmove .mko{pointer-events:none}
+.mv.mking .mko{pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair}
 .mkn{background:#e3f3e8;border-left:6px solid #138a36;color:#18213a;padding:8px 14px;font-weight:700}
 .mkn[hidden]{display:none}
 .mkbar{position:relative;border-top:2px solid var(--line);background:var(--surface);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));display:grid;gap:6px}
@@ -231,12 +249,21 @@ ol.mp li.band .mbtns{margin-top:8px}ol.mp li.band .mbtns .musb{margin-top:0}
 .mkb svg{width:24px;height:24px;flex:none}
 .mkb[aria-pressed="true"]{border-color:var(--navy);background:var(--brass-soft)}
 .mkb:disabled{opacity:.45;cursor:default}
-.mkbtns .mkdone{grid-column:span 2;min-height:58px}
+.mkb.mkclr{color:var(--bad);border-color:var(--bad)}
+.mkb.mkdone{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
 .mktray{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .mkt{appearance:none;min-width:58px;min-height:58px;border:2px solid var(--line);border-radius:12px;background:#fff;color:#18213a;font:700 1rem var(--f-body);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:2px 6px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.mkt svg{width:36px;height:36px}.mkt small{font-size:.75rem;font-weight:600;line-height:1}
+/* the stamps: two rows of seven, each drawn the size it will be on the music, in the colour chosen */
+.mktray,.mksz{width:100%;max-width:640px;margin:0 auto}
+.mkst{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.mkst .mkt{min-width:0;min-height:48px;padding:2px 0;color:var(--sc)}
+.mkst span{display:grid;place-items:center;width:100%;height:var(--gh,32px)}.mkst svg{overflow:visible}
+.mksz{display:flex;align-items:center;gap:10px;font-weight:700;padding:0 4px}
+.mksz input{flex:1;min-width:0;height:48px;accent-color:var(--navy);touch-action:none}
+.mksz output{min-width:3.2em;text-align:right}
+.mkpv{flex:none;display:grid;place-items:center;width:56px;height:48px;background:#fff;border:2px solid var(--line);border-radius:10px;overflow:hidden}.mkpv i{display:block;width:40px;border-radius:99px}
 .mkt[aria-pressed="true"]{border-color:var(--navy);box-shadow:0 0 0 3px var(--brass)}
-.mkcol{flex-direction:row;gap:8px;padding:0 14px}.mkcol i{display:inline-block;width:22px;height:22px;border-radius:50%}
+.mktray .mkcol{flex:1;min-width:0;min-height:48px;flex-direction:row;gap:6px;padding:0 4px}.mkcol i{flex:none;width:22px;height:22px;border:1px solid #9aa3b8;border-radius:50%}
 .mkc{position:absolute;inset:0;z-index:5;background:var(--scrim);display:grid;place-items:center;padding:16px}
 .mkc[hidden]{display:none}
 .mkc>div{background:var(--surface);border-radius:16px;padding:18px;display:grid;gap:10px;width:min(380px,100%)}
@@ -368,6 +395,7 @@ ul.ticks .tk small{color:var(--muted)}
 .sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .sizes button{appearance:none;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;min-height:72px;cursor:pointer;font-family:var(--f-body);font-weight:800;display:grid;place-items:center;gap:2px;padding:6px}
 .sizes button small{font-size:13px;font-weight:700;color:var(--muted)}
+.sizes.two2{grid-template-columns:repeat(2,1fr)}.sizes.two2 svg{width:30px;height:30px}
 .sizes button[aria-pressed="true"]{border-color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
 .vid{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -452,7 +480,7 @@ label.f{display:grid;gap:6px;font-weight:700}
 </nav>
 <div id="toast" class="toast" role="status" hidden></div>
 <div id="pick" class="pick" hidden><div class="pickcard"><h1><small>Wollongong Salvos</small>Who are you?</h1><p class="muted">Choose your name once. This phone will remember it.</p><label class="f">Your name<select id="who"><option value="">Choose your name</option></select></label><button class="btn send" id="pickGo" disabled>Continue</button><p class="err" id="pickErr" role="alert" hidden></p></div></div>
-<div id="mv" class="mv" hidden role="dialog" aria-modal="true" aria-labelledby="mvT"><div class="mvh"><div class="mvacts"><button type="button" class="btn mvsq" id="mvFs" aria-label="Full screen" title="Full screen" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5"/></svg></button><button type="button" class="btn mvsq mvmk" id="mvMk" data-mk="start" aria-label="Edit" title="Edit" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z M14 6l3 3"/></svg></button><button type="button" class="btn mvsq" id="mvMenu" aria-label="Menu" title="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="mvPop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button type="button" class="btn mvsq mvx" id="mvClose" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div class="mvpop" id="mvPop" hidden><div class="mvpl" id="mvPl"></div></div></div><b id="mvT"></b><span id="mvS"></span><span class="yp" id="mvP"></span></div><div class="mvn" id="mvN" hidden></div><div class="mkn" id="mkN" hidden></div><div class="mvb" id="mvB" tabindex="0" role="region" aria-label="Music"></div><div class="mvt" id="mvTb"><b id="mvTt"></b><button type="button" class="btn brass" id="mvTe" data-mk="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z M14 6l3 3"/></svg>Edit</button><button type="button" class="btn navy" id="mvTx">Exit<span class="lng"> full screen</span></button><p id="mvTh">Tap the music to show this bar</p></div><div class="mkbar" id="mkBar" hidden></div><div class="mkc" id="mkC" hidden><div role="alertdialog" aria-modal="true"><p></p><button type="button" class="btn red" data-mk="clearyes">Clear the marks</button><button type="button" class="btn" data-mk="clearno">Keep them</button></div></div></div>
+<div id="mv" class="mv" hidden role="dialog" aria-modal="true" aria-labelledby="mvT"><div class="mvh" id="mvH"><div class="mvacts"><button type="button" class="btn mvsq" id="mvFs" aria-label="Full screen" title="Full screen" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5"/></svg></button><button type="button" class="btn mvsq mvmk" id="mvMk" data-mk="start" aria-label="Edit" title="Edit" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z M14 6l3 3"/></svg></button><button type="button" class="btn mvsq" id="mvMenu" aria-label="Menu" title="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="mvPop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button type="button" class="btn mvsq mvx" id="mvClose" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div class="mvpop" id="mvPop" hidden><div class="mvpl" id="mvPl"></div></div></div><b id="mvT"></b><span id="mvS"></span><span class="yp" id="mvP"></span><p class="mvth" id="mvTh">TAP THE MUSIC TO SHOW THIS TITLE BAR</p></div><div class="mvn" id="mvN" hidden></div><div class="mkn" id="mkN" hidden></div><div class="mvb" id="mvB" tabindex="0" role="region" aria-label="Music"></div><div class="mvnav"><button type="button" class="btn" id="mvPgB" data-mvt="-1">◀ Back</button><span id="mvPgT" aria-live="polite"></span><button type="button" class="btn navy" id="mvPgN" data-mvt="1">Next ▶</button></div><div class="mvpcs" id="mvPcs" hidden><button type="button" id="mvPv" data-mvs="-1"></button><button type="button" id="mvNx" data-mvs="1"></button></div><div class="mvpno" id="mvPno" role="status"></div><button type="button" class="mvpen" id="mvPen" data-mk="start" aria-label="Edit" title="Edit" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z M14 6l3 3"/></svg></button><button type="button" class="mvz" id="mvZ" hidden><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Tap here to go back</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Tap here for the buttons</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>Tap here for the next page</span></button><div class="mvtst" id="mvTst" role="status" hidden></div><div class="mkbar" id="mkBar" hidden></div><div class="mkc" id="mkC" hidden></div></div>
 <div id="sheet" class="sheet" hidden><div class="inner" id="sheetInner" role="dialog" aria-modal="true"></div></div>
 
 <style>
@@ -1015,14 +1043,23 @@ function partLabel(q){return q==="Bandmaster"?"The Bandmaster's part":q}
 // a viewer has no part of their own: their music opens on Solo Cornet, or the first part this piece has
 function viewerPart(id){const L=mvParts(id,"");return L.includes("Solo Cornet")?"Solo Cornet":L[0]||"Solo Cornet"}
 function viewMusic(b){const m=me();if(!m||!window.__bandApi)return;const s=b.dataset.s,own=isViewer(m)?viewerPart(b.dataset.mv):partOn(m,s);
-  mvOpen({id:b.dataset.mv,s:s,t:b.dataset.t,i:b.dataset.i||"",lid:b.dataset.lid||"",own:own},own)}
+  // v9.1: the list the piece was opened from (a date's Music list or Meeting Plan), so full screen can go to the piece before or after
+  const ol=b.closest("ol"),B=ol?[...ol.querySelectorAll("button[data-mv]")]:[b];
+  mvOpen({id:b.dataset.mv,s:s,t:b.dataset.t,i:b.dataset.i||"",lid:b.dataset.lid||"",own:own,n:B.indexOf(b),list:B.map(x=>({id:x.dataset.mv,s:x.dataset.s,t:x.dataset.t,i:x.dataset.i||"",lid:x.dataset.lid||""}))},own)}
+// the next (1) or previous (-1) piece, still in full screen, on the player's own part
+function mvStep(d){const m=me(),c=mvCur,x=c&&c.list&&c.list[c.n+d];if(!m||!x||Date.now()-mvAtT<350)return;mvAtT=Date.now();
+  const own=isViewer(m)?viewerPart(x.id):partOn(m,x.s);mvCur=Object.assign({},x,{own:own,n:c.n+d,list:c.list});mvHead();showPart(own);mvHint=false;mvBar();
+  const b=$(d>0?"mvNx":"mvPv");if(b.hidden)$("mvB").focus({preventScroll:true})}
+function mvHead(){const c=mvCur,L=c.list||[],a=L[c.n-1],z=L[c.n+1];$("mvT").textContent=c.t;$("mvS").textContent=c.i;$("mvS").hidden=!c.i;
+  $("mvPcs").hidden=!a&&!z;$("mvPv").hidden=!a;$("mvNx").hidden=!z;
+  $("mvPv").innerHTML=a?mvArrow("M15 5l-7 7 7 7")+"<span>"+esc(a.t)+"</span>":"";$("mvNx").innerHTML=z?"<span>"+esc(z.t)+"</span>"+mvArrow("M9 5l7 7-7 7"):"";
+  $("mvPv").setAttribute("aria-label",a?"Previous piece: "+a.t:"");$("mvNx").setAttribute("aria-label",z?"Next piece: "+z.t:"")}
 // v8.4: lid = the piece's Library id (for its marks); bm = the player whose marks the Bandmaster is looking at (his marks screen)
-function mvOpen(c,q){mvCur=c;mvFull(false);$("mvTt").textContent=c.t;
-  $("mvT").textContent=mvCur.t;$("mvS").textContent=mvCur.i;$("mvS").hidden=!mvCur.i;
+function mvOpen(c,q){mvCur=c;mvFull(false);mvHead();
   $("mv").hidden=false;document.body.style.overflow="hidden";$("mvClose").focus({preventScroll:true});
   showPart(q)}
 async function showPart(q){const m=me(),c=mvCur;if(!m||!c)return;const id=c.id,at=++mvAt,vw=isViewer(m),mine=q===c.own&&!vw&&!c.bm;mvPic=id;c.q=q;mvMenu(false);
-  mkStop(true);mk=null;$("mvMk").hidden=!mkCan();$("mvMk").disabled=$("mvFs").disabled=true;mkNote("");
+  mkStop(true);mk=null;mvPgs=[];mvFit();mkBtn(true);$("mvFs").disabled=!mvIsFull();mkNote("");
   $("mvP").textContent=c.bm?c.bmName+(q===c.own?"'s part: ":" · not their part: ")+q:vw?q:mine?(q==="Bandmaster"?"The Bandmaster's part":"Your part: "+q):"Not yours: "+q;$("mvP").classList.toggle("oth",!mine&&!vw);$("mvP").classList.toggle("vw",vw);
   const fill=q==="Percussion"?(D.picFill||{})[id]:"";$("mvN").hidden=!fill;$("mvN").innerHTML=fill?'No percussion part<small>This is the '+esc(fill)+' part</small>':'';   // page text: the picture stays as printed
   $("mvB").innerHTML='<p class="mvm">Opening the music…</p>';
@@ -1033,8 +1070,9 @@ async function showPart(q){const m=me(),c=mvCur;if(!m||!c)return;const id=c.id,a
       else if(r&&r.error==="none")throw new Error("none");
       else{src=await mpGet(m.id,id,q);if(!src)throw new Error("failed")}}
     if(at!==mvAt||$("mv").hidden)return;
-    $("mvB").innerHTML='<div class="mvw"><img alt="Music for '+esc(c.t)+'" src="'+src+'"><svg class="mko" id="mkO" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg></div>';$("mvFs").disabled=false;
-    mkOpen($("mvB").querySelector("img"),src)}
+    $("mvB").innerHTML='<div class="mvc"><div class="mvw"><img alt="Music for '+esc(c.t)+'" src="'+src+'"><svg class="mko" id="mkO" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg></div></div>';$("mvFs").disabled=false;
+    const img=$("mvB").querySelector("img");mkOpen(img,src);
+    if(img.complete&&img.naturalWidth)mvPages(img);else img.addEventListener("load",()=>mvPages(img),{once:true})}
   catch(err){if(at!==mvAt||$("mv").hidden)return;
     $("mvB").innerHTML='<p class="mvm err">'+(err.message==="none"?"This music isn't ready for "+(mine?"your":"that")+" part yet.":"Couldn't open the music. Check you're connected to the internet, then try again.")+'</p>'}}
 // open or close the menu's pop-up. The parts are listed afresh each time it opens.
@@ -1057,27 +1095,74 @@ function mvPage(g){const c=mvCur;if(!c)return;const own=c.own,ownHas=((D.pics||{
     :(any?next("print","Print Music"):pr(0,"Print Music"))   // no marks on this part: nothing to choose, so it prints straight away
       +(mkCan()?next("marks","Marking"):"")
       +(others.concat(ownHas?own:[]).some(p=>p!==cur)?next("parts","Select different part"):"")}   // no other part to choose: no line
-// ----- full screen (v8.8): only the music. The toolbar shows for 6 seconds with a hint on the way in, then for 4 seconds after a tap on the music -----
+// ----- full screen: only the music. The title bar, with the same buttons as the main screen, shows for 6 seconds on the way in, then for 4 seconds after a tap on the music -----
 let mvHide=0,mvHint=false,mvWas=null;
 const mvIsFull=()=>$("mv").classList.contains("mvfs");
 // the music keeps its width and its scroll place, so the same line stays at the top.
-// Near the end of the music full screen can't scroll as far, so Exit goes back to where it was if nobody has scrolled since
-function mvFull(on){const b=$("mvB"),y=!on&&mvWas&&Math.abs(b.scrollTop-mvWas[1])<2?mvWas[0]:b.scrollTop;clearTimeout(mvHide);$("mvTb").classList.remove("on");mvMenu(false);
-  $("mv").classList.toggle("mvfs",on);b.scrollTop=y;mvWas=on?[y,b.scrollTop]:null;mvHint=on;if(on)mvBar()}
-function mvBar(){if(!mvIsFull()||(mk&&mk.on))return;$("mvTe").hidden=$("mvMk").hidden;$("mvTh").hidden=!mvHint;$("mvTb").classList.add("on");
+// Near the end of the music full screen can't scroll as far, so closing it goes back to where it was if nobody has scrolled since
+function mvFull(on){const b=$("mvB"),f=$("mvFs"),was=mvTurning();let y=!on&&mvWas&&Math.abs(b.scrollTop-mvWas[1])<2?mvWas[0]:b.scrollTop;if(on)mvPg=mvPageAt();clearTimeout(mvHide);$("mvH").classList.remove("on");mvMenu(false);
+  f.title=on?"Close full screen":"Full screen";f.setAttribute("aria-label",f.title);f.querySelector("path").setAttribute("d",on?"M9 4v5H4 M15 4v5h5 M20 15h-5v5 M4 15h5v5":"M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5");
+  if(!on)f.disabled=!b.querySelector("img");
+  $("mv").classList.toggle("mvfs",on);mvFit();
+  if(was&&!on)y=mvWas&&mvPg===mvWas[2]?mvWas[0]:mvPageTop(mvPg);   // out of Tap to Turn: the same place if no page was turned, else the top of the page that was showing
+  b.scrollTop=mvTurning()?0:y;mvWas=on?[y,b.scrollTop,mvPg]:null;mvHint=on;
+  if(mvTurning())mvZones();else{$("mvZ").hidden=true;if(on)mvBar()}}
+// ----- v9.1: Page Turning (Settings): "scroll", or "turn" (Tap to Turn), for all music on this phone or iPad. Tap to Turn works in full screen, on
+// music that is whole A4 pages stacked in one picture (a4Pages): a tap on the right third is the next page, on the left third the page before,
+// and in the middle the title bar. In Edit a tap draws, so Back and Next buttons show instead -----
+let mvMode=store.get("band.pageTurn","scroll"),mvPgs=[],mvPg=0,mvPer=1,mvNW=1,mvAtT=0,mvTstT=0;   // the pages in the picture (its own pixels), the first page showing, how many show at once, the picture's width, the last turn
+const MV_PAD=24;   // the white around each page in the picture
+const mvTurning=()=>mvMode==="turn"&&mvIsFull()&&mvPgs.length>1;
+// the picture is ready: find its pages
+function mvPages(img){if(!mvCur||$("mvB").querySelector("img")!==img)return;mvNW=img.naturalWidth;mvPgs=a4Pages(mvPic,mvNW,img.naturalHeight)||[];mvPg=0;
+  if(mvIsFull())mvWas=null;
+  mvFit();if(mvTurning()){$("mvB").scrollTop=0;mvZones()}}
+// the page at the top of the screen when scrolling, and where a page starts
+function mvPageAt(){const w=$("mvB").querySelector(".mvw");if(!w||!mvPgs.length)return 0;const y=$("mvB").scrollTop*mvNW/(w.clientWidth||1);
+  let p=0;mvPgs.forEach((g,i)=>{if(g.y<=y+g.h/3)p=i});return p}
+function mvPageTop(p){const w=$("mvB").querySelector(".mvw");return w&&p&&mvPgs[p]?mvPgs[p].y*w.clientWidth/mvNW:0}
+// how whole pages fit the screen: {per, scale}. Two, one above the other, when that costs less than a tenth of the size
+function mvFitOf(W,H,nw,pg){const span=n=>n*(pg.h+MV_PAD)+MV_PAD,k=n=>Math.min(W/nw,H/span(n)),a=k(1),b=k(2);return b>=a*0.9?{per:2,scale:b}:{per:1,scale:a}}
+// sizes the music for scrolling, or for the page or pages showing. Editing keeps the page's size, so it scrolls behind the tools
+function mvFit(){const v=$("mv"),t=mvTurning(),c=$("mvB").querySelector(".mvc"),w=c&&c.querySelector(".mvw");v.classList.toggle("mvturn",t);
+  $("mvTh").textContent=t?"TAP THE MIDDLE OF THE MUSIC TO SHOW THIS TITLE BAR":"TAP THE MUSIC TO SHOW THIS TITLE BAR";
+  if(!w)return;
+  if(!t){c.style.width=c.style.height=w.style.top="";w.style.width=mkZoom!==1?mkZoom*100+"%":"";return}
+  const W=v.clientWidth,H=v.clientHeight-(parseFloat(getComputedStyle(v).paddingTop)||0);if(!W||H<=0)return;
+  const f=mvFitOf(W,H,mvNW,mvPgs[0]),k=f.scale*mkZoom;mvPer=f.per;mvPg-=mvPg%mvPer;
+  const last=Math.min(mvPg+mvPer,mvPgs.length)-1,top=mvPgs[mvPg].y-MV_PAD,end=mvPgs[last].y+mvPgs[last].h+MV_PAD,n=mvPgs.length,two=last>mvPg,
+    lab=(mvPg+1)+(two?"-"+(last+1):"")+" of "+n;
+  c.style.width=Math.floor(mvNW*k)+"px";c.style.height=Math.floor((end-top)*k)+"px";w.style.width=mvNW*k+"px";w.style.top=-top*k+"px";
+  $("mvPgT").textContent=(two?"Pages ":"Page ")+lab;$("mvPno").textContent=lab;$("mvPgB").disabled=mvPg===0;$("mvPgN").disabled=last===n-1}
+function mvTurn(d){if(!mvTurning()||Date.now()-mvAtT<350)return;mvAtT=Date.now();const p=mvPg+d*mvPer;   // a quick double tap turns once
+  if(p<0||p>=mvPgs.length){const t=$("mvTst");t.textContent=p<0?"First page":"Last page";t.hidden=false;clearTimeout(mvTstT);mvTstT=setTimeout(()=>{t.hidden=true},1200);return}
+  mkCancel();mvPg=p;mvFit();$("mvB").scrollTop=0}
+// where to tap, shown once on this phone
+function mvZones(){if(!store.get("band.turnSeen",false))$("mvZ").hidden=false}
+function mvZonesOff(){store.set("band.turnSeen",true);$("mvZ").hidden=true;mvAtT=Date.now();$("mvB").focus({preventScroll:true})}
+// page turning pedals send arrow or Page Up / Page Down keys
+document.addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowDown:1,PageDown:1,ArrowLeft:-1,ArrowUp:-1,PageUp:-1}[e.key];
+  if(!d||$("mv").hidden||!mvTurning()||e.altKey||e.ctrlKey||e.metaKey||!$("mvPop").hidden||!$("mkC").hidden||(e.target&&e.target.tagName==="INPUT"))return;
+  e.preventDefault();if(!$("mvZ").hidden)mvZonesOff();else mvTurn(d)});
+addEventListener("resize",()=>{if(mvTurning())mvFit()});
+if(window.ResizeObserver)new ResizeObserver(()=>{if(mvTurning())mvFit()}).observe($("mv"));   // an iPad turned on its side
+function mvBar(){if(!mvIsFull()||(mk&&mk.on))return;$("mvH").classList.add("on");
   clearTimeout(mvHide);mvHide=setTimeout(mvBarOff,mvHint?6000:4000)}
-// never hides while the keyboard is on one of its buttons
-function mvBarOff(){clearTimeout(mvHide);if($("mvTb").querySelector(":focus-visible")){mvHide=setTimeout(mvBarOff,4000);return}$("mvTb").classList.remove("on");mvHint=false}
-// a tap on the music (a scroll or a pinch isn't a click). While the hint is up, a tap keeps the bar there
-function mvTap(){if(!mvIsFull()||(mk&&mk.on))return;if($("mvTb").classList.contains("on")&&!mvHint)mvBarOff();else{mvHint=false;mvBar()}}
-$("mvTb").addEventListener("focusin",()=>{if($("mvTb").querySelector(":focus-visible"))mvBar()});
+// never hides while its menu is open or the keyboard is on one of its buttons
+function mvBarOff(){clearTimeout(mvHide);if(!$("mvPop").hidden||$("mvH").querySelector(":focus-visible")||$("mvPcs").querySelector(":focus-visible")){mvHide=setTimeout(mvBarOff,4000);return}$("mvH").classList.remove("on");mvHint=false}
+// a tap on the music (a scroll or a pinch isn't a click). Just after going in, a tap keeps the bar there
+function mvTap(e){if(!mvIsFull()||(mk&&mk.on))return;
+  if(mvTurning()){const r=$("mvB").getBoundingClientRect(),x=(e.clientX-r.left)/(r.width||1);if(x<1/3||x>2/3){mvTurn(x<1/3?-1:1);return}}
+  if($("mvH").classList.contains("on")&&!mvHint)mvBarOff();else{mvHint=false;mvAtT=Date.now();mvBar()}}   // mvAtT: the second half of a double tap must not land on the piece bar
+$("mvH").addEventListener("focusin",()=>{if($("mvH").querySelector(":focus-visible"))mvBar()});
 $("mvB").addEventListener("focus",()=>{if($("mvB").matches(":focus-visible"))mvBar()});
 $("mvB").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&mvIsFull()){e.preventDefault();mvBar()}});
-// Full screen, Exit, Edit and Done: a quick second tap must not land on whatever is there next (see mkAt)
+// Full screen, Edit, Done and Cancel: a quick second tap must not land on whatever is there next (see mkAt)
 function mvSwitch(b){mkAt=Date.now();
-  if(b.id==="mvFs"){mvFull(true);$("mvB").focus({preventScroll:true});return}
-  if(b.id==="mvTx"){mvFull(false);$("mvFs").focus({preventScroll:true});return}
-  const y=$("mvB").scrollTop;mkAct(b);$("mvB").scrollTop=y;
+  if(b.id==="mvFs"){const on=!mvIsFull();mvFull(on);(on?$("mvB"):b).focus({preventScroll:true});return}
+  const y=$("mvB").scrollTop/mkZoom;mkAct(b);
+  if(!$("mkC").hidden){const n=$("mkC").querySelector('[data-mk="askno"]');if(n)n.focus({preventScroll:true});return}
+  $("mvB").scrollTop=y;
   if(mk&&mk.on){const p=$("mkBar").querySelector(".mkb");if(p)p.focus({preventScroll:true})}
   else{(mvIsFull()?$("mvB"):$("mvMk")).focus({preventScroll:true});mvBar()}}
 // PRINT (v6.0: the printer button beside Close): an A4 PDF of the music on screen (the piece, the part, then the picture as large as fits), like the Hub's Print.
@@ -1131,17 +1216,19 @@ async function printMusic(marks){const img=$("mvB").querySelector("img");mvMenu(
     setTimeout(()=>URL.revokeObjectURL(url),120000)}
   catch(err){if(win&&!win.closed)try{win.close()}catch(e){}showMsg("Couldn't make the PDF","Check you're connected to the internet, then try again.")}
   finally{mvPrinting=false}}
-function closeMusic(){mvAt++;mvFull(false);mkStop(true);mk=null;mvCur=null;$("mv").hidden=true;$("mvB").innerHTML="";document.body.style.overflow=""}
+function closeMusic(){mvAt++;mvFull(false);mkStop(true);mk=null;mvCur=null;mvPgs=[];$("mv").hidden=true;$("mvB").innerHTML="";document.body.style.overflow=""}
 // Escape closes the menu first, then the music
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("mv").hidden){e.stopPropagation();if(!$("mkC").hidden)$("mkC").hidden=true;else if(!$("mvPop").hidden){mvMenu(false);$("mvMenu").focus()}else if(mk&&mk.on){mkStop(false);mvBar()}else if(mvIsFull()){mvFull(false);$("mvFs").focus({preventScroll:true})}else closeMusic()}},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("mv").hidden){e.stopPropagation();if(!$("mkC").hidden)$("mkC").hidden=true;else if(!$("mvZ").hidden)mvZonesOff();else if(!$("mvPop").hidden){mvMenu(false);$("mvMenu").focus()}else if(mk&&mk.on){mkStop(false);mvBar()}else if(mvIsFull()){mvFull(false);$("mvFs").focus({preventScroll:true})}else closeMusic()}},true);
 // ---- marks: start ----
 // v8.4: music markup. A pilot player (the Hub's "Use the new band server" tick, not a viewer) taps Mark up in the music
-// and writes on whatever part is showing: Pen (pencil grey, red, blue), see-through yellow Highlighter, Rubber (a tap
-// takes away a whole mark), Stamps (dynamics, hairpins, sharp, flat, natural, breath, pause, glasses), Undo, Move (one
-// finger scrolls instead of drawing) and Done. One finger (or a stylus, with its pressure) draws; two fingers scroll and zoom.
+// and writes on whatever part is showing: Pen (red, blue, grey, white), see-through Highlighter (yellow, green, pink, blue), each
+// with a thickness slider for new marks, Eraser (takes away each whole mark it touches), Stamps (dynamics, hairpins, sharp, flat,
+// natural, breath, pause, glasses; a size slider for every stamp), Undo, Clear all, Cancel (puts everything back as it was when
+// Edit was tapped) and Done. One finger (or a stylus, with its pressure) draws; two fingers move and zoom the page.
+// The colours, thicknesses and stamp size are this phone's (localStorage band.mkSet).
 // Marks are an SVG over the picture, in units of the picture's width (x, y from 0 to 1 of the width), so they line up at any size.
 // Every change is kept on the phone at once (localStorage band.mk.<member>.<piece>.<part>, never the music cache, so a music
-// push doesn't clear them) and sent to the new band server 2 seconds after the last one, on Done, when the phone comes back
+// push doesn't clear them) and sent to the new band server on Done (never part way, so Cancel can take them back), when the phone comes back
 // online and when the app opens. Marks only ever go to the new server (window.__bandMarks), never the Apps Script; while it
 // can't be reached they wait on the phone. The piece is its Library id (lid) when it has one, else "pic:" + its picture id.
 // Marks the Bandmaster made (by "bm", from the Bandmaster marks screen, ?marks=<memberId>) show in green.
@@ -1203,12 +1290,16 @@ const PF=(function(){
     return L.concat(ec,R.reverse(),sc)}
   return {getStroke:(points,o)=>{o=o||{};return getStrokeOutlinePoints(getStrokePoints(points,o),o)}}})();
 const MK_MAX=2000,MK_GONE=500;
-const MK_COL={pencil:"#555b66",red:"#c62828",blue:"#1554c0",hl:"#ffd400",bm:"#138a36"};
-const MK_PENS=[["pencil","Pencil"],["red","Red"],["blue","Blue"]];
-// [stamp, words for a screen reader, the word under it in the tray]
+const MK_COL={pencil:"#555b66",red:"#c62828",blue:"#1554c0",white:"#ffffff",hl:"#ffd400",hlgreen:"#7ee02a",hlpink:"#ff6fb5",hlblue:"#4fc3ff",bm:"#138a36"};
+const MK_PENS=[["red","Red"],["blue","Blue"],["pencil","Grey"],["white","White"]],MK_HLS=[["hl","Yellow"],["hlgreen","Green"],["hlpink","Pink"],["hlblue","Blue"]];
+// what this phone last chose: pen, stamp and highlighter colour, pen and highlighter thickness and stamp size (% of the first size)
+const mkSet=Object.assign({pen:"red",st:"red",hl:"hl",wp:100,wh:100,sz:50},store.get("band.mkSet",{}));
+function mkPut(k,v){mkSet[k]=v;store.set("band.mkSet",mkSet)}
+const mkW=hl=>hl?0.025*mkSet.wh/100:0.006*mkSet.wp/100;   // a new line's thickness, as part of the picture's width
+// [stamp, words for a screen reader]
 const MK_STAMPS=[["pp","pianissimo"],["p","piano"],["mp","mezzo piano"],["mf","mezzo forte"],["f","forte"],["ff","fortissimo"],
-  ["cresc","Getting louder","louder"],["dim","Getting softer","softer"],["sharp","Sharp","sharp"],["flat","Flat","flat"],["natural","Natural","natural"],
-  ["breath","Breath","breath"],["fermata","Pause","pause"],["glasses","Watch this","watch"]];
+  ["cresc","Getting louder"],["dim","Getting softer"],["sharp","Sharp"],["flat","Flat"],["natural","Natural"],
+  ["breath","Breath"],["fermata","Pause"],["glasses","Watch this"]];
 const MK_DYN=/^(pp|p|mp|mf|f|ff)$/;
 // each stamp drawn in a 100 by 100 box around 0,0
 function mkStampBody(s){
@@ -1222,14 +1313,17 @@ function mkStampBody(s){
   if(s==="fermata")return '<path d="M-44 22A44 44 0 0 1 44 22" fill="none" stroke-width="8"/><circle cx="0" cy="12" r="9" stroke="none"/>';
   if(s==="glasses")return '<circle cx="-25" cy="6" r="18" fill="none" stroke-width="7"/><circle cx="25" cy="6" r="18" fill="none" stroke-width="7"/><path d="M-7 3Q0 -6 7 3M-43 2L-50 -14M43 2L50 -14" fill="none" stroke-width="6"/>';
   return ""}
-const mkSz=s=>s==="cresc"||s==="dim"?0.12:0.045;   // a stamp's size, as part of the picture's width
+const mkSz=s=>s==="cresc"||s==="dim"?0.12:0.045;   // a stamp's size at 100%, as part of the picture's width
+const mkStSz=it=>(it.sz||mkSz(it.s))*mkSet.sz/100;   // the size it shows at: the slider is for every stamp
 const mkR=(v,n)=>Math.round(v*n)/n;
-let mk=null;   // the part on screen: {mid, pc piece, pt part, by, rec, fp, h, on, tool, col, stamp, move, undo}
+let mk=null;   // the part on screen: {mid, pc piece, pt part, by, rec, fp, h, on, tool, stamp, undo, pic0}
 const mkPilot=m=>!!m&&!isViewer(m)&&(m.srv==="new"||!!(window.__bandSrv&&window.__bandSrv().pilot));
 const mkIsBm=m=>!!m&&(m.roles||[]).includes("bandmaster");
 const mkPieceKey=c=>c.lid?String(c.lid):"pic:"+c.id;
 // Mark up shows for a pilot player on any part (their own or another), and for the Bandmaster on his marks screen
 function mkCan(){const m=me(),c=mvCur;if(!m||!c)return false;return c.bm?mkIsBm(m):mkPilot(m)}
+// the Edit button in the title bar, and the floating pencil in full screen (v9.1)
+function mkBtn(off){for(const id of ["mvMk","mvPen"]){const b=$(id);b.hidden=!mkCan();b.disabled=off}}
 const mkKey=(mid,pc,pt)=>"band.mk."+mid+"."+pc+"."+pt;
 const mkMetaKey=(mid,pc,pt)=>"band.mkm."+mid+"."+pc+"."+pt;
 function mkClean(r){r=r&&typeof r==="object"?r:{};
@@ -1248,9 +1342,10 @@ const mkWaiting=()=>mkMetas().some(o=>o.dirty&&!o.err);
 // ----- sending -----
 let mkT=0,mkBusy=false,mkAgain=false;
 function mkQueue(ms){clearTimeout(mkT);mkT=setTimeout(mkFlush,ms)}
+const mkHeld=(mid,pc,pt)=>!!mk&&mk.on&&mk.mid===mid&&mk.pc===pc&&mk.pt===pt;   // being edited: waits for Done
 async function mkFlush(){if(!window.__bandMarks)return;if(mkBusy){mkAgain=true;return}mkBusy=true;mkAgain=false;let down=false;
   try{for(const o0 of mkMetas()){if(!o0.dirty||o0.err)continue;const mid=o0.m,pc=o0.pc,pt=o0.pt;
-      for(let n=0;n<4;n++){const o=mkMeta(mid,pc,pt),body={piece:pc,part:pt,data:mkLoad(mid,pc,pt),base:o.rev||0};
+      for(let n=0;n<4;n++){if(mkHeld(mid,pc,pt))break;const o=mkMeta(mid,pc,pt),body={piece:pc,part:pt,data:mkLoad(mid,pc,pt),base:o.rev||0};
         if(mid!==who)body.member=mid;   // the Bandmaster's marks on a player's music
         let r=null;try{r=await window.__bandMarks("put",body)}catch(e){down=true;break}   // offline, or the server is down: try later
         const o2=mkMeta(mid,pc,pt);
@@ -1291,9 +1386,9 @@ function mkStrokeD(it,live){const k=it.id+"|"+(it.pts||[]).length;if(!live&&mkDs
   const hl=it.k==="hl",pts=(it.pts||[]).map(p=>[p[0]*1000,p[1]*1000,p[2]==null?0.5:p[2]]),sim=!pts.some(p=>p[2]!==0.5);
   const d=mkPathD(PF.getStroke(pts,{size:(it.w||(hl?0.025:0.006))*1000,thinning:hl?0:0.6,smoothing:0.5,streamline:0.5,simulatePressure:sim&&!hl,last:!live}));
   if(!live){if(mkDs.size>5000)mkDs.clear();mkDs.set(k,d)}return d}
-const mkColOf=it=>it.by==="bm"?MK_COL.bm:it.k==="hl"?MK_COL.hl:(MK_COL[it.c]||MK_COL.pencil);
+const mkColOf=it=>it.by==="bm"?MK_COL.bm:it.k==="hl"?(MK_COL[it.c]||MK_COL.hl):(MK_COL[it.c]||MK_COL.pencil);
 function mkItemSvg(it,live){const c=mkColOf(it);
-  if(it.k==="stamp")return '<g data-id="'+esc(it.id)+'" transform="translate('+mkR(it.x*1000,10)+' '+mkR(it.y*1000,10)+') scale('+mkR((it.sz||mkSz(it.s))*10,1000)+')" fill="'+c+'" stroke="'+c+'" stroke-linecap="round" stroke-linejoin="round">'+mkStampBody(String(it.s))+'</g>';
+  if(it.k==="stamp")return '<g data-id="'+esc(it.id)+'" transform="translate('+mkR(it.x*1000,10)+' '+mkR(it.y*1000,10)+') scale('+mkR(mkStSz(it)*10,1000)+')" fill="'+c+'" stroke="'+c+'" stroke-linecap="round" stroke-linejoin="round">'+mkStampBody(String(it.s))+'</g>';
   if(it.k==="hl")return '<path data-id="'+esc(it.id)+'" d="'+mkStrokeD(it,live)+'" fill="'+c+'" fill-opacity="'+(it.by==="bm"?0.3:0.45)+'" style="mix-blend-mode:multiply"/>';
   return '<path data-id="'+esc(it.id)+'" d="'+mkStrokeD(it,live)+'" fill="'+c+'"/>'}
 // highlighter first, so it sits under the pen and the stamps
@@ -1305,47 +1400,59 @@ function mkNote(t){const n=$("mkN");if(!n)return;n.textContent=t||"";n.hidden=!t
 // the picture is on screen (showPart): put its marks over it
 function mkOpen(img,src){mkStop(true);mk=null;const c=mvCur,m=me();if(!c||!m||!img)return;
   const mid=c.bm||m.id,pc=mkPieceKey(c),pt=c.q;
-  mk={mid:mid,pc:pc,pt:pt,by:c.bm?"bm":"self",rec:mkLoad(mid,pc,pt),fp:mkFp(src),h:1.4,on:false,tool:"pen",col:"pencil",stamp:"",move:false,undo:[],img:img,svg:$("mkO")};
+  mk={mid:mid,pc:pc,pt:pt,by:c.bm?"bm":"self",rec:mkLoad(mid,pc,pt),fp:mkFp(src),h:1.4,on:false,tool:"pen",stamp:"",undo:[],img:img,svg:$("mkO")};
   const ready=()=>{if(!mk||mk.img!==img)return;if(img.naturalWidth)mk.h=img.naturalHeight/img.naturalWidth;mkRender()};
   if(img.complete&&img.naturalWidth)ready();else{mkRender();img.addEventListener("load",ready,{once:true})}
   if(mk.svg){mk.svg.addEventListener("pointerdown",mkDown);mk.svg.addEventListener("pointermove",mkMoveEv);mk.svg.addEventListener("pointerup",mkUp);mk.svg.addEventListener("pointercancel",mkCancelEv)}
-  $("mvMk").hidden=!mkCan();$("mvMk").disabled=false;
+  mkBtn(false);
   const notes=[],bmIds=mk.rec.items.filter(x=>x.by==="bm").map(x=>x.id);
   if(!c.bm&&bmIds.length){const o=mkMeta(mid,pc,pt),seen=new Set(o.seenBm||[]);
     if(bmIds.some(id=>!seen.has(id))){notes.push("The Bandmaster added marks to this part.");o.seenBm=bmIds;mkSetMeta(o)}}
   if(mk.rec.items.length&&mk.rec.pic&&mk.rec.pic!==mk.fp)notes.push("This music has changed since the marks were made, so they may not line up.");
   mkNote(notes.join(" "))}
 // ----- Mark up mode -----
-function mkStart(){if(!mk||!mkCan())return;mk.on=true;mk.move=false;mk.undo=[];$("mv").classList.add("mking");$("mv").classList.remove("mkmove");
-  $("mvMk").disabled=true;mvMenu(false);mkBar();mkRender()}
+function mkStart(){if(!mk||!mkCan())return;mk.on=true;mk.undo=[];mk.pic0=mk.rec.pic;mkTouch.clear();$("mv").classList.add("mking");
+  mkBtn(true);mvMenu(false);mkBar();mkRender()}
 // Done (or the music closing, or another part): out of Mark up, and send what changed straight away
-function mkStop(quiet){mkDraw=null;if(mk&&mk.on){mk.on=false;mk.undo=[];mkRender()}const v=$("mv");if(v)v.classList.remove("mking","mkmove");
+function mkStop(quiet){mkCancel();mkTwo=null;if(mkZoom!==1){const b=$("mvB"),y=b.scrollTop/mkZoom;mkZoom=1;mvFit();b.scrollTop=y}
+  if(mk&&mk.on){mk.on=false;mk.undo=[];mkRender()}const v=$("mv");if(v)v.classList.remove("mking");
   const b=$("mkBar");if(b)b.hidden=true;const c=$("mkC");if(c)c.hidden=true;
-  if(!quiet&&mk){$("mvMk").hidden=!mkCan();$("mvMk").disabled=false}if(mkWaiting())mkQueue(quiet?2000:0)}
+  if(!quiet&&mk)mkBtn(false);if(mkWaiting())mkQueue(quiet?2000:0)}
 const MK_IC={pen:'<path d="M4 20l4-1 11-11-3-3L5 16z M14 6l3 3"/>',hl:'<path d="M9 14l-4 6h6l2-3 M9 14l7-10 4 3-7 10z"/>',rub:'<path d="M8 20h12 M4 15l8-9 7 7-6 7H9z"/>',
-  stamp:'<path d="M8 21h8 M6 17h12v-3H6z M10 14V9a2 2 0 1 1 4 0v5"/>',move:'<path d="M12 3v18 M3 12h18 M12 3l-3 3 M12 3l3 3 M12 21l-3-3 M12 21l3-3 M3 12l3-3 M3 12l3 3 M21 12l-3-3 M21 12l-3 3"/>',
+  stamp:'<path d="M8 21h8 M6 17h12v-3H6z M10 14V9a2 2 0 1 1 4 0v5"/>',
   undo:'<path d="M9 7L4 12l5 5 M4 12h11a5 5 0 0 1 0 10h-3"/>'};
 const mkIcon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+MK_IC[k]+'</svg>';
-function mkBar(){const b=$("mkBar");if(!b||!mk)return;const on=k=>mk.tool===k&&!mk.move,btn=(k,t)=>'<button type="button" class="mkb" data-mk="'+k+'" aria-pressed="'+on(k)+'">'+mkIcon(k)+t+'</button>';
-  let tray="";
-  if(mk.tool==="pen"&&!mk.move&&mk.by!=="bm")tray=MK_PENS.map(p=>'<button type="button" class="mkt mkcol" data-mk="col:'+p[0]+'" aria-pressed="'+(mk.col===p[0])+'"><i style="background:'+MK_COL[p[0]]+'"></i>'+p[1]+'</button>').join("");
-  if(mk.tool==="stamp"&&!mk.move)tray=MK_STAMPS.map(s=>'<button type="button" class="mkt" data-mk="st:'+s[0]+'" aria-pressed="'+(mk.stamp===s[0])+'" aria-label="'+esc(s[1])+'"><svg viewBox="-55 -55 110 110" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" transform="scale('+(s[0]==="cresc"||s[0]==="dim"?0.95:1.1)+')">'+mkStampBody(s[0])+'</g></svg>'+(s[2]?'<small>'+s[2]+'</small>':'')+'</button>').join("");
-  const hint=mk.move?"Move is on: one finger scrolls the music. Tap Move again to draw.":mk.tool==="rub"?"Tap a mark to rub it out.":mk.tool==="stamp"?(mk.stamp?"Tap the music to put it there. Drag a stamp to move it.":"Choose a stamp, then tap the music."):"Draw with one finger. Two fingers scroll.";
-  b.innerHTML=(tray?'<div class="mktray">'+tray+'</div>':'')+'<p class="mkhint">'+hint+'</p><div class="mkbtns">'+btn("pen","Pen")+btn("hl","High&shy;lighter")+btn("rub","Rubber")+btn("stamp","Stamps")
-    +'<button type="button" class="mkb" data-mk="move" aria-pressed="'+mk.move+'">'+mkIcon("move")+'Move</button><button type="button" class="mkb" data-mk="undo"'+(mk.undo.length?'':' disabled')+'>'+mkIcon("undo")+'Undo</button><button type="button" class="btn navy mkdone" data-mk="done">Done</button></div>';
-  b.hidden=false;$("mv").classList.toggle("mkmove",mk.move)}
+function mkBar(){const b=$("mkBar");if(!b||!mk)return;const me2=mk.by!=="bm",T=mk.tool,btn=(k,t)=>'<button type="button" class="mkb" data-mk="'+k+'" aria-pressed="'+(T===k)+'">'+mkIcon(k)+t+'</button>';
+  // the Bandmaster's marks are always green, so he has no colours to choose
+  const cols=(k,L)=>me2?'<div class="mktray">'+L.map(p=>'<button type="button" class="mkt mkcol" data-mk="col:'+k+':'+p[0]+'" aria-pressed="'+(mkSet[k]===p[0])+'"><i style="background:'+MK_COL[p[0]]+'"></i>'+p[1]+'</button>').join("")+'</div>':"";
+  const thick=(k,max)=>'<label class="mksz">Thickness<input type="range" data-mks="'+k+'" min="50" max="'+max+'" step="10" value="'+mkSet[k]+'"><span class="mkpv" aria-hidden="true"><i></i></span></label>';
+  const tray=T==="pen"?cols("pen",MK_PENS)+thick("wp",300):T==="hl"?cols("hl",MK_HLS)+thick("wh",200)
+    :T==="stamp"?cols("st",MK_PENS.slice(0,3))+'<div class="mktray mkst" style="--sc:'+(me2?MK_COL[mkSet.st]||MK_COL.red:MK_COL.bm)+'">'+MK_STAMPS.map(s=>'<button type="button" class="mkt" data-mk="st:'+s[0]+'" aria-pressed="'+(mk.stamp===s[0])+'" aria-label="'+esc(s[1])+'"><span><svg viewBox="-50 -50 100 100" data-g="'+s[0]+'" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+mkStampBody(s[0])+'</g></svg></span></button>').join("")
+      +'</div><label class="mksz">Stamp size<input type="range" data-mks="sz" min="20" max="150" step="5" value="'+mkSet.sz+'"><output>'+mkSet.sz+'%</output></label>':"";
+  const hint=T==="rub"?"Tap or rub over a mark. ":T==="stamp"?(mk.stamp?"Tap to place, drag to move. ":"Choose a stamp. "):"";
+  b.innerHTML=tray+'<p class="mkhint">'+hint+'Two fingers move the page.</p><div class="mkbtns">'+btn("pen","Pen")+btn("hl","High&shy;lighter")+btn("rub","Eraser")+btn("stamp","Stamps")
+    +'<button type="button" class="mkb" data-mk="undo"'+(mk.undo.length?'':' disabled')+'>'+mkIcon("undo")+'Undo</button><button type="button" class="mkb mkclr" data-mk="clear"'+(mk.rec.items.length?'':' disabled')+'>Clear all</button><button type="button" class="mkb" data-mk="cancel">Cancel</button><button type="button" class="mkb mkdone" data-mk="done">Done</button></div>';
+  b.hidden=false;mkSizes()}
+// the stamps on the buttons and the sample line are the size they will be on the music (a hairpin stops at its button's edge)
+function mkSizes(){const b=$("mkBar");if(!mk||!mk.svg||!b||b.hidden)return;const tr=b.querySelector(".mkst"),i=b.querySelector(".mkpv i");if(!tr&&!i)return;const w=mk.svg.getBoundingClientRect().width;
+  if(tr){tr.style.setProperty("--gh",Math.max(32,Math.min(60,w*0.0675))+"px");for(const g of tr.querySelectorAll("[data-g]")){const px=Math.min(w*mkStSz({s:g.dataset.g}),g.parentNode.clientWidth)+"px";g.style.width=g.style.height=px}}
+  if(i){const hl=mk.tool==="hl",c=mkColOf({by:mk.by,k:mk.tool,c:mkSet[hl?"hl":"pen"]});i.style.height=w*mkW(hl)+"px";i.style.background=c;i.style.opacity=hl?0.45:1;i.style.outline=c===MK_COL.white?"1px solid #9aa3b8":""}}
+addEventListener("resize",mkSizes);
+$("mkBar").addEventListener("input",e=>{const k=e.target.dataset.mks;if(!k||!mk)return;mkPut(k,+e.target.value);
+  if(k==="sz"){e.target.nextElementSibling.textContent=mkSet.sz+"%";mkRender()}mkSizes()});
 function mkAct(b){const a=b.dataset.mk;if(!a)return;
   if(a==="start"){mkStart();return}
-  if(a==="clear"){mvMenu(false);mkAsk();return}
-  if(a==="clearno"){$("mkC").hidden=true;return}
+  if(a==="clear"){mvMenu(false);mkAsk(false);return}
+  if(a==="askno"){$("mkC").hidden=true;return}
   if(a==="clearyes"){$("mkC").hidden=true;mkClear();return}
   if(!mk||!mk.on)return;
   if(a==="done"){mkStop(false);return}
-  if(a==="move")mk.move=!mk.move;
-  else if(a==="undo")mkUndo();
-  else if(a.indexOf("col:")===0)mk.col=a.slice(4);
+  if(a==="cancel"){if(mk.undo.length)mkAsk(true);else mkStop(false);return}
+  if(a==="cancelyes"){$("mkC").hidden=true;mkBack();return}
+  if(a==="undo")mkUndo();
+  else if(a.indexOf("col:")===0){const c=a.split(":");mkPut(c[1],c[2])}
   else if(a.indexOf("st:")===0)mk.stamp=mk.stamp===a.slice(3)?"":a.slice(3);
-  else{mk.tool=a;mk.move=false}
+  else mk.tool=a;
   mkBar()}
 // ----- changes -----
 const mkId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -1354,50 +1461,74 @@ function mkAdd(it){if(mk.rec.items.length>=MK_MAX){showMsg("This part is full of
   mk.rec.items.push(it);mk.undo.push({t:"add",id:it.id});mkChanged();return true}
 function mkGone(id){mk.rec.gone.push(id);if(mk.rec.gone.length>MK_GONE)mk.rec.gone=mk.rec.gone.slice(-MK_GONE)}
 function mkRemove(id){const i=mk.rec.items.findIndex(x=>x.id===id);if(i<0)return null;const it=mk.rec.items.splice(i,1)[0];mkGone(id);return it}
-function mkUndo(){const u=mk.undo.pop();if(!u)return;
+// marks taken away, {i: its place, it: the mark}, put back where they were. Nothing has been sent since Edit, so they keep their ids
+function mkPutBack(L){for(const d of L.slice().reverse())if(!mk.rec.items.some(x=>x.id===d.it.id))mk.rec.items.splice(d.i,0,d.it);
+  const ids=new Set(L.map(d=>d.it.id));mk.rec.gone=mk.rec.gone.filter(id=>!ids.has(id))}
+function mkUndo1(){const u=mk.undo.pop();
   if(u.t==="add")mkRemove(u.id);
-  else if(u.t==="del")mk.rec.items.push(Object.assign({},u.it,{id:mkId()}));   // back as a new mark, so a copy elsewhere can't take it away again
-  else if(u.t==="move"){const it=mk.rec.items.find(x=>x.id===u.id);if(it){it.x=u.x;it.y=u.y}}
-  mkChanged()}
-function mkAsk(){const c=$("mkC");if(!c||!mk)return;c.querySelector("p").textContent="Take away all the marks on "+mk.pt+", the Bandmaster's too? This can't be undone.";c.hidden=false}
-// Clear takes away every mark on the part, the player's and the Bandmaster's
-function mkClear(){if(!mk)return;const all=mk.rec.items.slice();if(!all.length)return;for(const x of all)mkRemove(x.id);mk.undo=[];mkChanged();mkQueue(0)}
+  else if(u.t==="del")mkPutBack(u.L);
+  else if(u.t==="move"){const it=mk.rec.items.find(x=>x.id===u.id);if(it){it.x=u.x;it.y=u.y}}}
+function mkUndo(){if(!mk.undo.length)return;mkUndo1();mkChanged()}
+// Cancel: undo everything since Edit was tapped (marks that came from the server meanwhile stay), then close the tools
+function mkBack(){mkCancel();while(mk.undo.length)mkUndo1();mkChanged();mk.rec.pic=mk.pic0;mkSave(mk.mid,mk.pc,mk.pt,mk.rec);mkStop(false)}
+function mkAsk(back){const c=$("mkC");if(!c||!mk)return;const q=back?["Close without saving? The changes you just made to this part will be lost.","cancelyes","Yes, don't save","Keep editing"]
+    :["Take away all the marks on "+mk.pt+", the Bandmaster's too?"+(mk.on?"":" This can't be undone."),"clearyes","Clear all","Keep them"];
+  c.innerHTML='<div role="alertdialog" aria-modal="true" aria-labelledby="mkQ"><p id="mkQ">'+esc(q[0])+'</p><button type="button" class="btn red" data-mk="'+q[1]+'">'+q[2]+'</button><button type="button" class="btn" data-mk="askno">'+q[3]+'</button></div>';c.hidden=false}
+// Clear takes away every mark on the part, the player's and the Bandmaster's. While editing, Undo and Cancel can bring them back
+function mkClear(){if(!mk)return;const all=mk.rec.items.slice();if(!all.length)return;for(const x of all)mkRemove(x.id);
+  if(mk.on)mk.undo.push({t:"del",L:all.map((it,i)=>({i:i,it:it}))});mkChanged();if(!mk.on)mkQueue(0)}
 // ----- finger, stylus and mouse -----
-let mkDraw=null,mkAt=0;const mkTouch=new Set();   // mkAt: when Edit, Done, Full screen or Exit was last tapped; a second tap within half a second is ignored
+let mkDraw=null,mkAt=0,mkTwo=null,mkZoom=1;const mkTouch=new Map();   // mkAt: when Edit, Done, Cancel or Full screen was last tapped; a second tap within half a second is ignored
 function mkPt(e){const r=mk.svg.getBoundingClientRect();return [mkR((e.clientX-r.left)/r.width,1e4),mkR((e.clientY-r.top)/r.width,1e4)]}
 function mkHit(x,y,stampsOnly){const L=mk.rec.items;
   for(let i=L.length-1;i>=0;i--){const it=L[i];   // any mark: a player may move or rub out the Bandmaster's marks in their copy too
-    if(it.k==="stamp"){const sz=it.sz||mkSz(it.s),hw=it.s==="cresc"||it.s==="dim"?sz/2:sz*0.7;if(Math.abs(x-it.x)<=hw&&Math.abs(y-it.y)<=Math.max(sz*0.7,0.03))return it;continue}
+    if(it.k==="stamp"){const sz=mkStSz(it),hw=Math.max(it.s==="cresc"||it.s==="dim"?sz/2:sz*0.7,0.02);if(Math.abs(x-it.x)<=hw&&Math.abs(y-it.y)<=Math.max(sz*0.7,0.03))return it;continue}
     if(stampsOnly)continue;
     const tol=Math.max((it.w||0.005)/2,0.012),P=it.pts||[];
     for(let j=0;j<P.length;j++){const a=P[j],b=P[j+1]||a,dx=b[0]-a[0],dy=b[1]-a[1],l2=dx*dx+dy*dy,t=l2?Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/l2)):0;
       if(Math.hypot(x-(a[0]+t*dx),y-(a[1]+t*dy))<=tol)return it}}
   return null}
 function mkCap(e){try{mk.svg.setPointerCapture(e.pointerId)}catch(x){}}
-function mkDown(e){if(!mk||!mk.on||mk.move||Date.now()-mkAt<500)return;
-  if(e.pointerType==="touch"){mkTouch.add(e.pointerId);if(mkTouch.size>1){mkCancel();return}}   // two fingers: scrolling or zooming
+// two fingers: the page follows the point between them, and zooms (up to 4 times) once they clearly move apart or together
+function mkMid(){const [a,b]=[...mkTouch.values()],r=mk.svg.getBoundingClientRect(),x=(a[0]+b[0])/2,y=(a[1]+b[1])/2;return {x:x,y:y,d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,fx:(x-r.left)/r.width,fy:(y-r.top)/r.height}}
+function mkPan(){const m=mkMid(),o=mkTwo,b=$("mvB"),w=b.querySelector(".mvw");
+  if(!o.zoom&&Math.abs(m.d/o.d0-1)>0.2&&Math.abs(m.d-o.d0)>30){o.zoom=true;o.d0=m.d;o.z0=mkZoom}
+  if(o.zoom&&w){mkZoom=Math.max(1,Math.min(4,o.z0*m.d/o.d0));mvFit()}
+  const r=mk.svg.getBoundingClientRect();b.scrollLeft+=r.left+o.fx*r.width-m.x;b.scrollTop+=r.top+o.fy*r.height-m.y;
+  const n=mkMid();o.fx=n.fx;o.fy=n.fy;if(o.zoom)mkSizes()}
+function mkRub(x,y){for(let it;(it=mkHit(x,y,false));){const i=mk.rec.items.indexOf(it);mk.rec.items.splice(i,1);mkDraw.rub.push({i:i,it:it})}}
+function mkDown(e){if(!mk||!mk.on||Date.now()-mkAt<500)return;
+  if(e.pointerType==="touch"){if(e.isPrimary)mkTouch.clear();mkTouch.set(e.pointerId,[e.clientX,e.clientY]);
+    if(mkTouch.size>1){e.preventDefault();mkCap(e);mkCancel();if(mkTouch.size===2){const m=mkMid();mkTwo={fx:m.fx,fy:m.fy,d0:m.d,z0:mkZoom,zoom:false}}return}}
   if(e.pointerType==="mouse"&&e.button!==0)return;
-  const p=mkPt(e),x=p[0],y=p[1];
-  if(mk.tool==="rub"){e.preventDefault();const it=mkHit(x,y,false);if(it){mkRemove(it.id);mk.undo.push({t:"del",it:it});mkChanged()}return}
+  const p=mkPt(e),x=p[0],y=p[1];e.preventDefault();mkCap(e);
+  // an Eraser or a new stamp only counts when the finger lifts, so a two-finger move never leaves or takes a mark
+  if(mk.tool==="rub"){mkDraw={id:e.pointerId,rub:[],x:x,y:y};mkRub(x,y);mkRender();return}
   if(mk.tool==="stamp"){const it=mkHit(x,y,true);
-    if(it){e.preventDefault();mkDraw={id:e.pointerId,drag:it,dx:x-it.x,dy:y-it.y,ox:it.x,oy:it.y};mkCap(e);return}
-    if(mk.stamp){e.preventDefault();mkAdd({id:mkId(),by:mk.by,k:"stamp",s:mk.stamp,c:mk.col,x:x,y:y,sz:mkSz(mk.stamp)})}
+    if(it)mkDraw={id:e.pointerId,drag:it,dx:x-it.x,dy:y-it.y,ox:it.x,oy:it.y};
+    else if(mk.stamp)mkDraw={id:e.pointerId,put:true,x:x,y:y};
     return}
-  e.preventDefault();
-  mkDraw={id:e.pointerId,pen:e.pointerType==="pen",pts:[[x,y,e.pointerType==="pen"&&e.pressure>0?mkR(e.pressure,100):0.5]]};mkCap(e);mkLive()}
-function mkMoveEv(e){if(!mkDraw||e.pointerId!==mkDraw.id)return;e.preventDefault();
+  mkDraw={id:e.pointerId,pen:e.pointerType==="pen",pts:[[x,y,e.pointerType==="pen"&&e.pressure>0?mkR(e.pressure,100):0.5]]};mkLive()}
+function mkMoveEv(e){if(e.pointerType==="touch"&&mkTouch.has(e.pointerId)){mkTouch.set(e.pointerId,[e.clientX,e.clientY]);if(mkTwo&&mkTouch.size===2){e.preventDefault();mkPan();return}}
+  if(!mkDraw||e.pointerId!==mkDraw.id)return;e.preventDefault();
   if(mkDraw.drag){const p=mkPt(e);mkDraw.drag.x=mkR(p[0]-mkDraw.dx,1e4);mkDraw.drag.y=mkR(p[1]-mkDraw.dy,1e4);mkRender();return}
+  if(mkDraw.put){const p=mkPt(e);mkDraw.x=p[0];mkDraw.y=p[1];return}
+  if(mkDraw.rub){const p=mkPt(e),ax=mkDraw.x,ay=mkDraw.y,k=Math.ceil(Math.hypot(p[0]-ax,p[1]-ay)/0.01),was=mkDraw.rub.length;   // every step of the way, so a quick rub misses nothing
+    for(let i=1;i<=k;i++)mkRub(ax+(p[0]-ax)*i/k,ay+(p[1]-ay)*i/k);mkDraw.x=p[0];mkDraw.y=p[1];if(mkDraw.rub.length>was)mkRender();return}
   const evs=(e.getCoalescedEvents&&e.getCoalescedEvents())||[];
   for(const ev of evs.length?evs:[e]){const p=mkPt(ev),l=mkDraw.pts[mkDraw.pts.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])<0.0015)continue;
     mkDraw.pts.push([p[0],p[1],mkDraw.pen&&ev.pressure>0?mkR(ev.pressure,100):0.5])}
   mkLive()}
-function mkLive(){const l=mk.svg.querySelector(".mklive");if(!l||!mkDraw||mkDraw.drag)return;const hl=mk.tool==="hl",it={id:"live",k:hl?"hl":"pen",c:mk.col,by:mk.by,w:hl?0.025:0.006,pts:mkDraw.pts};
+function mkLive(){const l=mk.svg.querySelector(".mklive");if(!l||!mkDraw||!mkDraw.pts)return;const hl=mk.tool==="hl",it={id:"live",k:hl?"hl":"pen",c:hl?mkSet.hl:mkSet.pen,by:mk.by,w:mkW(hl),pts:mkDraw.pts};
   l.setAttribute("d",mkStrokeD(it,true));l.setAttribute("fill",mkColOf(it));l.setAttribute("fill-opacity",hl?"0.45":"1")}
-function mkUp(e){if(e.pointerType==="touch")mkTouch.delete(e.pointerId);if(!mkDraw||e.pointerId!==mkDraw.id)return;const d=mkDraw;mkDraw=null;
+function mkLift(e){if(e.pointerType==="touch"){mkTouch.delete(e.pointerId);if(mkTouch.size<2)mkTwo=null}}
+function mkUp(e){mkLift(e);if(!mkDraw||e.pointerId!==mkDraw.id)return;const d=mkDraw;mkDraw=null;
   if(d.drag){if(d.drag.x!==d.ox||d.drag.y!==d.oy){mk.undo.push({t:"move",id:d.drag.id,x:d.ox,y:d.oy});mkChanged()}return}
-  const hl=mk.tool==="hl";if(!mkAdd({id:mkId(),by:mk.by,k:hl?"hl":"pen",c:hl?"hl":mk.col,w:hl?0.025:0.006,pts:d.pts}))mkRender()}
-function mkCancelEv(e){if(e.pointerType==="touch")mkTouch.delete(e.pointerId);if(mkDraw&&e.pointerId===mkDraw.id)mkCancel()}
-function mkCancel(){if(!mkDraw)return;if(mkDraw.drag){mkDraw.drag.x=mkDraw.ox;mkDraw.drag.y=mkDraw.oy}mkDraw=null;mkRender()}
+  if(d.rub){if(d.rub.length){for(const g of d.rub)mkGone(g.it.id);mk.undo.push({t:"del",L:d.rub});mkChanged()}return}
+  if(d.put){mkAdd({id:mkId(),by:mk.by,k:"stamp",s:mk.stamp,c:mkSet.st,x:d.x,y:d.y,sz:mkSz(mk.stamp)});return}
+  const hl=mk.tool==="hl";if(!mkAdd({id:mkId(),by:mk.by,k:hl?"hl":"pen",c:hl?mkSet.hl:mkSet.pen,w:mkW(hl),pts:d.pts}))mkRender()}
+function mkCancelEv(e){mkLift(e);if(mkDraw&&e.pointerId===mkDraw.id)mkCancel()}
+function mkCancel(){if(!mkDraw)return;const d=mkDraw;mkDraw=null;if(!mk)return;if(d.drag){d.drag.x=d.ox;d.drag.y=d.oy}if(d.rub)mkPutBack(d.rub);mkRender()}
 // the menu's Marking page: Clear all marks on this part (it asks first)
 function mkMenuHtml(){if(!mk||!mvCur)return "";if(!mk.rec.items.length)return '<p>No marks on this part yet.</p>';
   return '<button type="button" class="mvpo" data-mk="clear"><span>Clear all marks on this part</span></button>'}
@@ -1607,6 +1738,7 @@ function sizeSheet(){
   openSheet(pageTop("Settings","Menu")
    +pinSetHtml()
    +setCard('<div class="sec">Text size</div><div class="sizes">'+[[17,"Normal"],[20,"Large"],[23,"Larger"]].map(z=>'<button type="button" data-fs="'+z[0]+'" aria-pressed="'+(fs===z[0])+'"><span style="font-size:'+z[0]+'px">Aa</span><small>'+z[1]+'</small></button>').join("")+'</div>')
+   +setCard('<div class="sec">Page Turning</div><div class="sizes two2">'+[["scroll","Scroll","M12 3v18 M7 8l5-5 5 5 M7 16l5 5 5-5"],["turn","Tap to Turn","M6 3h9l4 4v14H6z M10 14h6 M13 11l3 3-3 3"]].map(z=>'<button type="button" data-pt="'+z[0]+'" aria-pressed="'+(mvMode===z[0])+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+z[2]+'"/></svg><small>'+z[1]+'</small></button>').join("")+'</div><p class="small muted">For music with more than one page, in full screen.</p>')
    +setCard('<div class="sec">Check for Updates</div><div class="setrow"><span class="small" id="updNow" aria-live="polite">'+esc(updText().replace(/^v[\d.]+ · /,""))+'</span><button type="button" class="btn" id="refreshNow">Refresh now</button></div><p class="small muted">The app also checks by itself every few minutes.'+(PC?'':' You can pull down from the top of the page to check too.')+'</p>')
    +(window.__bandInstall&&window.__bandInstall.need()?setCard('<div class="sec">Use as an app</div><div class="setrow"><span class="small">Put the band app on your Home Screen so it opens like an app and can send alerts.</span><button type="button" class="btn brass" id="instHow">Show me how</button></div>'):'')
    +(window.__bandPush&&!PC?setCard('<div class="sec">Alerts on this phone</div><div id="alertsBox"><p class="muted">Checking…</p></div>'):'')
@@ -1638,7 +1770,7 @@ document.addEventListener("click",e=>{
   const wdb=t.closest("button[data-wk]");if(wdb){openWords(wdb);return}
   if(t.closest("#mv")&&Date.now()-mkAt<500)return;   // the second half of a double tap
   if(t.closest("#mvClose")){closeMusic();return}
-  const swb=t.closest('#mvFs,#mvTx,#mv [data-mk="start"],#mv [data-mk="done"]');if(swb&&!swb.disabled){mvSwitch(swb);return}
+  const swb=t.closest('#mvFs,#mv [data-mk="start"],#mv [data-mk="done"],#mv [data-mk="cancel"],#mv [data-mk="cancelyes"]');if(swb&&!swb.disabled){mvSwitch(swb);return}
   const mg=t.closest("button[data-mvg]");if(mg){const was=$("mvPl").dataset.g;mvPage(mg.dataset.mvg);mvPageFocus(mg.dataset.mvg?"":was);return}
   if(t.closest("#mvMenu")){mvMenu($("mvPop").hidden);return}
   const mpb=t.closest("button[data-mvpr]");if(mpb){printMusic(mpb.dataset.mvpr==="1");return}
@@ -1648,7 +1780,10 @@ document.addEventListener("click",e=>{
   if(t.closest("button[data-bmback]")){if(bm){bm.sel=null;bmShow()}return}
   const pb=t.closest("button[data-mvp]");if(pb){if(mvCur&&pb.dataset.mvp!==mvCur.q)showPart(pb.dataset.mvp);else mvMenu(false);return}
   if(!$("mvPop").hidden&&!t.closest("#mvPop")){mvMenu(false);return}
-  if(t.closest("#mvB")){mvTap();return}
+  if(t.closest("#mvZ")){mvZonesOff();return}
+  const mvt=t.closest("button[data-mvt]");if(mvt){mvTurn(+mvt.dataset.mvt);return}
+  const mvs=t.closest("button[data-mvs]");if(mvs){mvStep(+mvs.dataset.mvs);return}
+  if(t.closest("#mvB")){mvTap(e);return}
   const nb=t.closest("button[data-noted]");if(nb){const n=(D.notes||[]).find(x=>x.id===nb.dataset.noted);if(!n)return;markNoted(n);return}
   const vb=t.closest("button[data-view]");if(vb){dview=vb.dataset.view;renderDates();if(dview==="cal")window.scrollTo(0,0);else dHome(false);dHead();return}
   const dgo=t.closest("button[data-dgo]");if(dgo){dGo(dgo.dataset.dgo);return}
@@ -1676,6 +1811,7 @@ $("sheet").addEventListener("click",e=>{const t=e.target;
   if(t.closest("[data-confirm]")&&pendingSet){const m=me(),s=D.sessions[pendingSet.i];const it={date:s,want:pendingSet.want,reason:pendingSet.want==="away"?reasonVal():""},nt=noteVal();closeSheet();pendingSet=null;enqueue(m,[it],nt);return}
   if(t.closest("[data-rgo]")){const m=me(),rs=reasonVal();const items=upcoming().map(i=>D.sessions[i]).filter(s=>rangeSel&&rangeSel[s]&&eff(m,D.sessions.indexOf(s)).want!=="away").map(s=>({date:s,want:"away",reason:rs}));if(!items.length)return;const nt=noteVal();closeSheet();enqueue(m,items,nt);return}
   const f=t.closest("button[data-fs]");if(f){fs=+f.dataset.fs;store.set("band2.fs",fs);document.documentElement.style.setProperty("--fs",fs+"px");for(const b of document.querySelectorAll("[data-fs]"))b.setAttribute("aria-pressed",String(+b.dataset.fs===fs));return}
+  const pt=t.closest("button[data-pt]");if(pt){mvMode=pt.dataset.pt;store.set("band.pageTurn",mvMode);for(const b of document.querySelectorAll("[data-pt]"))b.setAttribute("aria-pressed",String(b.dataset.pt===mvMode));return}
   const al=t.closest("button[data-alerts]");if(al&&window.__bandPush){if(al.dataset.alerts==="on")alertsDo(()=>window.__bandPush.enable({notes:true,music:true,noted:true}),"Alerts are on. We've sent you a test alert.");else alertsDo(()=>window.__bandPush.disable(),"Alerts are off.");return}
   if(t.closest("#refreshNow")){refreshNow();return}
   if(t.closest("#instHow")&&window.__bandInstall){closeSheet();window.__bandInstall.show();return}
@@ -1756,7 +1892,7 @@ function setUpd(){const u=$("updNow"),b=$("refreshNow"),st=window.__bandStatus||
 (function(){
 "use strict";
 var API="https://script.google.com/macros/s/AKfycbyicvqPU2m1jZ4yLrbjZCFO2o-fEr2UdV1A44Wgd8dOGOhgwjMjfH__ndfWq8qbjNDX/exec",KK="band.k",KD="band.data";
-window.__bandAppVer="8.9";
+window.__bandAppVer="9.1";
 var st={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 var $=function(id){return document.getElementById(id)};
 function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2)}).join("")})}
