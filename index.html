@@ -169,6 +169,10 @@ ol.mus .mrow{display:grid;gap:8px;justify-content:stretch}
 @media(max-width:480px){details.fold ol.mus{margin:0 -6px}details.fold ol.mus .mbtns.slots{margin-left:-1.4em;width:calc(100% + 1.4em)}}
 .musb{appearance:none;flex:none;display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 18px;border-radius:999px;border:2px solid var(--brass);background:var(--brass);color:var(--on-brass);font:700 .95rem var(--f-body);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .musb svg{width:18px;height:18px}
+/* v9.5: the green tick on View when the music is saved on this phone, and the key to it beside the Music heading */
+.musb{position:relative}.svb{flex:none;width:22px;height:22px;border-radius:50%;background:var(--ok);color:var(--surface);border:2px solid var(--bg);display:inline-grid;place-items:center}.svb svg,.musb .svb svg{width:13px;height:13px}
+.musb .svb{position:absolute;right:-3px;top:-7px;display:none}.musb.sv .svb{display:grid}
+.offk{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-weight:400;font-size:.88rem;color:var(--muted)}
 ol.mp li.band .musb{margin-top:8px}
 /* v5.6: Words, in big print, for any piece the Bandmaster has words for */
 .wdb{appearance:none;flex:none;display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:999px;border:2px solid var(--brass);background:var(--surface);color:var(--ink);font:700 .95rem var(--f-body);cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -657,9 +661,11 @@ let recs=[];
 // flexible player (D.alloc), else their own part. D.pics lists the parts with a picture, so a player only gets a View
 // button for their own part, and api=music only sends that part. Only in the band app (the Apps Script sends the picture).
 const partOn=(m,s)=>((D.alloc||{})[s]||{})[m.id]||m.part||"";
+// v9.5: the tick: this music is saved on the phone (mpShow keeps it up to date)
+const SVB='<i class="svb" aria-hidden="true">'+ICON.in+'</i>',mvLabel=(t,sv)=>"View your music for "+t+(sv?", available offline":"");
 function viewBtn(p,s,t,i,lid){const m=me();if(!p||!m||!window.__bandApi||!(isViewer(m)?mvParts(p,"").length:((D.pics||{})[p]||[]).includes(partOn(m,s))))return "";
-  mpNote(p,s);
-  return '<button type="button" class="musb" data-mv="'+esc(p)+'"'+(lid?' data-lid="'+esc(lid)+'"':'')+' data-s="'+s+'" data-t="'+esc(t)+'" data-i="'+esc(i||"")+'" aria-label="View your music for '+esc(t)+'">'+ICON.note+'View</button>'}
+  mpNote(p,s);const sv=mpSaved(p,s);
+  return '<button type="button" class="musb'+(sv?' sv':'')+'" data-mv="'+esc(p)+'"'+(lid?' data-lid="'+esc(lid)+'"':'')+' data-s="'+s+'" data-t="'+esc(t)+'" data-i="'+esc(i||"")+'" aria-label="'+esc(mvLabel(t,sv))+'">'+ICON.note+'View'+SVB+'</button>'}
 // on a past date, poSun is the Sunday a play-out was planned for, so its label names the date. s = the date (for the part)
 // Words (v5.6): wk = the key of the piece's Words in D.words, opened in big print
 function wordsBtn(wk,t){return wk&&(D.words||{})[wk]?'<button type="button" class="wdb" data-wk="'+esc(wk)+'" data-t="'+esc(t)+'" aria-label="Words of '+esc(t)+'">Words</button>':""}
@@ -711,11 +717,11 @@ function cardHtml(m,i,full,nx){const s=D.sessions[i],k=kind(s),M=D.music||{},off
   return h+awayHtml(m,i)+visHtml(s)+'</article>'}
 // a section that opens and closes; stays as the member left it until the app is closed (never saved)
 const openFolds=new Set();
-function fold(k,title,body,sub){return '<details class="fold" data-fold="'+esc(k)+'"'+(openFolds.has(k)?' open':'')+'><summary>'+(sub?'<span>'+esc(title)+'<span class="upd">'+esc(sub)+'</span></span>':esc(title))+'</summary><div class="fb">'+body+'</div></details>'}
+function fold(k,title,body,sub,key){return '<details class="fold" data-fold="'+esc(k)+'"'+(openFolds.has(k)?' open':'')+'><summary>'+(sub?'<span>'+esc(title)+'<span class="upd">'+esc(sub)+'</span></span>':esc(title))+(key||"")+'</summary><div class="fb">'+body+'</div></details>'}
 document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.dataset&&d.dataset.fold){if(d.open)openFolds.add(d.dataset.fold);else openFolds.delete(d.dataset.fold)}},true);
 // v8.8: the Music list is closed until tapped everywhere, like the Meeting Plan. With no pieces there is nothing to open,
 // so "Not set yet" just shows
-function musicSec(list,none,poSun,s){const h=musicHtml(list,none,poSun,s);return list.length?fold("mus-"+s,"Music",h):'<div class="sec">Music</div>'+h}
+function musicSec(list,none,poSun,s){const h=musicHtml(list,none,poSun,s);return list.length?fold("mus-"+s,"Music",h,"",/class="musb/.test(h)?'<span class="offk"'+(/class="musb sv"/.test(h)?'':' hidden')+'><span class="svb" role="img" aria-label="Tick">'+ICON.in+'</span>= available offline</span>':""):'<div class="sec">Music</div>'+h}
 // wh = the words as HTML, already cleaned by builder/data.js to paragraphs, line breaks, bold and italic (w = plain text)
 function wordsHtml(s,w){if(D.words)return "";return w&&w.wh?fold("bmw-"+s,"Band Message Words",'<div class="bmw h">'+w.wh+'</div>'):w&&w.w?fold("bmw-"+s,"Band Message Words",'<div class="bmw">'+esc(w.w)+'</div>'):""}
 // This week's music for a date (M = D.music, or D.past for a past date): the practice list and devotions,
@@ -901,7 +907,7 @@ function renderNotes(){const {fresh,old}=notesSplit();
   const b=$("mBadge");b.hidden=!fresh.length;b.textContent=fresh.length}
 function renderTabs(){document.documentElement.classList.toggle("dts",tab==="dates");for(const v of ["week","dates","msg","menu"])$("v-"+v).hidden=v!==tab;
   for(const b of document.querySelectorAll("#tbar button"))if(b.dataset.tab===tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")}
-function renderAll(){mpWant.clear();mergeX();renderTabs();renderNotes();renderWeek();renderDates();renderMenu();renderToast();mpSchedule()}
+function renderAll(){mpWant.clear();mergeX();renderTabs();renderNotes();renderWeek();renderDates();renderMenu();renderToast();mpShow();mpSchedule()}
 function setTab(t){tab=t;if(PAGEK.includes(sheetKind))closeSheet();if(t==="menu")renderMenu();
   if(t==="dates"){dview="list";pastOff=false;renderTabs();renderDates();dHome(false);dHead();return}   // always opens on the next date
   renderTabs();sTo(0)}
@@ -1014,15 +1020,22 @@ const mvCache=new Map();let mvAt=0,mvPic="",mvCur=null;
 const mvSrc=r=>"data:"+(/^image\/(png|jpeg)$/.test(r.mime||"")?r.mime:"image/png")+";base64,"+r.b64;
 // v8.0: music saved on the phone. Once the Bandmaster makes music visible, the app quietly downloads the member's own part
 // of every piece with a View button today or later, one at a time, and keeps it in the phone's Cache Storage, so it opens
-// with no connection. Online, View still gets a fresh copy and updates the saved one. A new music push (D.musicAt) clears
+// with no connection. v9.5: View opens the saved copy straight away, online too, and checks for a newer picture behind it (mpFresh). A new music push (D.musicAt) clears
 // the saved music so it downloads again, and copies no longer shown are removed. Words need nothing: they are in the data,
 // which the app already keeps on the phone (band.data).
 const MP_C="band-music-v1",mpWant=new Map();let mpT=0,mpRun=false,mpAgain=false;
 const mpOk=()=>typeof caches!=="undefined"&&!!window.__bandApi;
 const mpUrl=(mid,id,q)=>new URL("__music/"+encodeURIComponent(mid)+"/"+encodeURIComponent(id)+"/"+encodeURIComponent(q),location.href).href;
+// v9.5: what is saved on the phone, for the tick on View and the key beside Music (shown once a piece in that list has a tick)
+let mpHave=new Set();
+function mpSaved(p,s){const m=me(),q=m&&(isViewer(m)?viewerPart(p):partOn(m,s));return !!q&&mpHave.has(mpUrl(m.id,p,q))}
+async function mpShow(){if(!mpOk())return;
+  try{mpHave=new Set((await (await caches.open(MP_C)).keys()).map(k=>k.url));
+    for(const b of document.querySelectorAll("button[data-mv]")){const sv=mpSaved(b.dataset.mv,b.dataset.s);b.classList.toggle("sv",sv);b.setAttribute("aria-label",mvLabel(b.dataset.t,sv))}
+    for(const k of document.querySelectorAll(".offk"))k.hidden=!k.closest("details").querySelector(".musb.sv")}catch(e){}}
 function mpNote(p,s){if(s>=iso(new Date()))mpWant.set(s+"|"+p,{p:p,s:s})}
 async function mpGet(mid,id,q){if(!mpOk())return "";try{const r=await (await caches.open(MP_C)).match(mpUrl(mid,id,q));return r?await r.text():""}catch(e){return ""}}
-async function mpPut(mid,id,q,src){if(!mpOk())return;try{await (await caches.open(MP_C)).put(mpUrl(mid,id,q),new Response(src))}catch(e){}}
+async function mpPut(mid,id,q,src){if(!mpOk())return;try{await (await caches.open(MP_C)).put(mpUrl(mid,id,q),new Response(src));mpShow()}catch(e){}}
 // spread the downloads: phones start 5 to 35 seconds after the data arrives, so a music push doesn't hit the server all at once
 function mpSchedule(){if(!mpOk())return;if(mpRun){mpAgain=true;return}clearTimeout(mpT);mpT=setTimeout(mpSync,5000+Math.random()*30000)}
 async function mpSync(){const m=me();if(mpRun||!m||!mpOk())return;mpRun=true;mpAgain=false;
@@ -1032,12 +1045,22 @@ async function mpSync(){const m=me();if(mpRun||!m||!mpOk())return;mpRun=true;mpA
     for(const w of mpWant.values()){const q=vw?viewerPart(w.p):partOn(m,w.s);if(!q)continue;const u=mpUrl(m.id,w.p,q);
       if(!keep.has(u)){keep.add(u);todo.push({p:w.p,s:w.s,q:q,u:u})}}
     for(const k of await c.keys())if(!keep.has(k.url))await c.delete(k);
+    mpShow();
     for(const t of todo){if(navigator.onLine===false)break;if(await c.match(t.u))continue;
       try{const r=await window.__bandApi(Object.assign({api:"music",m:m.id,d:t.s,id:t.p},vw?{part:t.q}:{}));
-        if(r&&r.ok&&r.b64){const src=mvSrc(r);mvCache.set(t.p+"|"+t.q,src);await c.put(t.u,new Response(src))}}catch(e){}
+        if(r&&r.ok&&r.b64){const src=mvSrc(r);mvCache.set(t.p+"|"+t.q,src);await c.put(t.u,new Response(src));mpShow()}}catch(e){}
       await new Promise(f=>setTimeout(f,1000))}}
   catch(e){}
   mpRun=false;if(mpAgain)mpSchedule()}
+// v9.5: the saved copy is on screen: get the picture from online behind it and update the saved one (a replaced scan doesn't move
+// D.musicAt). Gives the new picture if it differs, else "". Once it has come, mvCache has it, so it isn't asked for again until the app reopens.
+const mpBusy=new Map();
+function mpFresh(mid,id,q,ask,old){const k=id+"|"+q;if(navigator.onLine===false)return Promise.resolve("");
+  if(!mpBusy.has(k))mpBusy.set(k,(async()=>{try{const r=await window.__bandApi(ask);
+      if(r&&r.ok&&r.b64){const src=mvSrc(r);mvCache.set(k,src);if(src!==old)await mpPut(mid,id,q,src);return src}
+      if(r&&r.error==="none"){await (await caches.open(MP_C)).delete(mpUrl(mid,id,q));mpShow()}}catch(e){}
+    return ""})().finally(()=>mpBusy.delete(k)));
+  return mpBusy.get(k).then(src=>src===old?"":src)}
 addEventListener("online",()=>mpSchedule());
 // the parts in the menu: their own first, then the band's order (the order of the members who play them), then the rest A-Z.
 // "Bandmaster" and "Trombone" (a flexible player's 1st or 2nd) only ever stand for other parts, so they're left out.
@@ -1070,18 +1093,23 @@ async function showPart(q){const m=me(),c=mvCur;if(!m||!c)return;const id=c.id,a
   $("mvP").textContent=c.bm?c.bmName+(q===c.own?"'s part: ":" · not their part: ")+q:vw?q:mine?(q==="Bandmaster"?"The Bandmaster's part":"Your part: "+q):"Not yours: "+q;$("mvP").classList.toggle("oth",!mine&&!vw);$("mvP").classList.toggle("vw",vw);
   const fill=q==="Percussion"?(D.picFill||{})[id]:"";mvHold=!!fill;$("mvN").hidden=!fill;$("mvN").innerHTML=fill?'No percussion part<small>This is the '+esc(fill)+' part</small>':'';   // page text: the picture stays as printed
   $("mvB").innerHTML='<p class="mvm">Opening the music…</p>';
-  const k=id+"|"+q;let src=mvCache.get(k);
-  try{if(!src&&navigator.onLine===false)src=await mpGet(m.id,id,q);
-    if(!src){let r=null;try{r=await window.__bandApi(Object.assign({api:"music",m:m.id,d:c.s,id:id},mine?{}:{part:q}))}catch(e){}
+  const k=id+"|"+q,ask=Object.assign({api:"music",m:m.id,d:c.s,id:id},mine?{}:{part:q});let src=mvCache.get(k),saved=false;
+  try{if(!src){src=await mpGet(m.id,id,q);saved=!!src}
+    if(!src){let r=null;try{r=await window.__bandApi(ask)}catch(e){}
       if(r&&r.ok&&r.b64){src=mvSrc(r);mvCache.set(k,src);if(mine||vw)mpPut(m.id,id,q,src)}
       else if(r&&r.error==="none")throw new Error("none");
-      else{src=await mpGet(m.id,id,q);if(!src)throw new Error("failed")}}
+      else{src=await mpGet(m.id,id,q);if(!src)throw new Error("failed")}}   // it may have been saved meanwhile
     if(at!==mvAt||$("mv").hidden)return;
     $("mvB").innerHTML='<div class="mvc"><div class="mvw"><img alt="Music for '+esc(c.t)+'" src="'+src+'"><svg class="mko" id="mkO" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg></div></div>';mvBar();
     const img=$("mvB").querySelector("img");mkOpen(img,src);
-    if(img.complete&&img.naturalWidth)mvPages(img);else img.addEventListener("load",()=>mvPages(img),{once:true})}
+    if(img.complete&&img.naturalWidth)mvPages(img);else img.addEventListener("load",()=>mvPages(img),{once:true});
+    if(saved){const t0=Date.now();mpFresh(m.id,id,q,ask,src).then(n=>{if(n&&at===mvAt&&Date.now()-t0<10000)mvSwap(img,n)})}}
   catch(err){if(at!==mvAt||$("mv").hidden)return;
     $("mvB").innerHTML='<p class="mvm err">'+(err.message==="none"?"This music isn't ready for "+(mine?"your":"that")+" part yet.":"Couldn't open the music. Check you're connected to the internet, then try again.")+'</p>';mvBar()}}
+// v9.5: a newer picture came just after the saved one opened. Never while marking, or once the player has scrolled or turned a page:
+// they see it the next time they open the piece
+function mvSwap(img,src){if((mk&&mk.on)||mvPg||$("mvB").scrollTop>5||$("mvB").querySelector("img")!==img)return;
+  img.addEventListener("load",()=>{mkPic(img,src);mvPages(img)},{once:true});img.src=src}
 // open or close the menu's pop-up. The parts are listed afresh each time it opens.
 function mvMenu(open){const pop=$("mvPop"),btn=$("mvMenu"),c=mvCur;
   if(open&&c)mvPage("");
@@ -1286,7 +1314,7 @@ const PF=(function(){
     for(let step=1/29,t=step;t<1;t+=step)ec.push(rotAround(st,last,FPI*3*t));
     return L.concat(ec,R.reverse(),sc)}
   return {getStroke:(points,o)=>{o=o||{};return getStrokeOutlinePoints(getStrokePoints(points,o),o)}}})();
-const MK_MAX=2000,MK_GONE=500;
+const MK_MAX=2000,MK_GONE=500,MK_CHG="This music has changed since the marks were made, so they may not line up.";
 const MK_COL={pencil:"#555b66",red:"#c62828",blue:"#1554c0",white:"#ffffff",hl:"#ffd400",hlgreen:"#7ee02a",hlpink:"#ff6fb5",hlblue:"#4fc3ff",bm:"#138a36"};
 const MK_PENS=[["red","Red"],["blue","Blue"],["pencil","Grey"],["white","White"]],MK_HLS=[["hl","Yellow"],["hlgreen","Green"],["hlpink","Pink"],["hlblue","Blue"]];
 // what this phone last chose: pen, stamp and highlighter colour, pen and highlighter thickness and stamp size (% of the first size)
@@ -1338,18 +1366,22 @@ function mkMerge(a,b){a=mkClean(a);b=mkClean(b);const g=new Set(b.gone.concat(a.
   for(const x of b.items)by.set(x.id,x);for(const x of a.items)by.set(x.id,x);
   return {v:1,pic:a.pic||b.pic,items:[...by.values()].filter(x=>!g.has(x.id)),gone:[...g].slice(-MK_GONE)}}
 function mkMetas(){const L=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf("band.mkm.")===0){const o=store.get(k,null);if(o&&o.m&&o.pc&&o.pt)L.push(o)}}}catch(e){}return L}
-const mkWaiting=()=>mkMetas().some(o=>o.dirty&&!o.err);
+// v9.5: another profile's marks on this phone wait until that profile is picked again (only the Bandmaster may send for others).
+// Before v9.5 they were sent as the new profile, refused ("forbidden") and never tried again, so those are tried again now
+const mkMine=mid=>mid===who||mkIsBm(me());
+const mkDue=o=>o.dirty&&mkMine(o.m)&&(!o.err||(o.err==="forbidden"&&o.m===who));
+const mkWaiting=()=>mkMetas().some(mkDue);
 // ----- sending -----
 let mkT=0,mkBusy=false,mkAgain=false;
 function mkQueue(ms){clearTimeout(mkT);mkT=setTimeout(mkFlush,ms)}
 const mkHeld=(mid,pc,pt)=>!!mk&&mk.on&&mk.mid===mid&&mk.pc===pc&&mk.pt===pt;   // being edited: waits for Done
 async function mkFlush(){if(!window.__bandMarks)return;if(mkBusy){mkAgain=true;return}mkBusy=true;mkAgain=false;let down=false;
-  try{for(const o0 of mkMetas()){if(!o0.dirty||o0.err)continue;const mid=o0.m,pc=o0.pc,pt=o0.pt;
-      for(let n=0;n<4;n++){if(mkHeld(mid,pc,pt))break;const o=mkMeta(mid,pc,pt),body={piece:pc,part:pt,data:mkLoad(mid,pc,pt),base:o.rev||0};
+  try{for(const o0 of mkMetas()){if(!mkDue(o0))continue;const mid=o0.m,pc=o0.pc,pt=o0.pt;
+      for(let n=0;n<4;n++){if(mkHeld(mid,pc,pt)||!mkMine(mid))break;const o=mkMeta(mid,pc,pt),body={piece:pc,part:pt,data:mkLoad(mid,pc,pt),base:o.rev||0};
         if(mid!==who)body.member=mid;   // the Bandmaster's marks on a player's music
         let r=null;try{r=await window.__bandMarks("put",body)}catch(e){down=true;break}   // offline, or the server is down: try later
         const o2=mkMeta(mid,pc,pt);
-        if(r&&r.ok){o2.rev=r.rev;if(r.at)o2.at=r.at;if(o2.n===o.n)o2.dirty=false;mkSetMeta(o2);if(!o2.dirty)break;continue}   // changed while sending: again
+        if(r&&r.ok){o2.rev=r.rev;if(r.at)o2.at=r.at;delete o2.err;if(o2.n===o.n)o2.dirty=false;mkSetMeta(o2);if(!o2.dirty)break;continue}   // changed while sending: again
         if(r&&r.error==="stale"){store.set(mkKey(mid,pc,pt),mkMerge(mkLoad(mid,pc,pt),r.data));o2.rev=r.rev||0;mkSetMeta(o2);mkRedraw(mid,pc,pt);continue}
         if(r&&r.error==="unavailable"){down=true;break}
         // refused (too many marks, not a pilot, not allowed): the marks stay on the phone and aren't sent again until they change
@@ -1408,8 +1440,12 @@ function mkOpen(img,src){mkStop(true);mk=null;const c=mvCur,m=me();if(!c||!m||!i
   const notes=[],bmIds=mk.rec.items.filter(x=>x.by==="bm").map(x=>x.id);
   if(!c.bm&&bmIds.length){const o=mkMeta(mid,pc,pt),seen=new Set(o.seenBm||[]);
     if(bmIds.some(id=>!seen.has(id))){notes.push("The Bandmaster added marks to this part.");o.seenBm=bmIds;mkSetMeta(o)}}
-  if(mk.rec.items.length&&mk.rec.pic&&mk.rec.pic!==mk.fp)notes.push("This music has changed since the marks were made, so they may not line up.");
+  if(mk.rec.items.length&&mk.rec.pic&&mk.rec.pic!==mk.fp)notes.push(MK_CHG);
   mkNote(notes.join(" "))}
+// the picture on screen was replaced by a newer one (mvSwap)
+function mkPic(img,src){if(!mk||mk.img!==img)return;mk.fp=mkFp(src);if(img.naturalWidth)mk.h=img.naturalHeight/img.naturalWidth;mkRender();
+  const n=$("mvN"),has=!n.hidden&&n.textContent.includes(MK_CHG),chg=!!(mk.rec.items.length&&mk.rec.pic&&mk.rec.pic!==mk.fp);
+  if(chg!==has)mkNote(chg?((n.hidden?"":n.textContent)+" "+MK_CHG).trim():n.textContent.replace(MK_CHG,"").trim())}
 // ----- Mark up mode -----
 function mkStart(){if(!mk||!mkCan())return;mk.on=true;mk.undo=[];mk.pic0=mk.rec.pic;mkTouch.clear();$("mv").classList.add("mking");
   mkBtn(true);mvMenu(false);mkBar();mkRender()}
@@ -1893,7 +1929,7 @@ function setUpd(){const u=$("updNow"),b=$("refreshNow"),st=window.__bandStatus||
 (function(){
 "use strict";
 var API="https://script.google.com/macros/s/AKfycbyicvqPU2m1jZ4yLrbjZCFO2o-fEr2UdV1A44Wgd8dOGOhgwjMjfH__ndfWq8qbjNDX/exec",KK="band.k",KD="band.data";
-window.__bandAppVer="9.4";
+window.__bandAppVer="9.5";
 var st={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 var $=function(id){return document.getElementById(id)};
 function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2)}).join("")})}
