@@ -173,6 +173,20 @@ ol.mus .mrow{display:grid;gap:8px;justify-content:stretch}
 .musb{position:relative}.svb{flex:none;width:22px;height:22px;border-radius:50%;background:var(--ok);color:var(--surface);border:2px solid var(--bg);display:inline-grid;place-items:center}.svb svg,.musb .svb svg{width:13px;height:13px}
 .musb .svb{position:absolute;right:-3px;top:-7px;display:none}.musb.sv .svb{display:grid}
 .offk{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-weight:400;font-size:.88rem;color:var(--muted)}
+/* v10.1: saving music to the phone. A spinner on the View being saved (.ld) and beside Music while that list saves (.offk.busy),
+   and the box above the tab bar counting down the pieces left (#mpBox). A toast showing hides the box. */
+.mpsp{flex:none;display:inline-block;width:22px;height:22px;border-radius:50%;border:3px solid rgba(127,127,127,.35);border-top-color:var(--ink);background:var(--bg);animation:mpr 1s linear infinite}
+@keyframes mpr{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.mpsp{animation:none}}
+.musb .mpsp{position:absolute;right:-3px;top:-7px;display:none}.musb.ld:not(.sv) .mpsp{display:inline-block}
+.offk.busy{color:var(--ink)}
+.mpbox{position:fixed;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:13;max-width:560px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:16px;padding:12px 14px;display:grid;gap:8px;box-shadow:0 8px 28px rgba(0,0,0,.3)}
+.mpbox .mpt{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+.mpbox .mpsp{border-top-color:var(--bg);background:transparent}
+.mpbar{height:8px;border-radius:99px;background:rgba(127,127,127,.3);overflow:hidden}.mpbar i{display:block;height:100%;background:var(--ok);border-radius:99px}
+.mpbox.done{background:var(--ok-soft);color:var(--ink)}.mpbox.done .svb{border-color:var(--ok-soft)}
+.pc .mpbox{bottom:24px}
+.toast:not([hidden])~.mpbox{display:none}
 ol.mp li.band .musb{margin-top:8px}
 /* v5.6: Words, in big print, for any piece the Bandmaster has words for */
 .wdb{appearance:none;flex:none;display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:999px;border:2px solid var(--brass);background:var(--surface);color:var(--ink);font:700 .95rem var(--f-body);cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -421,7 +435,7 @@ audio{width:100%}
 .pickcard h1 small{display:block;font:700 .9rem var(--f-body);color:var(--brass);margin-bottom:4px}
 .pickcard select,.pickcard input{width:100%;min-height:56px;font-size:1.05rem;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--surface)}
 label.f{display:grid;gap:6px;font-weight:700}
-.inst{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+.inst{bottom:calc(96px + env(safe-area-inset-bottom,0px) - var(--vg,0px))!important}
 @media (prefers-reduced-motion:no-preference){.sheet .inner{animation:up .18s ease-out}@keyframes up{from{transform:translateY(24px)}}}
 @media (prefers-reduced-motion:reduce){.tcount .drn{animation:none;stroke-dashoffset:47}}
 /* PC: a computer with a mouse and no touch screen gets class "pc" (set in the script). Wide windows get top tabs,
@@ -452,6 +466,11 @@ label.f{display:grid;gap:6px;font-weight:700}
 .dk .leavecard{border-radius:22px;max-width:480px;padding:20px}
 }
 @media (min-width:1024px) and (max-width:1279px){.dk.side #week,.dk.side #myarea,.dk.side #dpast{grid-template-columns:minmax(0,1fr)}}
+/* v10.0: since v9.4 the page itself never scrolls on a phone, and an iPhone home-screen app then pins fixed things (the tab bar,
+   #scr, sheets, toasts) about 47 points short of the bottom of the screen, leaving a strip under the tab bar. vGap() in the
+   script measures that shortfall into --vg and these move them down by it. Everywhere else --vg is 0 and nothing moves. */
+:root:not(.pc) #scr,:root:not(.pc) .tbar,.mv,.sheet,.leave,.pick{bottom:calc(0px - var(--vg,0px))}
+.toast,.mpbox{bottom:calc(92px + env(safe-area-inset-bottom,0px) - var(--vg,0px))}
 </style>
 <div id="scr">
 <header class="hdr"><div class="hdr-in"><div class="brand"><span id="tbupd"></span></div><div class="hbtns"></div></div></header>
@@ -487,6 +506,7 @@ label.f{display:grid;gap:6px;font-weight:700}
   <button type="button" data-tab="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button>
 </nav>
 <div id="toast" class="toast" role="status" hidden></div>
+<div id="mpBox" class="mpbox" role="status" hidden></div>
 <div id="pick" class="pick" hidden><div class="pickcard"><h1><small>Wollongong Salvos</small>Who are you?</h1><p class="muted">Choose your name once. This phone will remember it.</p><label class="f">Your name<select id="who"><option value="">Choose your name</option></select></label><button class="btn send" id="pickGo" disabled>Continue</button><p class="err" id="pickErr" role="alert" hidden></p></div></div>
 <div id="mv" class="mv" hidden role="dialog" aria-modal="true" aria-labelledby="mvT"><div class="mvh" id="mvH"><div class="mvacts"><button type="button" class="btn mvsq mvmk" id="mvMk" data-mk="start" aria-label="Edit" title="Edit" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z M14 6l3 3"/></svg></button><button type="button" class="btn mvsq" id="mvMenu" aria-label="Menu" title="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="mvPop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button type="button" class="btn mvsq mvx" id="mvClose" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div class="mvpop" id="mvPop" hidden><div class="mvpl" id="mvPl"></div></div></div><div class="mvtx"><b id="mvT"></b><div><span id="mvS"></span><span class="yp" id="mvP"></span></div></div><div class="mvn" id="mvN" hidden></div><div class="mkn" id="mkN" hidden></div></div><button type="button" class="mvbars" id="mvBars" aria-label="Show the buttons" title="Show the buttons"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></i></button><div class="mvb" id="mvB" tabindex="0" role="region" aria-label="Music"></div><div class="mvnav"><button type="button" class="btn" id="mvPgB" data-mvt="-1">◀ Back</button><span id="mvPgT" aria-live="polite"></span><button type="button" class="btn navy" id="mvPgN" data-mvt="1">Next ▶</button></div><div class="mvpcs" id="mvPcs" hidden><button type="button" id="mvPv" data-mvs="-1"></button><button type="button" id="mvNx" data-mvs="1"></button></div><div class="mvpno" id="mvPno" role="status"></div><button type="button" class="mvpen" id="mvPen" data-mk="start" aria-label="Edit" title="Edit" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z M14 6l3 3"/></svg></button><button type="button" class="mvz" id="mvZ" hidden><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Tap here to go back</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Tap here for the buttons</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>Tap here for the next page</span></button><div class="mvtst" id="mvTst" role="status" hidden></div><div class="mkbar" id="mkBar" hidden></div><div class="mkc" id="mkC" hidden></div></div>
 <div id="sheet" class="sheet" hidden><div class="inner" id="sheetInner" role="dialog" aria-modal="true"></div></div>
@@ -535,6 +555,16 @@ window.__bandPC=PC;
 // what scrolls: #scr on a phone or tablet, the window on a PC (see the CSS for #scr)
 const SCR=PC?window:$("scr"),sY=()=>PC?window.scrollY:SCR.scrollTop,sTo=(y,how)=>SCR.scrollTo({top:y,behavior:how||"auto"}),sOn=f=>SCR.addEventListener("scroll",f,{passive:true});
 if(PC){document.documentElement.classList.add("pc");const tb=$("tbar"),hd=document.querySelector(".hdr");if(tb&&hd)hd.after(tb)}
+// v10.0: how far short of the real bottom of the screen fixed things stop (see --vg in the CSS). A fixed probe at bottom:0 is
+// measured against one as tall as the screen (100dvh) from the top of the page. 0 when they agree, or when it looks wrong.
+function vGap(){if(PC)return;const a=document.createElement("div"),b=document.createElement("div"),
+    k="visibility:hidden;pointer-events:none;left:0;width:1px;";
+  a.style.cssText=k+"position:fixed;bottom:0;height:0";b.style.cssText=k+"position:absolute;top:0;height:100vh;height:100dvh";
+  document.body.append(a,b);const g=Math.round(b.getBoundingClientRect().bottom-a.getBoundingClientRect().top);a.remove();b.remove();
+  document.documentElement.style.setProperty("--vg",(g>0&&g<120?g:0)+"px")}
+let vGapF=0;const vGapSoon=()=>{cancelAnimationFrame(vGapF);vGapF=requestAnimationFrame(vGap)};
+vGap();for(const e of ["resize","orientationchange","pageshow"])addEventListener(e,vGapSoon);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")vGapSoon()});
 // a wide PC window (1024px and up, the same as the CSS) gets class "dk": side panel and centred dialogs
 const DKQ=PC&&window.matchMedia?matchMedia("(min-width:1024px)"):null;
 function dkSet(){const on=!!DKQ&&DKQ.matches,h=document.documentElement;h.classList.toggle("dk",on);
@@ -665,7 +695,7 @@ const partOn=(m,s)=>((D.alloc||{})[s]||{})[m.id]||m.part||"";
 const SVB='<i class="svb" aria-hidden="true">'+ICON.in+'</i>',mvLabel=(t,sv)=>"View your music for "+t+(sv?", available offline":"");
 function viewBtn(p,s,t,i,lid){const m=me();if(!p||!m||!window.__bandApi||!(isViewer(m)?mvParts(p,"").length:((D.pics||{})[p]||[]).includes(partOn(m,s))))return "";
   mpNote(p,s);const sv=mpSaved(p,s);
-  return '<button type="button" class="musb'+(sv?' sv':'')+'" data-mv="'+esc(p)+'"'+(lid?' data-lid="'+esc(lid)+'"':'')+' data-s="'+s+'" data-t="'+esc(t)+'" data-i="'+esc(i||"")+'" aria-label="'+esc(mvLabel(t,sv))+'">'+ICON.note+'View'+SVB+'</button>'}
+  return '<button type="button" class="musb'+(sv?' sv':'')+'" data-mv="'+esc(p)+'"'+(lid?' data-lid="'+esc(lid)+'"':'')+' data-s="'+s+'" data-t="'+esc(t)+'" data-i="'+esc(i||"")+'" aria-label="'+esc(mvLabel(t,sv))+'">'+ICON.note+'View'+SVB+'<i class="mpsp" aria-hidden="true"></i></button>'}
 // on a past date, poSun is the Sunday a play-out was planned for, so its label names the date. s = the date (for the part)
 // Words (v5.6): wk = the key of the piece's Words in D.words, opened in big print
 function wordsBtn(wk,t){return wk&&(D.words||{})[wk]?'<button type="button" class="wdb" data-wk="'+esc(wk)+'" data-t="'+esc(t)+'" aria-label="Words of '+esc(t)+'">Words</button>':""}
@@ -1028,30 +1058,67 @@ const mpOk=()=>typeof caches!=="undefined"&&!!window.__bandApi;
 const mpUrl=(mid,id,q)=>new URL("__music/"+encodeURIComponent(mid)+"/"+encodeURIComponent(id)+"/"+encodeURIComponent(q),location.href).href;
 // v9.5: what is saved on the phone, for the tick on View and the key beside Music (shown once a piece in that list has a tick)
 let mpHave=new Set();
+// the saved copy's address for a View button ("" if the member has no part for it)
+function mpBtnUrl(b){const m=me(),p=b.dataset.mv,q=m&&(isViewer(m)?viewerPart(p):partOn(m,b.dataset.s));return q?mpUrl(m.id,p,q):""}
 function mpSaved(p,s){const m=me(),q=m&&(isViewer(m)?viewerPart(p):partOn(m,s));return !!q&&mpHave.has(mpUrl(m.id,p,q))}
+// v10.1: what saving is doing, for the spinners and the box. mpCur = the copy being fetched now, mpTot/mpLeft = this run's
+// pieces still to save, mpBoxOn = this run shows the box (2 or more to save), mpPause = it stopped because the phone is offline.
+// mpFail counts failed tries per copy this time the app is open: after 2 it isn't tried again until the app reopens.
+let mpCur="",mpTot=0,mpLeft=0,mpBoxOn=false,mpPause=false,mpDoneT=0,mpRetryT=0,mpBoxH="";const mpFail=new Map();
+const mpKey=()=>'<span class="svb" role="img" aria-label="Tick">'+ICON.in+'</span>= available offline';
 async function mpShow(){if(!mpOk())return;
-  try{mpHave=new Set((await (await caches.open(MP_C)).keys()).map(k=>k.url));
-    for(const b of document.querySelectorAll("button[data-mv]")){const sv=mpSaved(b.dataset.mv,b.dataset.s);b.classList.toggle("sv",sv);b.setAttribute("aria-label",mvLabel(b.dataset.t,sv))}
-    for(const k of document.querySelectorAll(".offk"))k.hidden=!k.closest("details").querySelector(".musb.sv")}catch(e){}}
+  try{mpHave=new Set((await (await caches.open(MP_C)).keys()).map(k=>k.url))}catch(e){return}
+  if(typeof document==="undefined")return;
+  try{for(const b of document.querySelectorAll("button[data-mv]")){const sv=mpSaved(b.dataset.mv,b.dataset.s);b.classList.toggle("sv",sv);
+    b.classList.toggle("ld",!sv&&!!mpCur&&mpBtnUrl(b)===mpCur);b.setAttribute("aria-label",mvLabel(b.dataset.t,sv))}
+  // beside each Music heading: saving progress for that list's pieces that are saved (today or later), else the key once one has a tick
+  for(const k of document.querySelectorAll(".offk")){const B=[...k.closest("details").querySelectorAll("button[data-mv]")],
+      W=B.filter(b=>mpWant.has(b.dataset.s+"|"+b.dataset.mv)&&mpBtnUrl(b)),n=W.length,got=W.filter(b=>b.classList.contains("sv")).length;
+    const busy=n>got&&mpRun&&!mpPause,h=busy?'<span class="mpsp" aria-hidden="true"></span>Saving to phone… '+got+' of '+n
+      :n>got&&mpPause?'Saving to phone: '+got+' of '+n+'. Will finish when online':B.some(b=>b.classList.contains("sv"))?mpKey():"";
+    k.classList.toggle("busy",busy);if(k.dataset.h!==h){k.dataset.h=h;k.innerHTML=h}k.hidden=!h}
+  mpBoxShow()}catch(e){}}
+// the box above the tab bar: "Please keep the app open: 4 pieces left", then "All your music is saved" for 4 seconds
+function mpBoxShow(){const el=typeof document!=="undefined"&&document.getElementById("mpBox");if(!el||mpDoneT)return;
+  if(!(mpRun&&mpBoxOn&&!mpPause&&mpLeft>0&&mpTot)){el.hidden=true;mpBoxH="";return}
+  const h='<div class="mpt"><span class="mpsp" aria-hidden="true"></span>Saving your music to this phone</div><div>Please keep the app open: <b>'+mpLeft+(mpLeft===1?' piece':' pieces')+' left</b></div><div class="mpbar"><i style="width:'+Math.round(100*(mpTot-mpLeft)/mpTot)+'%"></i></div>';
+  if(mpBoxH!==h){mpBoxH=h;el.innerHTML=h}el.classList.remove("done");el.hidden=false}
+function mpBoxDone(){const el=typeof document!=="undefined"&&document.getElementById("mpBox");if(!el)return;mpBoxH="";el.classList.add("done");
+  el.innerHTML='<div class="mpt"><span class="svb" aria-hidden="true">'+ICON.in+'</span>All your music is saved</div><div>It will open even with no connection.</div>';el.hidden=false;
+  clearTimeout(mpDoneT);mpDoneT=setTimeout(()=>{mpDoneT=0;el.hidden=true;el.classList.remove("done")},4000)}
 function mpNote(p,s){if(s>=iso(new Date()))mpWant.set(s+"|"+p,{p:p,s:s})}
 async function mpGet(mid,id,q){if(!mpOk())return "";try{const r=await (await caches.open(MP_C)).match(mpUrl(mid,id,q));return r?await r.text():""}catch(e){return ""}}
 async function mpPut(mid,id,q,src){if(!mpOk())return;try{await (await caches.open(MP_C)).put(mpUrl(mid,id,q),new Response(src));mpShow()}catch(e){}}
-// spread the downloads: phones start 5 to 35 seconds after the data arrives, so a music push doesn't hit the server all at once
-function mpSchedule(){if(!mpOk())return;if(mpRun){mpAgain=true;return}clearTimeout(mpT);mpT=setTimeout(mpSync,5000+Math.random()*30000)}
-async function mpSync(){const m=me();if(mpRun||!m||!mpOk())return;mpRun=true;mpAgain=false;
+// v10.1: after a music push (D.musicAt is new to this phone) phones start 5 to 35 seconds after the data arrives, so they
+// don't all hit the server at once. Otherwise only a piece or two is missing, so it starts after 2 seconds.
+function mpSchedule(){if(!mpOk())return;if(mpRun){mpAgain=true;return}clearTimeout(mpT);clearTimeout(mpRetryT);
+  const push=store.get("band.mpAt","")!==String(D.musicAt||"");mpT=setTimeout(mpSync,push?5000+Math.random()*30000:2000)}
+// v10.1: a piece that hasn't come in 60 seconds is given up on, so one lost request can't hold up the rest (a phone
+// locked mid-download used to stop all saving until the app was closed)
+const mpLimit=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error("timeout")),ms))]);
+async function mpSync(){const m=me();if(mpRun||!m||!mpOk())return;mpRun=true;mpAgain=false;mpPause=false;mpCur="";mpTot=mpLeft=0;mpBoxOn=false;
+  let failed=0;
   try{const c=await caches.open(MP_C),at=String(D.musicAt||"");
     if(store.get("band.mpAt","")!==at){for(const k of await c.keys())await c.delete(k);mvCache.clear();store.set("band.mpAt",at)}
     const vw=isViewer(m),keep=new Set(),todo=[];
-    for(const w of mpWant.values()){const q=vw?viewerPart(w.p):partOn(m,w.s);if(!q)continue;const u=mpUrl(m.id,w.p,q);
+    // v10.1: soonest date first
+    for(const w of [...mpWant.values()].sort((a,b)=>a.s<b.s?-1:a.s>b.s?1:0)){const q=vw?viewerPart(w.p):partOn(m,w.s);if(!q)continue;const u=mpUrl(m.id,w.p,q);
       if(!keep.has(u)){keep.add(u);todo.push({p:w.p,s:w.s,q:q,u:u})}}
     for(const k of await c.keys())if(!keep.has(k.url))await c.delete(k);
-    mpShow();
-    for(const t of todo){if(navigator.onLine===false)break;if(await c.match(t.u))continue;
-      try{const r=await window.__bandApi(Object.assign({api:"music",m:m.id,d:t.s,id:t.p},vw?{part:t.q}:{}));
-        if(r&&r.ok&&r.b64){const src=mvSrc(r);mvCache.set(t.p+"|"+t.q,src);await c.put(t.u,new Response(src));mpShow()}}catch(e){}
-      await new Promise(f=>setTimeout(f,1000))}}
+    const miss=[];for(const t of todo)if(!(await c.match(t.u))&&(mpFail.get(t.u)||0)<2)miss.push(t);
+    mpTot=mpLeft=miss.length;mpBoxOn=miss.length>=2;
+    await mpShow();
+    for(const t of miss){if(navigator.onLine===false){mpPause=true;break}
+      if(typeof document!=="undefined"&&document.visibilityState==="hidden")break;   // carries on when the app is back on screen
+      if(!(await c.match(t.u))){mpCur=t.u;await mpShow();let ok=false;
+        try{const r=await mpLimit(window.__bandApi(Object.assign({api:"music",m:m.id,d:t.s,id:t.p},vw?{part:t.q}:{})),60000);
+          if(r&&r.ok&&r.b64){const src=mvSrc(r);mvCache.set(t.p+"|"+t.q,src);await c.put(t.u,new Response(src));ok=true}}catch(e){}
+        if(!ok){failed++;mpFail.set(t.u,(mpFail.get(t.u)||0)+1)}
+        mpCur="";if(mpLeft>1)await new Promise(f=>setTimeout(f,1000))}
+      mpLeft--;await mpShow()}}
   catch(e){}
-  mpRun=false;if(mpAgain)mpSchedule()}
+  const done=mpBoxOn&&mpLeft===0&&!failed&&!mpPause;mpRun=false;mpCur="";mpBoxOn=false;await mpShow();if(done)mpBoxDone();
+  if(mpAgain)mpSchedule();else if(failed&&navigator.onLine!==false)mpRetryT=setTimeout(mpSchedule,60000)}
 // v9.5: the saved copy is on screen: get the picture from online behind it and update the saved one (a replaced scan doesn't move
 // D.musicAt). Gives the new picture if it differs, else "". Once it has come, mvCache has it, so it isn't asked for again until the app reopens.
 const mpBusy=new Map();
@@ -1062,6 +1129,7 @@ function mpFresh(mid,id,q,ask,old){const k=id+"|"+q;if(navigator.onLine===false)
     return ""})().finally(()=>mpBusy.delete(k)));
   return mpBusy.get(k).then(src=>src===old?"":src)}
 addEventListener("online",()=>mpSchedule());
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")mpSchedule()});
 // the parts in the menu: their own first, then the band's order (the order of the members who play them), then the rest A-Z.
 // "Bandmaster" and "Trombone" (a flexible player's 1st or 2nd) only ever stand for other parts, so they're left out.
 function mvParts(id,own){const have=((D.pics||{})[id]||[]).filter(p=>p!=="Bandmaster"&&p!=="Trombone"),rank={};
@@ -1929,7 +1997,7 @@ function setUpd(){const u=$("updNow"),b=$("refreshNow"),st=window.__bandStatus||
 (function(){
 "use strict";
 var API="https://script.google.com/macros/s/AKfycbyicvqPU2m1jZ4yLrbjZCFO2o-fEr2UdV1A44Wgd8dOGOhgwjMjfH__ndfWq8qbjNDX/exec",KK="band.k",KD="band.data";
-window.__bandAppVer="9.9";
+window.__bandAppVer="10.2";
 var st={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 var $=function(id){return document.getElementById(id)};
 function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2)}).join("")})}
