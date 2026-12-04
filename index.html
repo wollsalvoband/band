@@ -1929,7 +1929,7 @@ function setUpd(){const u=$("updNow"),b=$("refreshNow"),st=window.__bandStatus||
 (function(){
 "use strict";
 var API="https://script.google.com/macros/s/AKfycbyicvqPU2m1jZ4yLrbjZCFO2o-fEr2UdV1A44Wgd8dOGOhgwjMjfH__ndfWq8qbjNDX/exec",KK="band.k",KD="band.data";
-window.__bandAppVer="9.8";
+window.__bandAppVer="9.9";
 var st={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 var $=function(id){return document.getElementById(id)};
 function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2)}).join("")})}
@@ -1951,23 +1951,51 @@ function srvNote(why){if(navigator.onLine===false||srvPend()||!whoNow())return;v
   st.set(KFB,whoNow()+"|"+now+"|"+String(why||"failed").replace(/[^A-Za-z0-9 .-]/g,"").slice(0,40))}
 function whoNow(){try{return JSON.parse(localStorage.getItem("band.who")||'""')||""}catch(e){return ""}}
 function onNew(){return !!NEW&&st.get(KS)==="new"&&!!st.get(KTK)&&st.get(KTM)===whoNow()}
-function signIn(){var m=whoNow(),k=st.get(KK)||"";if(!NEW||!m||!k)return Promise.resolve(false);
-  return fetch(NEW+"/v1/auth/device",{method:"POST",cache:"no-store",headers:{"content-type":"application/json"},body:JSON.stringify({k:k,m:m})})
+// v9.9: a request the phone itself cut off (the app reloading to update, or put in the background or closed) isn't the
+// new server failing. Dave's phone fell back twice that way the first time it opened after an update.
+var srvLeaving=false,srvInFlight=0,srvMissAt=0,MISS_MS=120000;
+if(typeof window.addEventListener==="function"){window.addEventListener("pagehide",function(){srvLeaving=true});window.addEventListener("pageshow",function(){srvLeaving=false})}
+function srvCutOff(){return srvLeaving||(typeof document!=="undefined"&&document.visibilityState==="hidden")}
+window.__bandSrvLeave=function(){srvLeaving=true};
+window.__bandSrvIdle=function(){return srvInFlight===0};
+// v9.9: one sign-in at a time. The data load and the music marks used to sign in together, so every phone that moved
+// made two device tokens (2 sign-ins and 2 phones in the Hub's migration tracker).
+var signP=null;
+function signIn(){if(signP)return signP;var m=whoNow(),k=st.get(KK)||"";if(!NEW||!m||!k)return Promise.resolve(false);
+  var done=function(v){signP=null;return v};
+  signP=fetch(NEW+"/v1/auth/device",{method:"POST",cache:"no-store",headers:{"content-type":"application/json"},body:JSON.stringify({k:k,m:m})})
     .then(function(r){return r.json()}).then(function(r){if(r&&r.ok&&r.token){st.set(KTK,r.token);st.set(KTM,m);return true}srvNote("signin "+((r&&r.error)||"failed"));return false})
-    .catch(function(){srvNote("signin no answer");return false})}
+    .catch(function(){if(!srvCutOff())srvNote("signin no answer");return false}).then(done);
+  return signP}
 function callNew(p){var b={};Object.keys(p).forEach(function(x){if(x!=="api"&&x!=="k"&&x!=="m")b[x]=p[x]});
   var go=function(){var o={cache:"no-store",headers:{authorization:"Bearer "+(st.get(KTK)||"")},keepalive:p.api==="send"||p.api==="noted"};
     if(p.api!=="data"){o.method="POST";o.headers["content-type"]="application/json";o.body=JSON.stringify(b)}
     return fetch(NEW+EP[p.api],o)};
+  srvInFlight++;var end=function(){srvInFlight--};
   // a 401 means sign in again (once); if that fails too, the phone goes back to the Apps Script
-  return go().then(function(r){if(r.status!==401)return r;return signIn().then(function(ok){if(!ok)throw new Error("signin");return go()})})
-    .then(function(r){if(r.status===401||r.status>=500)throw new Error("HTTP "+r.status);return r.json()})}
+  var r=go().then(function(r){if(r.status!==401)return r;return signIn().then(function(ok){if(!ok)throw new Error("signin");return go()})})
+    .then(function(r){if(r.status===401||r.status>=500)throw new Error("HTTP "+r.status);return r.json()})
+    .then(function(v){srvMissAt=0;return v});
+  r.then(end,end);return r}
 function srvDown(e){var w=String((e&&e.message)||"");if(w!=="signin")srvNote(/^HTTP /.test(w)?w:"no answer");st.set(KDN,String(Date.now()));leaveNew()}
+// v9.9: whether a failure on the new server should move the phone back to the Apps Script. Server errors (HTTP 5xx) and
+// a failed sign-in do at once. A request that got no answer only does when it happens again within 2 minutes: one
+// on its own is a dropped connection far more often than the server being down. Cut off by the phone: never.
+function srvGiveUp(e){if(navigator.onLine===false||srvCutOff())return false;var w=String((e&&e.message)||"");
+  if(w==="signin"||/^HTTP /.test(w))return true;var now=Date.now();
+  if(srvMissAt&&now-srvMissAt<MISS_MS){srvMissAt=0;return true}srvMissAt=now;return false}
 // reads fall back to the Apps Script at once; a write that failed isn't sent twice: it fails, and the next try goes to the Apps Script
 // v7.3: a phone that is offline (navigator.onLine false) stays on the new server: nothing there is wrong, and moving
 // servers offline used to drop its alerts.
+// v9.9: only when srvGiveUp says so. A data load that got no answer once is tried again here after 1.5 seconds (a second
+// miss then moves the phone); a write that got none just fails, as before, and stays on the new server.
 function call(p){if(!onNew()||!EP[p.api])return callOld(p);
-  return callNew(p).catch(function(e){if(navigator.onLine===false)throw e;srvDown(e);if(p.api==="data")return callOld(p);throw e})}
+  var down=function(e){srvDown(e);if(p.api==="data")return callOld(p);throw e};
+  var fail=function(e){if(srvGiveUp(e))return down(e);throw e};
+  return callNew(p).catch(function(e){
+    if(srvGiveUp(e))return down(e);
+    if(p.api!=="data"||navigator.onLine===false||srvCutOff())throw e;
+    return new Promise(function(ok){setTimeout(ok,1500)}).then(function(){return onNew()?callNew(p).catch(fail):callOld(p)})})}
 // after every data load, and (v7.5) as soon as a name is picked: move this phone to or from the new server as the Hub's
 // tick says for whoever is signed in. While nobody is (the name list after Switch profile), nothing changes: before v7.5 a
 // data load there took the phone off the new server, and picking a name didn't look again until the next data load.
@@ -2061,7 +2089,9 @@ function safeNow(){return !window.__bandSafe||window.__bandSafe()}
 function doUpdate(v){var a=st.get(KUA)||"";var now=Date.now();
   if(a.split("|")[0]===v&&now-(+a.split("|")[1]||0)<600000){$("updbar").hidden=false;return}   // tried in the last 10 minutes, let them tap
   st.set(KUA,v+"|"+now);st.set(KU,v);
-  var go=function(){location.reload()};
+  // v9.9: wait (up to 10 seconds) for any request to the new server to finish, so the reload doesn't cut it off
+  var go=function(){var t0=Date.now();(function w(){if(!window.__bandSrvIdle()&&Date.now()-t0<10000){setTimeout(w,250);return}
+    window.__bandSrvLeave();location.reload()})()};
   var sw=("serviceWorker" in navigator)?navigator.serviceWorker.getRegistration().then(function(r){return r&&r.update()}).catch(function(){}):Promise.resolve();
   Promise.all([sw,fetch("./?v="+encodeURIComponent(v),{cache:"reload"}).catch(function(){})]).then(go,go)}
 function verCheck(force){if(verBusy||(!force&&Date.now()-verAt<60000))return;verBusy=true;verAt=Date.now();
