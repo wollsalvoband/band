@@ -88,11 +88,22 @@ article.dc.hl{outline:4px solid var(--brass);outline-offset:2px}
 .ropt{appearance:none;min-height:56px;border-radius:14px;border:2px solid var(--line-strong);background:var(--surface);color:var(--ink);font:700 1.05rem var(--f-body);text-align:left;padding:10px 16px;cursor:pointer}
 .ropt[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
 .ropt[aria-pressed="true"]::before{content:"\2713  "}
-.rtext{width:100%;min-height:96px;font:inherit;border:2px solid var(--line-strong);border-radius:12px;padding:10px;background:var(--surface);color:var(--ink)}
+.rtext,.mtext{width:100%;min-height:96px;font:inherit;border:2px solid var(--line-strong);border-radius:12px;padding:10px;background:var(--surface);color:var(--ink)}
 .msg .sub{margin:0;color:var(--muted)}
 .msg{background:var(--brass-soft);border:2px solid color-mix(in srgb,var(--brass) 45%,transparent);border-radius:16px;padding:14px;display:grid;gap:10px}
 .msg.read{background:var(--surface);border-color:var(--line)}
 .msg .from{font-weight:700;color:var(--brass);font-size:.92rem}
+/* app v10.3: the Messages tab. Message the Bandmaster, the box to type in, and the member's own sent messages */
+#msgNew:empty{display:none}
+.btn svg.mi{width:24px;height:24px;flex:none}
+.mtext{min-height:120px;box-sizing:border-box}
+.compose{background:var(--surface);border:2px solid var(--navy);border-radius:16px;padding:14px;display:grid;gap:10px}
+.compose .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.umsg{background:var(--surface);border:2px solid var(--line);border-left:6px solid var(--navy);border-radius:16px;padding:12px 14px;display:grid;gap:8px}
+.umsg .from{font-weight:700;color:var(--navy);font-size:.92rem}
+.umsg .nt{font-size:1.05rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.umsg .pill{justify-self:start}
+.msg .quote{border-left:4px solid var(--line-strong);padding:2px 0 2px 10px;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
 .msg.read .from{color:var(--muted)}
 .msg .nt{font-size:1.05rem;white-space:pre-wrap;overflow-wrap:anywhere}
 .msg .nt a{color:var(--navy)}
@@ -489,7 +500,8 @@ label.f{display:grid;gap:6px;font-weight:700}
   <div id="myarea" style="display:grid;gap:12px"></div>
 </div>
 <div class="wrap" id="v-msg" hidden>
-  <h1 class="pg">Announcements</h1>
+  <h1 class="pg">Messages</h1>
+  <div id="msgNew"></div>
   <div id="msgs" style="display:grid;gap:12px"></div>
 </div>
 <div class="wrap" id="v-menu" hidden>
@@ -502,7 +514,7 @@ label.f{display:grid;gap:6px;font-weight:700}
 <nav class="tbar" id="tbar" aria-label="Sections">
   <button type="button" data-tab="week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Home</button>
   <button type="button" data-tab="dates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>My dates</button>
-  <button type="button" data-tab="msg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l6 4V6L7 10z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>Announcements<span class="badge" id="mBadge" hidden></span></button>
+  <button type="button" data-tab="msg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Messages<span class="badge" id="mBadge" hidden></span></button>
   <button type="button" data-tab="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button>
 </nav>
 <div id="toast" class="toast" role="status" hidden></div>
@@ -886,7 +898,9 @@ function replyForm(n){const sel=rsel[n.id]||(rsel[n.id]={c:[],t:""}),k=n.rs.k;
      :'<div class="ropts">'+(n.rs.o||[]).map((o,i)=>'<button type="button" class="ropt" data-ropt="'+i+'" aria-pressed="'+sel.c.includes(i)+'">'+esc(o)+'</button>').join("")+'</div>')
    +'<p class="sub">Only the Bandmaster sees your reply.</p><button type="button" class="btn navy" data-rsend="'+esc(n.id)+'"'+(ready?'':' disabled')+'>Send reply</button></div>'}
 function noteHtml(n,btn){const r=n.rs?myReply(n):null;
-  let h='<div class="msg'+(btn?'':' read')+'"><span class="from">'+(n.devo?'Just for you · Devotions':n.fp&&btn?'Just for you · Your part':n.to?'Just for you':btn?'From the Bandmaster':'Read')+(n.date?' · '+esc(fmt(n.date,true)):'')+'</span><div class="nt">'+(n.fp?esc(n.fp.l)+'<br><b class="fpp">'+esc(n.fp.p)+'</b>':linky(n.text))+'</div>';
+  const re=n.re?myMsgs().find(x=>x.id===n.re):null;   // v10.3: the Bandmaster's reply to a message they sent
+  let h='<div class="msg'+(btn?'':' read')+'"><span class="from">'+(n.devo?'Just for you · Devotions':n.fp&&btn?'Just for you · Your part':n.re?'Just for you · Reply to your message':n.to?'Just for you':btn?'From the Bandmaster':'Read')+(n.date?' · '+esc(fmt(n.date,true)):'')+'</span><div class="nt">'+(n.fp?esc(n.fp.l)+'<br><b class="fpp">'+esc(n.fp.p)+'</b>':linky(n.text))+'</div>';
+  if(re)h+='<div class="quote small">You wrote: '+esc(re.t)+'</div>';
   if(r)h+='<div class="mine"><b>Your reply</b> · '+esc(whenText(new Date(r.at)))+'<div>'+esc(replyText(n,r))+'</div><small>Sent for Bandmaster</small></div>';
   if(btn&&isViewer(me())){if(n.rs&&!n.cl)h+='<p class="sub">Only players reply to this.</p>';h+='<button type="button" class="btn" data-noted="'+esc(n.id)+'">Close</button>'}
   else if(btn){if(n.rs&&!n.cl&&!r)h+=replyForm(n)+'<p class="orline">or</p>';
@@ -932,9 +946,45 @@ function markNoted(n){const seen=store.get("band.noted",{});seen[n.id]=n.v;store
 function loadNotedFor(){const g=gsr();if(window.__bandGsr||!g||typeof g.notedFor!=="function")return;const m=me();if(!m)return;
   g.withSuccessHandler(o=>{if(o&&typeof o==="object"){window.__notedFor=o;renderNotes()}}).withFailureHandler(()=>{}).notedFor(m.id)}
 function renderNotes(){const {fresh,old}=notesSplit();
-  $("noteTop").innerHTML=fresh.length?noteHtml(fresh[0],true)+(fresh.length>1?'<p class="more">'+(fresh.length-1)+' more in Announcements</p>':''):'';
-  $("msgs").innerHTML=(fresh.map(n=>noteHtml(n,true)).join("")+old.map(n=>noteHtml(n,false)).join(""))||'<p class="muted">No announcements from the Bandmaster yet.</p>';
+  $("noteTop").innerHTML=fresh.length?noteHtml(fresh[0],true)+(fresh.length>1?'<p class="more">'+(fresh.length-1)+' more in Messages</p>':''):'';
+  // v10.3: the member's own messages to the Bandmaster sit among the read notes, newest first
+  const rest=old.map(n=>({k:String(n.at||n.date||""),h:noteHtml(n,false)})).concat(myMsgs().map(x=>({k:String(x.at||""),h:umsgHtml(x)}))).sort((a,b)=>b.k.localeCompare(a.k));
+  $("msgs").innerHTML=(fresh.map(n=>noteHtml(n,true)).join("")+rest.map(x=>x.h).join(""))||'<p class="muted">No messages yet.</p>';
+  if(!MCOMP||!$("msgNew").firstChild)renderCompose();
   const b=$("mBadge");b.hidden=!fresh.length;b.textContent=fresh.length}
+// ----- v10.3: a member's message to the Bandmaster (the Messages tab) -----
+// Sent to the Apps Script (api=msg; the new-server pilot's phones too), which tells the Bandmaster and puts it in the Hub.
+// The data brings each phone its own messages back (D.myMsgs), with n when the Bandmaster noted one and r when they replied
+// (the reply is a note just for this member, with re = the message's id). One just sent is kept here (band.msgs) until then.
+var MCOMP=false,MDRAFT="",MSENDID="";   // var, not let: renderNotes can run before this line has
+function msgIcon(){return '<svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>'}
+function myMsgs(){const m=me();if(!m)return [];const srv=(Array.isArray(D.myMsgs)?D.myMsgs:[]).filter(x=>x&&x.id),have=new Set(srv.map(x=>x.id));
+  const cut=new Date(Date.now()-60*86400000).toISOString(),L=store.get("band.msgs",{}),mine=(L[m.id]||[]).filter(x=>x&&x.id&&!have.has(x.id)&&String(x.at)>=cut);
+  return srv.concat(mine)}
+function umsgHtml(x){const st=x.r?["ok","The Bandmaster replied"]:x.n?["ok","Noted by the Bandmaster"]:["wait","Sent for Bandmaster"];
+  return '<div class="umsg"><span class="from">Your message · '+esc(whenText(new Date(x.at)))+'</span><div class="nt">'+esc(x.t)+'</div><span class="pill '+st[0]+'">'+st[1]+'</span></div>'}
+function renderCompose(){const box=$("msgNew");if(!box)return;
+  if(!MCOMP){box.innerHTML='<button type="button" class="btn navy wide" id="mNew">'+msgIcon()+'Message the Bandmaster</button>';return}
+  box.innerHTML='<div class="compose"><label class="sec" for="mText" style="margin:0">Your message to the Bandmaster</label>'
+    +'<textarea class="mtext" id="mText" rows="4" maxlength="500" placeholder="Type your message">'+esc(MDRAFT)+'</textarea>'
+    +'<p class="sub" style="margin:0;color:var(--muted)">Only the Bandmaster sees it. For days you\'re away, use My dates.</p>'
+    +'<div class="two"><button type="button" class="btn" id="mX">Cancel</button><button type="button" class="btn navy" id="mGo"'+(MDRAFT.trim()?'':' disabled')+'>Send</button></div></div>'}
+async function sendMsg(b){const m=me(),t=MDRAFT.trim();if(!m||!t)return;
+  if(!window.__bandApi){showMsg("Not sent","Open the band app to send a message.");return}
+  // the same id if it is tried again after no answer, so the Bandmaster never gets it twice
+  if(!MSENDID)MSENDID="mg"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  b.disabled=true;b.textContent="Sending…";
+  try{const r=await window.__bandApi({api:"msg",m:m.id,id:MSENDID,t:t});
+    if(r&&r.ok&&r.msg){const L=store.get("band.msgs",{}),l=(L[m.id]||[]).filter(x=>x&&x.id!==r.msg.id);l.push(r.msg);L[m.id]=l.slice(-20);store.set("band.msgs",L);
+      MCOMP=false;MDRAFT="";MSENDID="";renderCompose();renderNotes();showMsg("Message sent","The Bandmaster will see it.");$("mNew")&&$("mNew").focus();return}
+    showMsg("Not sent","That didn't send. Try again."+(r&&r.error?" ("+r.error+")":""))}
+  catch(e){showMsg("Not sent",navigator.onLine===false?"Check your internet connection, then try again.":"That didn't send ("+String(e&&e.message||e)+"). Try again.")}
+  b.disabled=!MDRAFT.trim();b.textContent="Send"}
+document.addEventListener("click",e=>{const t=e.target.closest("#mNew,#mX,#mGo");if(!t)return;
+  if(t.id==="mNew"){MCOMP=true;renderCompose();const x=$("mText");if(x)x.focus();return}
+  if(t.id==="mX"){MCOMP=false;MDRAFT="";MSENDID="";renderCompose();$("mNew").focus();return}
+  sendMsg(t)});
+document.addEventListener("input",e=>{if(e.target.id!=="mText")return;MDRAFT=e.target.value;MSENDID="";const g=$("mGo");if(g)g.disabled=!MDRAFT.trim()});
 function renderTabs(){document.documentElement.classList.toggle("dts",tab==="dates");for(const v of ["week","dates","msg","menu"])$("v-"+v).hidden=v!==tab;
   for(const b of document.querySelectorAll("#tbar button"))if(b.dataset.tab===tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")}
 function renderAll(){mpWant.clear();mergeX();renderTabs();renderNotes();renderWeek();renderDates();renderMenu();renderToast();mpShow();mpSchedule()}
@@ -1695,7 +1745,7 @@ function ytId(u){let m=u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|sh
   const t=u.match(/[?&#](?:t|start)=(\d+h)?(\d+m)?(\d+)s?/);let start=0;if(t)start=(parseInt(t[1])||0)*3600+(parseInt(t[2])||0)*60+(parseInt(t[3])||0);
   return {id:m[1],start}}
 const onAppsScript=/googleusercontent\.com$/.test(location.hostname)&&D.form&&D.form.quick;
-const PREFS=[["notes","Announcements from the Bandmaster",""],["music","Music for practice and Sunday","When the Bandmaster updates it"],["noted","When the Bandmaster notes my dates",""]];
+const PREFS=[["notes","Announcements from the Bandmaster",""],["music","Music for practice and Sunday","When the Bandmaster updates it"],["noted","When the Bandmaster notes my dates or messages",""]];
 // ----- role functions (installed app only: they need the Apps Script API) -----
 // Every player gets the standard functions with no PIN. Someone holding a role that needs a PIN (D.pinRoles, the "PIN to
 // get in" ticks in the Hub) enters their 4-digit PIN when they choose their name, checked by the Apps Script (api=pin).
@@ -1997,7 +2047,7 @@ function setUpd(){const u=$("updNow"),b=$("refreshNow"),st=window.__bandStatus||
 (function(){
 "use strict";
 var API="https://script.google.com/macros/s/AKfycbyicvqPU2m1jZ4yLrbjZCFO2o-fEr2UdV1A44Wgd8dOGOhgwjMjfH__ndfWq8qbjNDX/exec",KK="band.k",KD="band.data";
-window.__bandAppVer="10.2";
+window.__bandAppVer="10.3";
 var st={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 var $=function(id){return document.getElementById(id)};
 function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2)}).join("")})}
