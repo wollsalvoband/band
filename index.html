@@ -103,7 +103,7 @@ article.dc.hl{outline:4px solid var(--brass);outline-offset:2px}
 .umsg .from{font-weight:700;color:var(--navy);font-size:.92rem}
 .umsg .nt{font-size:1.05rem;white-space:pre-wrap;overflow-wrap:anywhere}
 .umsg .pill{justify-self:start}
-.msg .quote{border-left:4px solid var(--line-strong);padding:2px 0 2px 10px;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
+.compose .quote,.umsg .quote,.msg .quote{border-left:4px solid var(--line-strong);padding:2px 0 2px 10px;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
 .msg.read .from{color:var(--muted)}
 .msg .nt{font-size:1.05rem;white-space:pre-wrap;overflow-wrap:anywhere}
 .msg .nt a{color:var(--navy)}
@@ -902,9 +902,9 @@ function noteHtml(n,btn){const r=n.rs?myReply(n):null;
   let h='<div class="msg'+(btn?'':' read')+'"><span class="from">'+(n.devo?'Just for you · Devotions':n.fp&&btn?'Just for you · Your part':n.re?'Just for you · Reply to your message':n.to?'Just for you':btn?'From the Bandmaster':'Read')+(n.date?' · '+esc(fmt(n.date,true)):'')+'</span><div class="nt">'+(n.fp?esc(n.fp.l)+'<br><b class="fpp">'+esc(n.fp.p)+'</b>':linky(n.text))+'</div>';
   if(re)h+='<div class="quote small">You wrote: '+esc(re.t)+'</div>';
   if(r)h+='<div class="mine"><b>Your reply</b> · '+esc(whenText(new Date(r.at)))+'<div>'+esc(replyText(n,r))+'</div><small>Sent for Bandmaster</small></div>';
-  if(btn&&isViewer(me())){if(n.rs&&!n.cl)h+='<p class="sub">Only players reply to this.</p>';h+='<button type="button" class="btn" data-noted="'+esc(n.id)+'">Close</button>'}
+  if(btn&&isViewer(me())){if(n.rs&&!n.cl)h+='<p class="sub">Only players reply to this.</p>';h+=replyBmBtn(n)+'<button type="button" class="btn" data-noted="'+esc(n.id)+'">Close</button>'}
   else if(btn){if(n.rs&&!n.cl&&!r)h+=replyForm(n)+'<p class="orline">or</p>';
-    h+=(n.devo&&n.ack&&!n.cl?'<div class="ask">Please tap Noted so the Devotions Coordinator knows you\'ve seen it.</div>':'')+'<button type="button" class="btn brass" data-noted="'+esc(n.id)+'">Noted</button>'}
+    h+=(n.devo&&n.ack&&!n.cl?'<div class="ask">Please tap Noted so the Devotions Coordinator knows you\'ve seen it.</div>':'')+replyBmBtn(n)+'<button type="button" class="btn brass" data-noted="'+esc(n.id)+'">Noted</button>'}
   else if(n.rs&&n.cl&&!r)h+='<p class="sub">Replies have closed.</p>';
   return h+'</div>'}
 async function sendReply(n,b){const m=me(),sel=rsel[n.id];if(!m||!sel)return;
@@ -956,16 +956,24 @@ function renderNotes(){const {fresh,old}=notesSplit();
 // Sent to the Apps Script (api=msg; the new-server pilot's phones too), which tells the Bandmaster and puts it in the Hub.
 // The data brings each phone its own messages back (D.myMsgs), with n when the Bandmaster noted one and r when they replied
 // (the reply is a note just for this member, with re = the message's id). One just sent is kept here (band.msgs) until then.
-var MCOMP=false,MDRAFT="",MSENDID="";   // var, not let: renderNotes can run before this line has
+var MCOMP=false,MDRAFT="",MSENDID="",MRE="";   // var, not let: renderNotes can run before this line has. MRE: the reply note being answered
+// v10.4: a reply from the Bandmaster can be answered. The message box opens with their reply quoted, and the message carries
+// re = that note's id, so the Hub shows what it answers. Sending it marks the reply Noted.
+function replyBmBtn(n){return n.re?'<button type="button" class="btn navy" data-mre="'+esc(n.id)+'">'+msgIcon()+'Reply to the Bandmaster</button>':''}
+function reNote(id){return id?(D.notes||[]).find(x=>x.id===id)||null:null}
+function clip(t,n){t=String(t||"");return t.length>n?t.slice(0,n-1)+"…":t}
 function msgIcon(){return '<svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>'}
 function myMsgs(){const m=me();if(!m)return [];const srv=(Array.isArray(D.myMsgs)?D.myMsgs:[]).filter(x=>x&&x.id),have=new Set(srv.map(x=>x.id));
   const cut=new Date(Date.now()-60*86400000).toISOString(),L=store.get("band.msgs",{}),mine=(L[m.id]||[]).filter(x=>x&&x.id&&!have.has(x.id)&&String(x.at)>=cut);
   return srv.concat(mine)}
 function umsgHtml(x){const st=x.r?["ok","The Bandmaster replied"]:x.n?["ok","Noted by the Bandmaster"]:["wait","Sent for Bandmaster"];
-  return '<div class="umsg"><span class="from">Your message · '+esc(whenText(new Date(x.at)))+'</span><div class="nt">'+esc(x.t)+'</div><span class="pill '+st[0]+'">'+st[1]+'</span></div>'}
+  const rn=reNote(x.re),q=rn?'<div class="quote small">Replying to: '+esc(clip(rn.text,90))+'</div>':'';
+  return '<div class="umsg"><span class="from">Your message · '+esc(whenText(new Date(x.at)))+'</span><div class="nt">'+esc(x.t)+'</div>'+q+'<span class="pill '+st[0]+'">'+st[1]+'</span></div>'}
 function renderCompose(){const box=$("msgNew");if(!box)return;
   if(!MCOMP){box.innerHTML='<button type="button" class="btn navy wide" id="mNew">'+msgIcon()+'Message the Bandmaster</button>';return}
-  box.innerHTML='<div class="compose"><label class="sec" for="mText" style="margin:0">Your message to the Bandmaster</label>'
+  const rn=reNote(MRE);
+  box.innerHTML='<div class="compose"><label class="sec" for="mText" style="margin:0">Your '+(rn?'reply':'message')+' to the Bandmaster</label>'
+    +(rn?'<div class="quote">The Bandmaster wrote: '+esc(clip(rn.text,200))+'</div>':'')
     +'<textarea class="mtext" id="mText" rows="4" maxlength="500" placeholder="Type your message">'+esc(MDRAFT)+'</textarea>'
     +'<p class="sub" style="margin:0;color:var(--muted)">Only the Bandmaster sees it. For days you\'re away, use My dates.</p>'
     +'<div class="two"><button type="button" class="btn" id="mX">Cancel</button><button type="button" class="btn navy" id="mGo"'+(MDRAFT.trim()?'':' disabled')+'>Send</button></div></div>'}
@@ -974,15 +982,17 @@ async function sendMsg(b){const m=me(),t=MDRAFT.trim();if(!m||!t)return;
   // the same id if it is tried again after no answer, so the Bandmaster never gets it twice
   if(!MSENDID)MSENDID="mg"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
   b.disabled=true;b.textContent="Sending…";
-  try{const r=await window.__bandApi({api:"msg",m:m.id,id:MSENDID,t:t});
+  const rn=reNote(MRE),q={api:"msg",m:m.id,id:MSENDID,t:t};if(rn)q.re=rn.id;
+  try{const r=await window.__bandApi(q);
     if(r&&r.ok&&r.msg){const L=store.get("band.msgs",{}),l=(L[m.id]||[]).filter(x=>x&&x.id!==r.msg.id);l.push(r.msg);L[m.id]=l.slice(-20);store.set("band.msgs",L);
-      MCOMP=false;MDRAFT="";MSENDID="";renderCompose();renderNotes();showMsg("Message sent","The Bandmaster will see it.");$("mNew")&&$("mNew").focus();return}
+      MCOMP=false;MDRAFT="";MSENDID="";MRE="";if(rn)markNoted(rn);renderCompose();renderNotes();showMsg("Message sent","The Bandmaster will see it.");$("mNew")&&$("mNew").focus();return}
     showMsg("Not sent","That didn't send. Try again."+(r&&r.error?" ("+r.error+")":""))}
   catch(e){showMsg("Not sent",navigator.onLine===false?"Check your internet connection, then try again.":"That didn't send ("+String(e&&e.message||e)+"). Try again.")}
   b.disabled=!MDRAFT.trim();b.textContent="Send"}
-document.addEventListener("click",e=>{const t=e.target.closest("#mNew,#mX,#mGo");if(!t)return;
-  if(t.id==="mNew"){MCOMP=true;renderCompose();const x=$("mText");if(x)x.focus();return}
-  if(t.id==="mX"){MCOMP=false;MDRAFT="";MSENDID="";renderCompose();$("mNew").focus();return}
+document.addEventListener("click",e=>{const t=e.target.closest("#mNew,#mX,#mGo,button[data-mre]");if(!t)return;
+  if(t.dataset.mre){if(MRE!==t.dataset.mre){MDRAFT="";MSENDID=""}MRE=t.dataset.mre;MCOMP=true;renderCompose();const b=$("msgNew");if(b)b.scrollIntoView({block:"start",behavior:"smooth"});const x=$("mText");if(x)x.focus({preventScroll:true});return}
+  if(t.id==="mNew"){if(MRE){MDRAFT="";MSENDID=""}MRE="";MCOMP=true;renderCompose();const x=$("mText");if(x)x.focus();return}
+  if(t.id==="mX"){MCOMP=false;MDRAFT="";MSENDID="";MRE="";renderCompose();$("mNew").focus();return}
   sendMsg(t)});
 document.addEventListener("input",e=>{if(e.target.id!=="mText")return;MDRAFT=e.target.value;MSENDID="";const g=$("mGo");if(g)g.disabled=!MDRAFT.trim()});
 function renderTabs(){document.documentElement.classList.toggle("dts",tab==="dates");for(const v of ["week","dates","msg","menu"])$("v-"+v).hidden=v!==tab;
@@ -2047,7 +2057,7 @@ function setUpd(){const u=$("updNow"),b=$("refreshNow"),st=window.__bandStatus||
 (function(){
 "use strict";
 var API="https://script.google.com/macros/s/AKfycbyicvqPU2m1jZ4yLrbjZCFO2o-fEr2UdV1A44Wgd8dOGOhgwjMjfH__ndfWq8qbjNDX/exec",KK="band.k",KD="band.data";
-window.__bandAppVer="10.3";
+window.__bandAppVer="10.4";
 var st={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 var $=function(id){return document.getElementById(id)};
 function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2)}).join("")})}
