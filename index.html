@@ -607,7 +607,7 @@ const evOn=s=>evAll().filter(e=>s>=e.date&&s<=e.end);
 const xOf=s=>s.length>10?((D.extra||[]).find(x=>x.k===s)||((D.past||{}).extra||[]).find(x=>x.k===s)||null):null;
 function mergeX(){
   const mix=(S,X)=>{if(!X||!X.length||S.includes(X[0].k))return null;
-    const at=s=>s.length>10?s.slice(0,10)+" "+((X.find(x=>x.k===s)||{}).s||"00:00"):s+" "+(P(s).getDay()===0?"10:00":"19:00");
+    const at=s=>s.length>10?s.slice(0,10)+" "+((X.find(x=>x.k===s)||{}).s||"00:00"):s+" "+(P(s).getDay()===0?(D.sunAt||{})[s]||"10:00":"19:00");   // (app 10.5: D.sunAt, a Sunday whose service isn't at 10am that week)
     return S.map((s,i)=>({s,i})).concat(X.map((x,j)=>({s:x.k,j}))).sort((a,b)=>at(a.s)<at(b.s)?-1:at(a.s)>at(b.s)?1:0)};
   let o=mix(D.sessions,D.extra);
   if(o){D.members.forEach(m=>{const c=m.cells||[],x=m.xcells||[];m.cells=o.map(e=>e.i!=null?c[e.i]:(x[e.j]||""))});D.sessions=o.map(e=>e.s)}
@@ -2057,7 +2057,7 @@ function setUpd(){const u=$("updNow"),b=$("refreshNow"),st=window.__bandStatus||
 (function(){
 "use strict";
 var API="https://script.google.com/macros/s/AKfycbyicvqPU2m1jZ4yLrbjZCFO2o-fEr2UdV1A44Wgd8dOGOhgwjMjfH__ndfWq8qbjNDX/exec",KK="band.k",KD="band.data";
-window.__bandAppVer="10.4";
+window.__bandAppVer="10.5";
 var st={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 var $=function(id){return document.getElementById(id)};
 function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2)}).join("")})}
