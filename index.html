@@ -753,6 +753,8 @@ function evCardHtml(m,i,nx){const s=D.sessions[i],x=xOf(s)||{},L=x.list||[];
   let h='<article class="dc evc" data-s="'+s+'"><span class="evtag">★ Extra event</span><div class="dh'+(nx?' nx':'')+'"><span class="evt">'+esc(x.t||"Band event")+'</span>'+(nx?nxTag(s):'')+'<span class="dk"><b class="dd" style="font-size:1rem">'+fmt(s,true)+'</b>'+(xWhen(x)?' · '+esc(xWhen(x)):'')+(x.pl?'<br>'+richText(x.pl):'')+'</span></div>'
    +(x.n?'<div class="evn">'+richText(x.n)+'</div>':'')+statusHtml(m,i)+pairHtml(m,i);
   if(L.length)h+=musicSec(L,"",null,s);
+  // v10.7: an event run like a Sunday (Christmas Day worship) has a Meeting Plan too (x.mp, x.mu), the same as a Sunday's
+  h+=planHtml(s,x);
   return h+awayHtml(m,i)+visHtml(s)+'</article>'}
 function cardHtml(m,i,full,nx){const s=D.sessions[i],k=kind(s),M=D.music||{},off=offOf(s);
   if(k==="ev")return evCardHtml(m,i,nx);
@@ -776,7 +778,7 @@ function wordsHtml(s,w){if(D.words)return "";return w&&w.wh?fold("bmw-"+s,"Band 
 // This week's music for a date (M = D.music, or D.past for a past date): the practice list and devotions,
 // or the Sunday's music, Meeting Plan and Band Message Words
 function fullMusicHtml(s,M,none,past){
-  if(kind(s)==="ev")return musicSec((xOf(s)||{}).list||[],none,null,s);
+  if(kind(s)==="ev"){const x=xOf(s)||{};return musicSec(x.list||[],none,null,s)+planHtml(s,x)}
   if(kind(s)==="wed"){const w=(M.weds||[]).find(x=>x.d===s),reh=(w&&w.reh)||[],dv=reh.find(r=>r.devo),sun=P(s);sun.setDate(sun.getDate()+4);
     return (dv?'<div class="who"><b>Devotions:</b> '+esc(dv.i||"Not set yet")+'</div>':'')+musicSec(reh.filter(r=>!r.devo),none,past?iso(sun):null,s)}
   const w=(M.suns||[]).find(x=>x.d===s);return musicSec((w&&w.list)||[],none,null,s)+planHtml(s,w)+wordsHtml(s,w)}
@@ -2064,7 +2066,7 @@ function setUpd(){const u=$("updNow"),b=$("refreshNow"),st=window.__bandStatus||
 (function(){
 "use strict";
 var API="https://script.google.com/macros/s/AKfycbyicvqPU2m1jZ4yLrbjZCFO2o-fEr2UdV1A44Wgd8dOGOhgwjMjfH__ndfWq8qbjNDX/exec",KK="band.k",KD="band.data";
-window.__bandAppVer="10.6";
+window.__bandAppVer="10.7";
 var st={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 var $=function(id){return document.getElementById(id)};
 function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2)}).join("")})}
