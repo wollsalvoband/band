@@ -16,7 +16,8 @@ self.addEventListener("fetch", e => {
 // Bandmaster alerts carry a link in data.url: a Noted page (either server's) or the Hub. No other link is opened.
 const BM_LINKS = ["https://band-api.band-api.workers.dev/v1/bm/",
   "https://script.google.com/macros/s/AKfycbyicvqPU2m1jZ4yLrbjZCFO2o-fEr2UdV1A44Wgd8dOGOhgwjMjfH__ndfWq8qbjNDX/exec?page=bm&",
-  "https://claude.ai/artifact/DQs4JtkGwzenWsQPPEypD2#"];
+  "https://claude.ai/artifact/DQs4JtkGwzenWsQPPEypD2#",
+  "https://band-hub.band-api.workers.dev/#"];   // v10.8: the new Hub, once the Hub links switch (HUB_BASE) is flipped
 const bmLink = u => typeof u === "string" && BM_LINKS.some(l => u.indexOf(l) === 0);
 self.addEventListener("push", e => {
   let d = {};
