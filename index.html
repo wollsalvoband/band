@@ -218,6 +218,10 @@ ol.mp li.band .musb{margin-top:8px}
 .wdb{appearance:none;flex:none;display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:999px;border:2px solid var(--brass);background:var(--surface);color:var(--ink);font:700 .95rem var(--f-body);cursor:pointer;-webkit-tap-highlight-color:transparent}
 ol.mp li.band .mbtns{margin-top:8px}ol.mp li.band .mbtns .musb{margin-top:0}
 .wds{font-size:1.3rem;line-height:1.5;overflow-wrap:anywhere}.wds p{margin:0 0 1em}.wds p:last-child{margin-bottom:0}
+/* v7.2: viewing-only members */
+.vbar{background:var(--surface);border:2px solid var(--line);border-left:6px solid var(--navy);border-radius:14px;padding:12px 14px}
+.vbar b{display:block;font-size:1.1rem}.vbar span{display:block;color:var(--muted)}
+/* ---- music reader css: start ---- */
 /* the music, always full screen (v9.3): the title bar and the piece bar show over it for a few seconds at a time */
 .mv{position:fixed;inset:0;z-index:30;background:var(--surface);display:flex;flex-direction:column}
 /* v9.3: the slimmest title bar: the height of its buttons, with the title and, under it, the details and the part. What doesn't fit wraps, so nothing is cut off */
@@ -235,9 +239,6 @@ ol.mp li.band .mbtns{margin-top:8px}ol.mp li.band .mbtns .musb{margin-top:0}
 .mvh .mvx{border-color:var(--bad);color:var(--bad)}
 .mvh .yp.oth{color:var(--wait)}
 .mvh .yp.vw{color:var(--ink)}   /* a viewer's part: just the part, not "yours" */
-/* v7.2: viewing-only members */
-.vbar{background:var(--surface);border:2px solid var(--line);border-left:6px solid var(--navy);border-radius:14px;padding:12px 14px}
-.vbar b{display:block;font-size:1.1rem}.vbar span{display:block;color:var(--muted)}
 /* the menu button's pop-up (v8.8): every line looks the same; a right arrow means it opens the next menu, which has Back at the top */
 .mvpop{position:absolute;right:0;top:calc(100% + 8px);z-index:2;width:min(300px,calc(100vw - 24px));max-height:calc(100vh - 140px);overflow:auto;overscroll-behavior:contain;background:var(--surface);border:4px solid var(--brass);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.3);padding:12px;display:grid;gap:8px}
 .mvpop[hidden]{display:none}
@@ -315,6 +316,7 @@ ol.mp li.band .mbtns{margin-top:8px}ol.mp li.band .mbtns .musb{margin-top:0}
 .mkc>div{background:var(--surface);border-radius:16px;padding:18px;display:grid;gap:10px;width:min(380px,100%)}
 .mkc p{margin:0;font-size:1.15rem;font-weight:700}
 .mkc .btn.red{background:var(--bad);border-color:var(--bad);color:var(--surface)}
+/* ---- music reader css: end ---- */
 .bml{display:grid;gap:8px;margin-top:10px}
 .bml .mvpo small{display:inline}
 .bmq{width:100%;min-height:52px;font-size:1.1rem;padding:0 12px;border:2px solid var(--line-strong);border-radius:12px;margin-top:12px;background:var(--surface);color:var(--ink)}
@@ -632,11 +634,12 @@ mergeX();
 // "6:30pm" from "18:30"; an event's times "6:30pm to 8pm"
 const hm12=t=>t?(+t.slice(0,2)%12||12)+(t.slice(3)==="00"?"":":"+t.slice(3))+(+t.slice(0,2)<12?"am":"pm"):"";
 const xWhen=x=>x&&x.s?hm12(x.s)+(x.e?" to "+hm12(x.e):""):"";
-// a session is over once Sunday worship ends (1pm) or Wednesday practice ends (9pm), an extra event at its end time
+// a session is over once Sunday worship ends (3 hours after it starts: 1pm, or 8pm for a 5pm service, D.sunAt) or Wednesday practice ends (9pm), an extra event at its end time
 // (2 hours after it starts with no end time, at midnight with no times)
 const isPast=s=>{const d=P(s);
   if(kind(s)==="ev"){const x=xOf(s)||{},t=x.e||(x.s?String(Math.min(23,+x.s.slice(0,2)+2)).padStart(2,"0")+x.s.slice(2):"");if(t)d.setHours(+t.slice(0,2),+t.slice(3),0,0);else d.setDate(d.getDate()+1)}
-  else d.setHours(kind(s)==="sun"?13:21,0,0,0);
+  else if(kind(s)==="sun"){const t=(D.sunAt||{})[s]||"10:00";d.setHours(Math.min(23,+t.slice(0,2)+3),+t.slice(3),0,0)}
+  else d.setHours(21,0,0,0);
   return Date.now()>=d.getTime()};
 const store={get(k,f){try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const ICON={
@@ -878,7 +881,7 @@ function devoGo(s){const i=D.sessions.indexOf(s);if(i<0)return;dview="list";
   const c=document.querySelector('#myarea article[data-s="'+s+'"]');if(!c)return;dScroll(c,true);
   c.classList.add("hl");setTimeout(()=>c.classList.remove("hl"),3500)}
 // past band dates the calendar can show (D.past, the last 8 weeks), and its months, oldest first
-// plus any date in D.sessions that has finished since the data was published (e.g. today's Sunday after 1pm), so it
+// plus any date in D.sessions that has finished since the data was published (e.g. today's Sunday after its service), so it
 // shows as Past straight away instead of dropping off the calendar until the next publish
 function pastDates(up){const u=new Set(up.map(i=>D.sessions[i])),ps=(D.past||{}).sessions||[],seen=new Set(ps);
   return ps.filter(s=>!u.has(s)).concat(D.sessions.filter(s=>!u.has(s)&&!seen.has(s)))}
@@ -1123,8 +1126,13 @@ function updRangeBtn(n){const b=document.querySelector("[data-rgo]");if(!b)retur
 // the music viewer: asks the band server for the player's own part (api=music) and shows it full screen.
 // v7.1: the menu button (beside Close) holds Print and the other parts this piece has music for (D.pics), so a player can
 // look at another part. It always opens on their own part. The heading has no date, to leave the music more room.
+// ---- music reader: start ----
+// The code between the "music reader" markers is also the Hub's reader (Rehearsal and Service View): `npm run build` copies it,
+// the marks and the reader's CSS and HTML into hub/index.html. What differs there is in the Hub's MR
+// (it has its own a4Pages, which must stay the same).
 const mvCache=new Map();let mvAt=0,mvPic="",mvCur=null;
 const mvSrc=r=>"data:"+(/^image\/(png|jpeg)$/.test(r.mime||"")?r.mime:"image/png")+";base64,"+r.b64;
+// ---- music reader: end ----
 // v8.0: music saved on the phone. Once the Bandmaster makes music visible, the app quietly downloads the member's own part
 // of every piece with a View button today or later, one at a time, and keeps it in the phone's Cache Storage, so it opens
 // with no connection. v9.5: View opens the saved copy straight away, online too, and checks for a newer picture behind it (mpFresh). A new music push (D.musicAt) clears
@@ -1207,6 +1215,7 @@ function mpFresh(mid,id,q,ask,old){const k=id+"|"+q;if(navigator.onLine===false)
   return mpBusy.get(k).then(src=>src===old?"":src)}
 addEventListener("online",()=>mpSchedule());
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")mpSchedule()});
+// ---- music reader: start ----
 // the parts in the menu: their own first, then the band's order (the order of the members who play them), then the rest A-Z.
 // "Bandmaster" and "Trombone" (a flexible player's 1st or 2nd) only ever stand for other parts, so they're left out.
 function mvParts(id,own){const have=((D.pics||{})[id]||[]).filter(p=>p!=="Bandmaster"&&p!=="Trombone"),rank={};
@@ -1216,10 +1225,12 @@ function mvParts(id,own){const have=((D.pics||{})[id]||[]).filter(p=>p!=="Bandma
 function partLabel(q){return q==="Bandmaster"?"The Bandmaster's part":q}
 // a viewer has no part of their own: their music opens on Solo Cornet, or the first part this piece has
 function viewerPart(id){const L=mvParts(id,"");return L.includes("Solo Cornet")?"Solo Cornet":L[0]||"Solo Cornet"}
+// ---- music reader: end ----
 function viewMusic(b){const m=me();if(!m||!window.__bandApi)return;const s=b.dataset.s,own=isViewer(m)?viewerPart(b.dataset.mv):partOn(m,s);
   // v9.1: the list the piece was opened from (a date's Music list or Meeting Plan), so the piece bar can go to the piece before or after
   const ol=b.closest("ol"),B=ol?[...ol.querySelectorAll("button[data-mv]")]:[b];
   mvOpen({id:b.dataset.mv,s:s,t:b.dataset.t,i:b.dataset.i||"",lid:b.dataset.lid||"",own:own,n:B.indexOf(b),list:B.map(x=>({id:x.dataset.mv,s:x.dataset.s,t:x.dataset.t,i:x.dataset.i||"",lid:x.dataset.lid||""}))},own)}
+// ---- music reader: start ----
 // the next (1) or previous (-1) piece, on the player's own part
 function mvStep(d){const m=me(),c=mvCur,x=c&&c.list&&c.list[c.n+d];if(!m||!x||Date.now()-mvAtT<350)return;mvAtT=Date.now();
   const own=isViewer(m)?viewerPart(x.id):partOn(m,x.s);mvCur=Object.assign({},x,{own:own,n:c.n+d,list:c.list});mvHead();showPart(own);mvBar();
@@ -1335,6 +1346,7 @@ function mvSwitch(b){mkAt=Date.now();mvHold=false;
   $("mvB").scrollTop=y;
   if(mk&&mk.on){const p=$("mkBar").querySelector(".mkb");if(p)p.focus({preventScroll:true})}
   else{$("mvB").focus({preventScroll:true});mvBar()}}
+// ---- music reader: end ----
 // PRINT (v6.0: the printer button beside Close): an A4 PDF of the music on screen (the piece, the part, then the picture as large as fits), like the Hub's Print.
 // jsPDF loads only when the printer button is tapped. The tab is opened straight away so the phone doesn't block it; if it can't open, the PDF downloads.
 const JSPDF_URL="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";let jspdfP=null;
@@ -1356,6 +1368,7 @@ function a4Pdf(J,img,pages,head){const land=pages[0].w>pages[0].h,or=land?"lands
     const k=Math.min((PW-2*M)/p.w,(PH-2*M-T)/p.h),w=p.w*k,h=p.h*k;
     doc.addImage(c.toDataURL("image/jpeg",0.9),"JPEG",(PW-w)/2,M+T,w,h,undefined,"FAST")});
   return doc}
+// ---- music reader: start ----
 // v8.8: the music with its marks drawn on, for Print with marking
 async function mkFlat(img){const W=img.naturalWidth,H=img.naturalHeight,c=document.createElement("canvas"),g=c.getContext("2d");c.width=W;c.height=H;g.fillStyle="#fff";g.fillRect(0,0,W,H);g.drawImage(img,0,0);
   // the highlighter goes on first, multiplied, so the notes under it stay black
@@ -1363,6 +1376,7 @@ async function mkFlat(img){const W=img.naturalWidth,H=img.naturalHeight,c=docume
     const im=new Image();im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 1000 '+(H/W*1000)+'" color="#000">'+mkSvg({items:L})+'</svg>');
     await im.decode();g.globalCompositeOperation=hl?"multiply":"source-over";g.drawImage(im,0,0,W,H)}
   return c}
+// ---- music reader: end ----
 let mvPrinting=false;
 async function printMusic(marks){const img=$("mvB").querySelector("img");mvMenu(false);if(mvPrinting)return;if(!img||!img.naturalWidth){showMsg("Wait a moment","Tap Print once the music is showing.");return}
   const sub=(mvCur&&mvCur.i?mvCur.i+" · ":"")+(mvCur?fmt(mvCur.s,true):""),pt=mvCur&&mvCur.q&&(mvCur.q!==mvCur.own||isViewer(me()))?mvCur.q:$("mvP").textContent;   // the PDF names the part, and the date
@@ -1386,9 +1400,28 @@ async function printMusic(marks){const img=$("mvB").querySelector("img");mvMenu(
     setTimeout(()=>URL.revokeObjectURL(url),120000)}
   catch(err){if(win&&!win.closed)try{win.close()}catch(e){}showMsg("Couldn't make the PDF","Check you're connected to the internet, then try again.")}
   finally{mvPrinting=false}}
+// ---- music reader: start ----
 function closeMusic(){mvAt++;mvReset();mkStop(true);mk=null;mvCur=null;mvPgs=[];$("mv").hidden=true;$("mvB").innerHTML="";document.body.style.overflow=""}
 // Escape closes the menu first, then the music
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("mv").hidden){e.stopPropagation();if(!$("mkC").hidden)$("mkC").hidden=true;else if(!$("mvZ").hidden)mvZonesOff();else if(!$("mvPop").hidden){mvMenu(false);$("mvMenu").focus()}else if(mk&&mk.on){mkStop(false);mvBar()}else closeMusic()}},true);
+// a tap anywhere while the music is open. true: it was for the reader
+function mvClick(e){const t=e.target;
+  if(t.closest("#mv")&&Date.now()-mkAt<500)return true;   // the second half of a double tap
+  if(t.closest("#mvClose")){closeMusic();return true}
+  if(t.closest("#mvBars")){mkAt=Date.now();mvBar();$("mvB").focus({preventScroll:true});return true}   // a double tap must not land on the cross
+  const swb=t.closest('#mv [data-mk="start"],#mv [data-mk="done"],#mv [data-mk="cancel"],#mv [data-mk="cancelyes"]');if(swb&&!swb.disabled){mvSwitch(swb);return true}
+  const mg=t.closest("button[data-mvg]");if(mg){const was=$("mvPl").dataset.g;mvPage(mg.dataset.mvg);mvPageFocus(mg.dataset.mvg?"":was);return true}
+  if(t.closest("#mvMenu")){mvMenu($("mvPop").hidden);return true}
+  const mpb=t.closest("button[data-mvpr]");if(mpb){printMusic(mpb.dataset.mvpr==="1");return true}
+  const mkb=t.closest("[data-mk]");if(mkb&&!mkb.disabled){mkAct(mkb);return true}
+  const pb=t.closest("button[data-mvp]");if(pb){if(mvCur&&pb.dataset.mvp!==mvCur.q)showPart(pb.dataset.mvp);else mvMenu(false);return true}
+  if(!$("mvPop").hidden&&!t.closest("#mvPop")){mvMenu(false);return true}
+  if(t.closest("#mvZ")){mvZonesOff();return true}
+  const mvt=t.closest("button[data-mvt]");if(mvt){mvTurn(+mvt.dataset.mvt);return true}
+  const mvs=t.closest("button[data-mvs]");if(mvs){mvStep(+mvs.dataset.mvs);return true}
+  if(t.closest("#mvB")){mvTap(e);return true}
+  return false}
+// ---- music reader: end ----
 // ---- marks: start ----
 // v8.4: music markup. A pilot player (the Hub's "Use the new band server" tick, not a viewer) taps Mark up in the music
 // and writes on whatever part is showing: Pen (red, blue, grey, white), see-through Highlighter (yellow, green, pink, blue), each
@@ -1948,23 +1981,10 @@ document.addEventListener("click",e=>{
   const rb=t.closest("button[data-rec]");if(rb){const r=recs[+rb.dataset.rec];if(r)recSheet(r);return}
   const mvb=t.closest("button[data-mv]");if(mvb){viewMusic(mvb);return}
   const wdb=t.closest("button[data-wk]");if(wdb){openWords(wdb);return}
-  if(t.closest("#mv")&&Date.now()-mkAt<500)return;   // the second half of a double tap
-  if(t.closest("#mvClose")){closeMusic();return}
-  if(t.closest("#mvBars")){mkAt=Date.now();mvBar();$("mvB").focus({preventScroll:true});return}   // a double tap must not land on the cross
-  const swb=t.closest('#mv [data-mk="start"],#mv [data-mk="done"],#mv [data-mk="cancel"],#mv [data-mk="cancelyes"]');if(swb&&!swb.disabled){mvSwitch(swb);return}
-  const mg=t.closest("button[data-mvg]");if(mg){const was=$("mvPl").dataset.g;mvPage(mg.dataset.mvg);mvPageFocus(mg.dataset.mvg?"":was);return}
-  if(t.closest("#mvMenu")){mvMenu($("mvPop").hidden);return}
-  const mpb=t.closest("button[data-mvpr]");if(mpb){printMusic(mpb.dataset.mvpr==="1");return}
-  const mkb=t.closest("[data-mk]");if(mkb&&!mkb.disabled){mkAct(mkb);return}
+  if(mvClick(e))return;
   const bmp=t.closest("button[data-bmp]");if(bmp){bmPick(+bmp.dataset.bmp);return}
   const bmq=t.closest("button[data-bmq]");if(bmq){bmView(bmq.dataset.bmq);return}
   if(t.closest("button[data-bmback]")){if(bm){bm.sel=null;bmShow()}return}
-  const pb=t.closest("button[data-mvp]");if(pb){if(mvCur&&pb.dataset.mvp!==mvCur.q)showPart(pb.dataset.mvp);else mvMenu(false);return}
-  if(!$("mvPop").hidden&&!t.closest("#mvPop")){mvMenu(false);return}
-  if(t.closest("#mvZ")){mvZonesOff();return}
-  const mvt=t.closest("button[data-mvt]");if(mvt){mvTurn(+mvt.dataset.mvt);return}
-  const mvs=t.closest("button[data-mvs]");if(mvs){mvStep(+mvs.dataset.mvs);return}
-  if(t.closest("#mvB")){mvTap(e);return}
   const nb=t.closest("button[data-noted]");if(nb){const n=(D.notes||[]).find(x=>x.id===nb.dataset.noted);if(!n)return;markNoted(n);return}
   const vb=t.closest("button[data-view]");if(vb){dview=vb.dataset.view;renderDates();if(dview==="cal")sTo(0);else dHome(false);dHead();return}
   const dgo=t.closest("button[data-dgo]");if(dgo){dGo(dgo.dataset.dgo);return}
@@ -2073,7 +2093,7 @@ function setUpd(){const u=$("updNow"),b=$("refreshNow"),st=window.__bandStatus||
 (function(){
 "use strict";
 var KK="band.k",KD="band.data";
-window.__bandAppVer="10.9";
+window.__bandAppVer="11.0";
 var st={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 var $=function(id){return document.getElementById(id)};
 function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2)}).join("")})}
