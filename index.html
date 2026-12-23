@@ -15,8 +15,17 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 </head>
 <body>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:400;font-display:swap;src:url(font-atkinson-latin-ext-400.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:400;font-display:swap;src:url(font-atkinson-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:700;font-display:swap;src:url(font-atkinson-latin-ext-700.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:700;font-display:swap;src:url(font-atkinson-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url(font-atkinson-next-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url(font-atkinson-next-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url(font-atkinson-next-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url(font-atkinson-next-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:800;font-display:swap;src:url(font-atkinson-next-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:800;font-display:swap;src:url(font-atkinson-next-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* v2 layout: in-flow header, three views (This week, My dates, Announcements) switched by a fixed bottom tab bar. Large type for older eyes, rem-based so the Text size setting scales everything. */
 :root{--fs:17px;--bg:#f1f3f7;--surface:#ffffff;--ink:#0f1629;--muted:#36415c;--line:#cfd5e1;--line-strong:#9aa3b8;--navy:#22305a;--on-navy:#ffffff;--brass:#8f620f;--on-brass:#ffffff;--brass-soft:#f4e8cf;--ok:#17673a;--ok-soft:#dcf1e3;--bad:#a8231b;--bad-soft:#fbe1de;--wait:#6e4a00;--wait-soft:#fdefc3;--focus:#1f5fd6;--scrim:rgba(8,12,22,.55);--off:#e4e6eb;--off-ink:#3f4757;--ev:#5b3a9e;--ev-soft:#ece5f8;--off-line:#a9b0bd;
 --f-body:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -596,7 +605,7 @@ const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+Stri
 const kind=s=>s.length>10?"ev":P(s).getDay()===0?"sun":"wed";
 const fmt=(s,l)=>{const d=P(s);return (l?DOW[d.getDay()]+" ":"")+d.getDate()+" "+MON[d.getMonth()]};
 const fmtLong=s=>{const d=P(s);return DOWL[d.getDay()]+" "+d.getDate()+" "+MONL[d.getMonth()]};
-// band events from the Hub plus the church calendar's events (D.cal, added by the Apps Script), less any Hub event that the
+// band events from the Hub plus the church calendar's events (D.cal, added by the server), less any Hub event that the
 // calendar has on that day under a similar title: the calendar's copy wins. evSimilar is a copy of eventsSimilar in packages/core/band-data.ts:
 // keep them the same (tests/event-dedupe.test.js checks).
 const EV_PLAIN=["the","and","for","with","from","day","days","night","morning","afternoon","evening","sunday","worship","service","services","church","corps","community","christmas","easter","band","lunch","dinner","breakfast","party","event","time","meeting","last","year","new"];
@@ -648,7 +657,7 @@ if(store.get("band.notesFrom",null)===null)store.set("band.notesFrom",who||Objec
 const notesFromPhone=store.get("band.notesFrom","");
 // After the app is put on a phone again, the member's Noted taps kept centrally (D.notedBy, by the name they pick)
 // bring back their whole Announcements history: old notes they noted show as read, so nothing is cut off from install time.
-function hasNotedRecord(){const m=me();return !!m&&(Object.keys((D.notedBy||{})[m.id]||{}).length>0||Object.keys(window.__notedFor||{}).length>0)}
+function hasNotedRecord(){const m=me();return !!m&&(Object.keys((D.notedBy||{})[m.id]||{}).length>0)}
 function notesFromFn(){return hasNotedRecord()?"":notesFromPhone}
 if(!D.members.some(m=>m.id===who))who="";
 let intents=store.get("band2.intents",{});   // {memberId:{date:{want:"in"|"away",at}}} sent, not yet shown on the roster
@@ -708,7 +717,7 @@ function evHtml(s){const ev=evOn(s);return ev.length?'<div class="calr">'+dIco("
 let recs=[];
 // View music: a piece's p is its music picture ID. The player's part on a date is the part the Bandmaster nominated for a
 // flexible player (D.alloc), else their own part. D.pics lists the parts with a picture, so a player only gets a View
-// button for their own part, and api=music only sends that part. Only in the band app (the Apps Script sends the picture).
+// button for their own part, and api=music only sends that part. Only in the band app (the band server sends the picture).
 const partOn=(m,s)=>((D.alloc||{})[s]||{})[m.id]||m.part||"";
 // v9.5: the tick: this music is saved on the phone (mpShow keeps it up to date)
 const SVB='<i class="svb" aria-hidden="true">'+ICON.in+'</i>',mvLabel=(t,sv)=>"View your music for "+t+(sv?", available offline":"");
@@ -940,7 +949,7 @@ function richText(t){return esc(String(t==null?"":t).replace(/\r\n?/g,"\n")).rep
   .replace(/(?:https?:\/\/|\bwww\.)(?:(?!&quot;|&#39;|&lt;|&gt;)[^\s<])+/gi,u=>{const e=/[.,;:!?)\]]+$/.exec(u),k=e?u.slice(0,e.index):u;
     return '<a href="'+(/^www\./i.test(k)?"https://"+k:k)+'" target="_blank" rel="noopener">'+k+'</a>'+(e?e[0]:"")}).replace(/\n/g,"<br>")}
 // Noted taps are kept on this phone AND sent to the Bandmaster's record, so a note read on one device is read on all of them.
-function serverNoted(){const m=me();if(!m)return {};const o={},nb=(D.notedBy||{})[m.id]||{};for(const k in nb)o[k]=nb[k]&&nb[k].v;return Object.assign(o,window.__notedFor||{})}
+function serverNoted(){const m=me();if(!m)return {};const o={},nb=(D.notedBy||{})[m.id]||{};for(const k in nb)o[k]=nb[k]&&nb[k].v;return o}
 // a note with "to" (the devotions reminder) is only for that member
 // the day's automatic reminders (No Band, devotions) always show; the Bandmaster's notes only from notesFrom on
 function myNotes(){const m=me(),notesFrom=notesFromFn();return (D.notes||[]).filter(n=>(!n.to||(m&&m.id===n.to))&&(!n.ids||(m&&n.ids.includes(m.id)))&&(!notesFrom||n.to||/^(off|devo|fp)-/.test(n.id)||String(n.v||"")>=notesFrom))}
@@ -952,8 +961,6 @@ function markNoted(n){const seen=store.get("band.noted",{});seen[n.id]=n.v;store
   // a viewer's Close stays on this phone: never sent, so they're never in the Noted counts
   if(m&&!isViewer(m)){const q=store.get("band.notedQ",[]).filter(y=>!(y.m===m.id&&y.id===n.id));q.push({m:m.id,id:n.id,v:n.v});store.set("band.notedQ",q.slice(-40));flushNoted()}
   renderNotes()}
-function loadNotedFor(){const g=gsr();if(window.__bandGsr||!g||typeof g.notedFor!=="function")return;const m=me();if(!m)return;
-  g.withSuccessHandler(o=>{if(o&&typeof o==="object"){window.__notedFor=o;renderNotes()}}).withFailureHandler(()=>{}).notedFor(m.id)}
 function renderNotes(){const {fresh,old}=notesSplit();
   $("noteTop").innerHTML=fresh.length?noteHtml(fresh[0],true)+(fresh.length>1?'<p class="more">'+(fresh.length-1)+' more in Messages</p>':''):'';
   // v10.3: the member's own messages to the Bandmaster sit among the read notes, newest first
@@ -962,7 +969,7 @@ function renderNotes(){const {fresh,old}=notesSplit();
   if(!MCOMP||!$("msgNew").firstChild)renderCompose();
   const b=$("mBadge");b.hidden=!fresh.length;b.textContent=fresh.length}
 // ----- v10.3: a member's message to the Bandmaster (the Messages tab) -----
-// Sent to the Apps Script (api=msg; the new-server pilot's phones too), which tells the Bandmaster and puts it in the Hub.
+// Sent to the band server (api=msg), which tells the Bandmaster and puts it in the Hub.
 // The data brings each phone its own messages back (D.myMsgs), with n when the Bandmaster noted one and r when they replied
 // (the reply is a note just for this member, with re = the message's id). One just sent is kept here (band.msgs) until then.
 var MCOMP=false,MDRAFT="",MSENDID="",MRE="";   // var, not let: renderNotes can run before this line has. MRE: the reply note being answered
@@ -1016,9 +1023,9 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 
 // ----- sending (one confirm, 5 second Undo, then off to the Bandmaster) -----
 const UNDO_MS=5000;
-const gsr=()=>window.__bandGsr||((typeof google!=="undefined"&&google.script&&google.script.run&&typeof google.script.run.sendFromPage==="function")?google.script.run:null);
+const gsr=()=>window.__bandGsr||null;
 function cmdFor(m,s,want,reason){const i=D.sessions.indexOf(s),c=m.cells[i];
-  // an extra event: its day and its id after the date, "Thu 17/12/2026 #e7k2p" (the Apps Script reads it as the event)
+  // an extra event: its day and its id after the date, "Thu 17/12/2026 #e7k2p" (the server reads it as the event)
   const au=(kind(s)==="ev"?DOW[P(s).getDay()]+" ":kind(s)==="sun"?"Sun ":"Wed ")+s.slice(8,10)+"/"+s.slice(5,7)+"/"+s.slice(0,4)+(kind(s)==="ev"?" #"+s.slice(11):"");
   if(want==="away")return ["r","x","s"].includes(c)?au+" UNDO AVAILABLE":au+(reason?" ("+reason.replace(/[();]/g,"")+")":"");
   return ["","p"].includes(c)?au+" CANCEL":au+" AVAILABLE"}
@@ -1033,12 +1040,13 @@ function undo(){if(!queue)return;clearTimeout(qTimer);queue=null;saveQ();renderA
 function flush(){clearTimeout(qTimer);if(!queue)return;const q=queue,m=D.members.find(x=>x.id===q.mid),g=gsr();
   if(!m||!g){queue=null;saveQ();renderAll();return}
   const txt=q.items.map(x=>cmdFor(m,x.date,x.want,x.reason)).join("; ");
-  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  // Try again keeps the id: if the first one did arrive but its answer was lost, the server knows it and doesn't take it twice
+  const id=q.id||(Date.now().toString(36)+Math.random().toString(36).slice(2,8));
   // show it as sent straight away; only roll back if the send fails
   const im=intents[m.id]=intents[m.id]||{};q.items.forEach(x=>{const i=D.sessions.indexOf(x.date);im[x.date]={want:x.want,at:Date.now(),base:m.cells[i]}});
   store.set("band2.intents",intents);queue=null;saveQ();renderAll();
   g.withSuccessHandler(()=>{}).withFailureHandler(()=>{q.items.forEach(x=>{delete (intents[m.id]||{})[x.date]});store.set("band2.intents",intents);
-    queue=Object.assign({},q,{failed:true});saveQ();showMsg("Not sent","Check your internet connection, then tap Try again.",true)}).sendFromPage(m.formName,txt,id,q.note||"",m.id)}
+    queue=Object.assign({},q,{id:id,failed:true});saveQ();showMsg("Not sent","Check your internet connection, then tap Try again.",true)}).sendFromPage(m.formName,txt,id,q.note||"",m.id)}
 function retry(){if(!queue)return;queue.failed=false;queue.at=Date.now()-UNDO_MS;toastMsg=null;flush()}
 function showMsg(t,sub,canRetry){toastMsg={t,sub,retry:!!canRetry};renderToast();if(!canRetry){clearTimeout(showMsg._t);showMsg._t=setTimeout(()=>{toastMsg=null;renderToast()},4000)}}
 function renderToast(){const el=$("toast");clearInterval(tickTimer);
@@ -1112,7 +1120,7 @@ function rangeList(){const m=me(),f=$("rgF").value,t=$("rgT").value;const box=$(
     return '<li><label><input type="checkbox" data-rg="'+s+'"'+(rangeSel[s]?' checked':'')+(done?' disabled':'')+'><span class="tk"><b>'+esc(fmt(s,true))+'</b><small>'+(offOf(s)?esc(offOf(s).l):kindLabel(s))+(done?(e.st==="usual"?' · not usually on '+(kind(s)==="sun"?"Sundays":"Wednesdays"):' · already away'):'')+'</small></span></label></li>'}).join("")+'</ul>';
   updRangeBtn(ds.filter(i=>rangeSel[D.sessions[i]]&&eff(m,i).want!=="away").length)}
 function updRangeBtn(n){const b=document.querySelector("[data-rgo]");if(!b)return;b.disabled=!n;b.textContent=n?"Submit to Bandmaster for noting ("+n+" date"+(n>1?"s":"")+")":"No dates picked"}
-// the music viewer: asks the Apps Script for the player's own part (api=music) and shows it full screen.
+// the music viewer: asks the band server for the player's own part (api=music) and shows it full screen.
 // v7.1: the menu button (beside Close) holds Print and the other parts this piece has music for (D.pics), so a player can
 // look at another part. It always opens on their own part. The heading has no date, to leave the music more room.
 const mvCache=new Map();let mvAt=0,mvPic="",mvCur=null;
@@ -1391,7 +1399,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("mv").hidden){e.
 // Marks are an SVG over the picture, in units of the picture's width (x, y from 0 to 1 of the width), so they line up at any size.
 // Every change is kept on the phone at once (localStorage band.mk.<member>.<piece>.<part>, never the music cache, so a music
 // push doesn't clear them) and sent to the new band server on Done (never part way, so Cancel can take them back), when the phone comes back
-// online and when the app opens. Marks only ever go to the new server (window.__bandMarks), never the Apps Script; while it
+// online and when the app opens. Marks go to the band server (window.__bandMarks); while it
 // can't be reached they wait on the phone. The piece is its Library id (lid) when it has one, else "pic:" + its picture id.
 // Marks the Bandmaster made (by "bm", from the Bandmaster marks screen, ?marks=<memberId>) show in green.
 // tests/marks.test.js runs the code between the "marks" markers.
@@ -1763,11 +1771,10 @@ function recSound(){const f=$("recVid"),b=$("recSnd");if(b)b.remove();if(!f||!f.
 function ytId(u){let m=u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);if(!m)return null;
   const t=u.match(/[?&#](?:t|start)=(\d+h)?(\d+m)?(\d+)s?/);let start=0;if(t)start=(parseInt(t[1])||0)*3600+(parseInt(t[2])||0)*60+(parseInt(t[3])||0);
   return {id:m[1],start}}
-const onAppsScript=/googleusercontent\.com$/.test(location.hostname)&&D.form&&D.form.quick;
 const PREFS=[["notes","Announcements from the Bandmaster",""],["music","Music for practice and Sunday","When the Bandmaster updates it"],["noted","When the Bandmaster notes my dates or messages",""]];
-// ----- role functions (installed app only: they need the Apps Script API) -----
+// ----- role functions (installed app only: they need the band server) -----
 // Every player gets the standard functions with no PIN. Someone holding a role that needs a PIN (D.pinRoles, the "PIN to
-// get in" ticks in the Hub) enters their 4-digit PIN when they choose their name, checked by the Apps Script (api=pin).
+// get in" ticks in the Hub) enters their 4-digit PIN when they choose their name, checked by the band server (api=pin).
 // One checked PIN is kept on this phone, band.rolePin = {m: memberId, pin}, and every role function reuses it.
 // After signing in with the Hub's PIN they're asked once to choose their own (api=setpin), and can change it in Settings.
 // The Devotions Coordinator edits the devotions roster.
@@ -1820,7 +1827,7 @@ function dvMoreHtml(){const all=upcoming().filter(i=>kind(D.sessions[i])==="wed"
   return '<button type="button" class="btn wide" id="dvMore">Show more dates, to '+esc(fmt(D.sessions[all[Math.min(all.length,dvN+12)-1]],true))+'</button>'}
 function dvNow(w){return (D.devo||{})[w]||null}
 function dvErr(r){return pinErr(r,"the Devotions Coordinator")}
-// how a Wednesday stands (D.devoAck from the Apps Script): Noted, Pending, Overdue or Not asked yet, plus who it was before
+// how a Wednesday stands (D.devoAck from the server): Noted, Pending, Overdue or Not asked yet, plus who it was before
 function dvStatus(w,c){const e=(D.devoAck||{})[w],when=t=>t?whenText(new Date(t)):"";if(!c||!c.p)return "";
   if(!c.m)return '<span class="pill">Not in the band app</span>';
   if(!e||e.m!==c.m||!e.sentAt)return '<span class="pill">Not asked to tap Noted</span> <button type="button" class="lnk" data-dvask="'+w+'">Ask now</button>';
@@ -1904,7 +1911,7 @@ function renderMenu(){const box=$("menuArea");if(!box)return;const m=me();
 // Switch profile asks first: signing out forgets this phone's name (and PIN), so a stray tap shouldn't do it
 function switchSheet(){const m=me();if(!m){$("pick").hidden=false;return}
   openSheet(pageTop("Switch profile","Menu")+'<p><b>Are you sure you want to sign out?</b></p><p class="sub">This phone will forget '+esc(m.name)+'. You\'ll choose your name again'+(pinOkFor(who)?' and enter your PIN':'')+'.</p>'
-   +(onAppsScript?'<a class="btn brass" href="'+esc(D.form.quick)+'" target="_top" id="signOut">Yes, sign out</a>':'<button type="button" class="btn brass" id="signOut">Yes, sign out</button>')
+   +'<button type="button" class="btn brass" id="signOut">Yes, sign out</button>'
    +'<button type="button" class="btn" data-close>Cancel</button>',"switch")}
 const setCard=h=>'<section class="setcard">'+h+'</section>';
 function sizeSheet(){
@@ -1916,7 +1923,7 @@ function sizeSheet(){
    +(window.__bandInstall&&window.__bandInstall.need()?setCard('<div class="sec">Use as an app</div><div class="setrow"><span class="small">Put the band app on your Home Screen so it opens like an app and can send alerts.</span><button type="button" class="btn brass" id="instHow">Show me how</button></div>'):'')
    +(window.__bandPush&&!PC?setCard('<div class="sec">Alerts on this phone</div><div id="alertsBox"><p class="muted">Checking…</p></div>'):'')
    +'<p class="small muted">'+(window.__bandAppVer?'App version '+esc(window.__bandAppVer):'Band page')+'</p>'
-   +(window.__bandSrv&&window.__bandSrv().pilot?'<p class="small muted">Band server: '+(window.__bandSrv().on?'New':'Old')+'</p>':''),"size");
+   +(window.__bandSrv&&window.__bandSrv().pilot?'<p class="small muted">Band server: New</p>':''),"size");
   renderAlerts()}
 let alertBusy=false;
 function renderAlerts(msg){const box=$("alertsBox");if(!box||!window.__bandPush)return;
@@ -1972,7 +1979,7 @@ document.addEventListener("click",e=>{
   if(t.closest("#switchAsk")){switchSheet();return}
   if(t.closest("#dvOpen")){dvN=12;dvRoster();return}
   const so=t.closest("#signOut");if(so){store.set("band.who","");if(window.__bandPush)window.__bandPush.disable().catch(()=>{});try{localStorage.removeItem("band.pagepw")}catch(x){}
-    if(!onAppsScript){e.preventDefault();who="";$("who").value="";$("pickGo").disabled=true;closeSheet();$("pick").hidden=false;renderAll()}return}
+    e.preventDefault();who="";$("who").value="";$("pickGo").disabled=true;closeSheet();$("pick").hidden=false;renderAll();return}
   if(t.closest("[data-undo]")){undo();return}
   if(t.closest("[data-retry]")){retry();return}
 });
@@ -2004,7 +2011,7 @@ sel.innerHTML+=D.members.filter(m=>m.player||m.viewer).slice().sort((a,b)=>pickR
 sel.addEventListener("change",()=>{$("pickGo").disabled=!sel.value;pickErr("")});
 function pickDone(id){who=id;store.set("band.who",who);store.set("band.whoSince",D.pwSince||"");if(!(memberById(id)||{}).test)store.set("band.lastWho",id);$("pick").hidden=true;
   const seen=store.get("band.noted",{}),m=me();if(m)myNotes().forEach(n=>{if(seen[n.id]===n.v)markNoted(n)});   // notes read before picking a name
-  loadNotedFor();renderAll();sTo(0);if(window.__bandSrvDecide)window.__bandSrvDecide();if(window.__bandPush)window.__bandPush.resync();setTimeout(bmTry,300)}
+  renderAll();sTo(0);if(window.__bandPicked)window.__bandPicked();if(window.__bandPush)window.__bandPush.resync();setTimeout(bmTry,300)}
 // ---- role pick: start ----
 function pickErr(t){const el=$("pickErr");el.textContent=t;el.hidden=!t}
 // Anyone holding a role that needs a PIN (D.pinRoles) enters their PIN to get in, unless this phone already holds it.
@@ -2046,13 +2053,13 @@ function updText(){const v=window.__bandAppVer?"v"+window.__bandAppVer+" · ":""
   if(st&&st.checked)return v+(st.offline?"Offline · ":"Updated ")+whenText(new Date(st.checked));
   const t=new Date(D.updatedAt||"");return v+(isNaN(t)?(D.updated?"Updated "+D.updated:""):"Updated "+whenText(t))}
 (function renderTop(){setTop();setInterval(setTop,60000)})();
-function refreshNow(){if(window.__bandRefresh){const u=$("updNow"),b=$("refreshNow");if(u)u.textContent="Checking for updates…";if(b){b.disabled=true;setTimeout(()=>{b.disabled=false},30000)}window.__bandRefresh()}else if(onAppsScript){window.top.location.href=D.form.quick}else location.reload()}
+function refreshNow(){if(window.__bandRefresh){const u=$("updNow"),b=$("refreshNow");if(u)u.textContent="Checking for updates…";if(b){b.disabled=true;setTimeout(()=>{b.disabled=false},30000)}window.__bandRefresh()}else location.reload()}
 
 if(queue&&!queue.failed)setTimeout(flush,800);   // left over from last time the app was open
 // one-off: send notes this phone already marked Noted before the Bandmaster's record existed
 if(me()&&!store.get("band.notedSynced",false)){const seen=store.get("band.noted",{}),q=store.get("band.notedQ",[]);
   (D.notes||[]).forEach(n=>{if(seen[n.id]===n.v&&!q.some(y=>y.id===n.id))q.push({m:who,id:n.id,v:n.v})});store.set("band.notedQ",q);store.set("band.notedSynced",true)}
-setTimeout(flushNoted,1200);loadNotedFor();
+setTimeout(flushNoted,1200);
 renderAll();
 setTimeout(bmTry,300);   // v8.4: the Bandmaster's marks screen (?marks=<memberId>)
 window.__bandSafe=()=>!queue&&$("sheet").hidden&&$("pick").hidden;
@@ -2065,97 +2072,78 @@ function setUpd(){const u=$("updNow"),b=$("refreshNow"),st=window.__bandStatus||
 <script>
 (function(){
 "use strict";
-var API="https://script.google.com/macros/s/AKfycbyicvqPU2m1jZ4yLrbjZCFO2o-fEr2UdV1A44Wgd8dOGOhgwjMjfH__ndfWq8qbjNDX/exec",KK="band.k",KD="band.data";
-window.__bandAppVer="10.8";
+var KK="band.k",KD="band.data";
+window.__bandAppVer="10.9";
 var st={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 var $=function(id){return document.getElementById(id)};
 function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2)}).join("")})}
-// v9.6: a fallback from the new server this phone hasn't reported yet goes along as fb (srvNote below), until the Apps Script has answered
-function callOld(p){var fb=srvPend();if(fb)p=Object.assign({},p,{fb:fb,fbm:whoNow()});var q=Object.keys(p).map(function(k){return encodeURIComponent(k)+"="+encodeURIComponent(p[k])}).join("&");
-  return fetch(API+"?"+q,{redirect:"follow",cache:"no-store",keepalive:p.api==="send"||p.api==="noted"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
-    .then(function(r){if(fb&&r&&r.error!=="password"&&r.error!=="unavailable"&&srvPend()===fb)st.del(KFB);return r})}
-// ----- Phase 3 pilot: a member ticked "Use the new band server" in the Hub (data member.srv "new") talks to the new
-// band server (NEW) with a device token instead. Anything going wrong there sends the phone quietly back to the Apps
-// Script for 6 hours. Everyone else only ever calls the Apps Script, as before.
-var NEW="https://band-api.band-api.workers.dev",KS="band.srv",KTK="band.tok",KTM="band.tokM",KDN="band.srvDown",DOWN_MS=6*3600000;
-var EP={data:"/v1/data",send:"/v1/send",noted:"/v1/noted",reply:"/v1/reply",pin:"/v1/pin",setpin:"/v1/setpin",devo:"/v1/devo",sub:"/v1/push/subscribe",unsub:"/v1/push/unsubscribe",marksPut:"/v1/marks/put",marksList:"/v1/marks/list"};
-// v9.6: for the Hub's migration tracker. The first failure not yet reported is kept as "<member>|<ms>|<why>" and callOld
-// sends it. A failed sign-in (tried again at every data load) is noted once an hour at most.
-var KFB="band.srvFb",KFT="band.srvFbAt";
-function srvPend(){var f=(st.get(KFB)||"").split("|");return f.length===3&&f[0]&&f[0]===whoNow()?f[1]+"|"+f[2]:""}
-function srvNote(why){if(navigator.onLine===false||srvPend()||!whoNow())return;var now=Date.now();
-  if(/^signin/.test(why)){if(now-(+st.get(KFT)||0)<3600000)return;st.set(KFT,String(now))}
-  st.set(KFB,whoNow()+"|"+now+"|"+String(why||"failed").replace(/[^A-Za-z0-9 .-]/g,"").slice(0,40))}
+// ----- the band server -----
+// Everything the app asks for goes to the band server, and nowhere else. A phone signs in with the band password's hash
+// (band.k) and its member, and keeps the device token it gets (band.tok, for the member in band.tokM). Until a name is
+// chosen there is no member, so the data comes from /v1/auth/data with the hash alone.
+// Phones that were still on the old Apps Script server have the hash and the member but no token: the first request signs them
+// in, with nothing to type, and their alerts move over in resync (below).
+var API="https://band-api.band-api.workers.dev",KTK="band.tok",KTM="band.tokM";
+var EP={data:"/v1/data",send:"/v1/send",noted:"/v1/noted",reply:"/v1/reply",msg:"/v1/msg",music:"/v1/music",pin:"/v1/pin",setpin:"/v1/setpin",devo:"/v1/devo",sub:"/v1/push/subscribe",unsub:"/v1/push/unsubscribe",marksPut:"/v1/marks/put",marksList:"/v1/marks/list"};
+["band.srvDown","band.srvFb","band.srvFbAt"].forEach(st.del);   // left by the versions that could go back to the old server
 function whoNow(){try{return JSON.parse(localStorage.getItem("band.who")||'""')||""}catch(e){return ""}}
-function onNew(){return !!NEW&&st.get(KS)==="new"&&!!st.get(KTK)&&st.get(KTM)===whoNow()}
 // v9.9: a request the phone itself cut off (the app reloading to update, or put in the background or closed) isn't the
-// new server failing. Dave's phone fell back twice that way the first time it opened after an update.
-var srvLeaving=false,srvInFlight=0,srvMissAt=0,MISS_MS=120000;
+// server failing, so it isn't tried again.
+var srvLeaving=false,srvInFlight=0;
 if(typeof window.addEventListener==="function"){window.addEventListener("pagehide",function(){srvLeaving=true});window.addEventListener("pageshow",function(){srvLeaving=false})}
 function srvCutOff(){return srvLeaving||(typeof document!=="undefined"&&document.visibilityState==="hidden")}
 window.__bandSrvLeave=function(){srvLeaving=true};
 window.__bandSrvIdle=function(){return srvInFlight===0};
-// v9.9: one sign-in at a time. The data load and the music marks used to sign in together, so every phone that moved
-// made two device tokens (2 sign-ins and 2 phones in the Hub's migration tracker).
-var signP=null;
-function signIn(){if(signP)return signP;var m=whoNow(),k=st.get(KK)||"";if(!NEW||!m||!k)return Promise.resolve(false);
-  var done=function(v){signP=null;return v};
-  signP=fetch(NEW+"/v1/auth/device",{method:"POST",cache:"no-store",headers:{"content-type":"application/json"},body:JSON.stringify({k:k,m:m})})
-    .then(function(r){return r.json()}).then(function(r){if(r&&r.ok&&r.token){st.set(KTK,r.token);st.set(KTM,m);return true}srvNote("signin "+((r&&r.error)||"failed"));return false})
-    .catch(function(){if(!srvCutOff())srvNote("signin no answer");return false}).then(done);
-  return signP}
-function callNew(p){var b={};Object.keys(p).forEach(function(x){if(x!=="api"&&x!=="k"&&x!=="m")b[x]=p[x]});
-  var go=function(){var o={cache:"no-store",headers:{authorization:"Bearer "+(st.get(KTK)||"")},keepalive:p.api==="send"||p.api==="noted"};
-    if(p.api!=="data"){o.method="POST";o.headers["content-type"]="application/json";o.body=JSON.stringify(b)}
-    return fetch(NEW+EP[p.api],o)};
-  srvInFlight++;var end=function(){srvInFlight--};
-  // a 401 means sign in again (once); if that fails too, the phone goes back to the Apps Script
-  var r=go().then(function(r){if(r.status!==401)return r;return signIn().then(function(ok){if(!ok)throw new Error("signin");return go()})})
-    .then(function(r){if(r.status===401||r.status>=500)throw new Error("HTTP "+r.status);return r.json()})
-    .then(function(v){srvMissAt=0;return v});
-  r.then(end,end);return r}
-function srvDown(e){var w=String((e&&e.message)||"");if(w!=="signin")srvNote(/^HTTP /.test(w)?w:"no answer");st.set(KDN,String(Date.now()));leaveNew()}
-// v9.9: whether a failure on the new server should move the phone back to the Apps Script. Server errors (HTTP 5xx) and
-// a failed sign-in do at once. A request that got no answer only does when it happens again within 2 minutes: one
-// on its own is a dropped connection far more often than the server being down. Cut off by the phone: never.
-function srvGiveUp(e){if(navigator.onLine===false||srvCutOff())return false;var w=String((e&&e.message)||"");
-  if(w==="signin"||/^HTTP /.test(w))return true;var now=Date.now();
-  if(srvMissAt&&now-srvMissAt<MISS_MS){srvMissAt=0;return true}srvMissAt=now;return false}
-// reads fall back to the Apps Script at once; a write that failed isn't sent twice: it fails, and the next try goes to the Apps Script
-// v7.3: a phone that is offline (navigator.onLine false) stays on the new server: nothing there is wrong, and moving
-// servers offline used to drop its alerts.
-// v9.9: only when srvGiveUp says so. A data load that got no answer once is tried again here after 1.5 seconds (a second
-// miss then moves the phone); a write that got none just fails, as before, and stays on the new server.
-function call(p){if(!onNew()||!EP[p.api])return callOld(p);
-  var down=function(e){srvDown(e);if(p.api==="data")return callOld(p);throw e};
-  var fail=function(e){if(srvGiveUp(e))return down(e);throw e};
-  return callNew(p).catch(function(e){
-    if(srvGiveUp(e))return down(e);
-    if(p.api!=="data"||navigator.onLine===false||srvCutOff())throw e;
-    return new Promise(function(ok){setTimeout(ok,1500)}).then(function(){return onNew()?callNew(p).catch(fail):callOld(p)})})}
-// after every data load, and (v7.5) as soon as a name is picked: move this phone to or from the new server as the Hub's
-// tick says for whoever is signed in. While nobody is (the name list after Switch profile), nothing changes: before v7.5 a
-// data load there took the phone off the new server, and picking a name didn't look again until the next data load.
-var srvBusy=false;
-function srvDecide(d){if(!NEW||srvBusy||!whoNow())return;var me=(d&&d.members||[]).filter(function(x){return x.id===whoNow()})[0];var want=!!(me&&me.srv==="new");
-  window.__bandSrvPilot=want;
-  if(want&&!onNew()){if(Date.now()-(+st.get(KDN)||0)<DOWN_MS)return;srvBusy=true;
-    signIn().then(function(ok){if(!ok)return;st.set(KS,"new");return movePush("old")}).catch(function(){}).then(function(){srvBusy=false})}
-  else if(!want&&st.get(KS)==="new")leaveNew()}
-function leaveNew(){var was=onNew();st.del(KS);var done=function(){st.del(KTK);st.del(KTM)};
-  (was?movePush("new"):Promise.resolve()).catch(function(){}).then(done,done)}
-// v8.4: music marks go only to the new server, with this phone's device token (signing in first if it has none),
-// never to the Apps Script, and a failure never moves the phone off the new server: the app keeps them and tries again.
-window.__bandMarks=function(kind,b){if(!NEW)return Promise.reject(new Error("no server"));if(navigator.onLine===false)return Promise.reject(new Error("offline"));
-  var p=Object.assign({},b,{api:kind==="list"?"marksList":"marksPut"});
-  var ready=st.get(KTK)&&st.get(KTM)===whoNow()?Promise.resolve(true):signIn();
-  return ready.then(function(ok){if(!ok)throw new Error("signin");return callNew(p)})};
-window.__bandSrv=function(){return {pilot:!!window.__bandSrvPilot,on:onNew()}};
-// v7.6: picking a name, or Refresh now, also ends the 6-hour hold a server error put on this phone, so a fault seen
-// once (perhaps under another profile) doesn't keep every profile on the old server for hours
-function srvRetry(){st.del(KDN)}
-window.__bandSrvDecide=function(){srvRetry();srvDecide(window.__BAND_DATA__)};
-// sending from the page goes through the same API, shaped like google.script.run
+function track(p){srvInFlight++;var end=function(){srvInFlight--};p.then(end,end);return p}
+function post(path,b,tok,keep){var h={"content-type":"application/json"};if(tok)h.authorization="Bearer "+tok;
+  return fetch(API+path,{method:"POST",cache:"no-store",headers:h,keepalive:!!keep,body:JSON.stringify(b)})}
+// The token of the member in use is kept on the phone. One for somebody else (checking a PIN before the name is chosen, or a
+// Noted tap left from the last profile) is only kept while the app is open, so it never replaces the signed-in member's.
+var toks={};
+function tokFor(m){return m?toks[m]||(st.get(KTM)===m&&st.get(KTK))||"":""}
+function keepTok(m){if(toks[m]){st.set(KTK,toks[m]);st.set(KTM,m)}}
+// v9.9: one sign-in at a time for each member. The data load and the music marks used to sign in together, so a phone made two
+// device tokens. Gives {tok}, or {error} with the server's reason. Fails (throws) when there was no answer.
+var signP={};
+function signIn(m){if(signP[m])return signP[m];var k=st.get(KK)||"";
+  if(!m||!k)return Promise.resolve({error:m?"password":"member"});
+  var p=signP[m]=post("/v1/auth/device",{k:k,m:m}).then(function(r){return r.json().then(function(j){
+    if(j&&j.ok&&j.token){toks[m]=j.token;if(m===whoNow()||m===st.get(KTM))keepTok(m);return {tok:j.token}}
+    // only the server's own 401 means the band password is wrong: anything else must never sign the phone out
+    var w=(j&&j.error)||"HTTP "+r.status;return {error:w==="password"&&r.status!==401?"unavailable":w}})});
+  var done=function(){delete signP[m]};p.then(done,done);return p}
+// One request as member m. A 401 means the token has ended: the server did nothing, so sign in again (once) and ask again.
+// Any other failure is never sent again from here: a write that got no answer may have arrived. An error with .why is
+// a refused sign-in.
+function ask(p,m){var b={};Object.keys(p).forEach(function(x){if(x!=="api"&&x!=="k"&&x!=="m")b[x]=p[x]});
+  var go=function(t){return p.api==="data"?fetch(API+EP.data,{cache:"no-store",headers:{authorization:"Bearer "+t}}):post(EP[p.api],b,t,p.api==="send"||p.api==="noted")};
+  var fresh=function(){return signIn(m).then(function(s){if(s.tok)return s.tok;var e=new Error(s.error);e.why=s.error;throw e})};
+  var had=tokFor(m);
+  return (had?Promise.resolve(had):fresh()).then(go)
+    .then(function(r){if(r.status!==401||!had)return r;var t=tokFor(m);return (t&&t!==had?Promise.resolve(t):fresh()).then(go)})
+    .then(function(r){if(r.status===401||r.status>=500){var e=new Error("HTTP "+r.status);e.http=r.status;throw e}return r.json()})}
+var badPw=function(){return {ok:false,error:"password"}};
+// the band data with only the password: while no name is chosen, and for a member who has left the band (so the name list shows).
+// Too many wrong passwords (429) or the server not ready (503) come back as an error that isn't "password".
+function dataByPw(k){return post("/v1/auth/data",{k:k}).then(function(r){return r.json().then(function(j){
+  if(j&&j.ok&&j.data)return j;var w=(j&&j.error)||"HTTP "+r.status;return {ok:false,error:w==="password"&&r.status!==401?"unavailable":w,wait:j&&j.wait}})})}
+function getData(k,m){
+  if(!k&&!tokFor(m))return Promise.resolve(badPw());   // a new phone: ask for the password, without counting a wrong one on the server
+  var once=function(){if(!m)return dataByPw(k);
+    return ask({api:"data"},m).catch(function(e){if(e.why==="password")return badPw();if(e.why==="member")return dataByPw(k);throw e})};
+  // v9.9: a load that got no answer is tried once more after 1.5 seconds: one on its own is a dropped connection far more often
+  // than the server being down. If that fails too, the app shows its saved copy and tries again at later loads.
+  return once().catch(function(e){if(e.why||e.http||navigator.onLine===false||srvCutOff())throw e;
+    return new Promise(function(ok){setTimeout(ok,1500)}).then(once)})}
+function call(p){if(p.api==="data")return track(getData(p.k||"",p.m||""));
+  return track(ask(p,p.m||whoNow()).catch(function(e){if(e.why==="password")return badPw();throw e}))}
+// v8.4: the music marks: any failure (a refused sign-in too) throws, and the app keeps them and tries again
+window.__bandMarks=function(kind,b){if(navigator.onLine===false)return Promise.reject(new Error("offline"));
+  return track(ask(Object.assign({},b,{api:kind==="list"?"marksList":"marksPut"}),whoNow()))};
+window.__bandSrv=function(){var d=window.__BAND_DATA__,m=(d&&d.members||[]).filter(function(x){return x.id===whoNow()})[0];return {pilot:!!(m&&m.srv==="new")}};
+// as soon as a name is picked: sign that member in, so the first thing they tap doesn't wait for it
+window.__bandPicked=function(){var m=whoNow();if(toks[m])keepTok(m);else if(m&&!tokFor(m))track(signIn(m)).catch(function(){})};
+// sending from the page goes through the same API
 function mk(ok,fail){return{withSuccessHandler:function(f){return mk(f,fail)},withFailureHandler:function(f){return mk(ok,f)},
   sendFromPage:function(n,d,id,note,mid){call({api:"send",k:st.get(KK)||"",n:n,d:d,id:id,note:note||"",m:mid||""}).then(function(r){
     if(r&&r.ok){ok&&ok({title:r.title,body:r.body});setTimeout(check,1500)}else{fail&&fail(new Error((r&&r.error)||"failed"))}}).catch(function(e){fail&&fail(e)})},
@@ -2184,7 +2172,7 @@ function check(){if(busy)return;busy=true;var k=st.get(KK)||"";var first=!booted
   if(first)gate("Opening…","Getting the latest band details. The first time can take up to 30 seconds.",false,"",false);
   else status({checking:true,checked:+st.get(KT)||0});
   call({api:"data",k:k,m:whoNow()}).then(function(r){
-    if(r&&r.ok){var t=Date.now();st.set(KD,JSON.stringify(r.data));st.set(KT,String(t));srvDecide(r.data);
+    if(r&&r.ok){var t=Date.now();st.set(KD,JSON.stringify(r.data));st.set(KT,String(t));
       if(first){window.__bandStatus={checked:t};boot(r.data)}else{apply(r.data);status({checked:t})}
       if(window.__bandMarksLoad)try{window.__bandMarksLoad()}catch(e){}return}
     if(r&&r.error==="password"){st.del(KK);st.del(KD);if(booted){location.reload();return}askPw(k?"The password has changed. Please enter the new one.":"");return}
@@ -2197,7 +2185,7 @@ function start(){
   var c=st.get(KD);
   if(c&&st.get(KK)!==null){try{window.__bandStatus={checking:true};boot(JSON.parse(c))}catch(e){}}
   check()}
-window.__bandRefresh=function(){srvRetry();return check()};
+window.__bandRefresh=check;
 // Pull down from the top of the page to refresh, like other phone apps.
 (function(){var el=$("ptr"),y0=null,dy=0,PULL=70;
   function blocked(){return !booted||!$("gate").hidden||!$("pick").hidden||!$("sheet").hidden||(window.scrollY||$("scr").scrollTop)>0}
@@ -2226,7 +2214,7 @@ function safeNow(){return !window.__bandSafe||window.__bandSafe()}
 function doUpdate(v){var a=st.get(KUA)||"";var now=Date.now();
   if(a.split("|")[0]===v&&now-(+a.split("|")[1]||0)<600000){$("updbar").hidden=false;return}   // tried in the last 10 minutes, let them tap
   st.set(KUA,v+"|"+now);st.set(KU,v);
-  // v9.9: wait (up to 10 seconds) for any request to the new server to finish, so the reload doesn't cut it off
+  // v9.9: wait (up to 10 seconds) for any request to finish, so the reload doesn't cut it off
   var go=function(){var t0=Date.now();(function w(){if(!window.__bandSrvIdle()&&Date.now()-t0<10000){setTimeout(w,250);return}
     window.__bandSrvLeave();location.reload()})()};
   var sw=("serviceWorker" in navigator)?navigator.serviceWorker.getRegistration().then(function(r){return r&&r.update()}).catch(function(){}):Promise.resolve();
@@ -2239,28 +2227,35 @@ $("updGo").addEventListener("click",function(){$("updGo").disabled=true;$("updGo
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){doUpdate(j.v||"")},function(){location.reload()})});
 function updatedToast(){if(st.get(KU)===window.__bandAppVer){st.del(KU);st.del(KUA);setTimeout(function(){if(window.__bandToast)window.__bandToast("App updated to version "+window.__bandAppVer)},600)}}
 
-// ----- alerts (web push straight from the band's Apps Script) -----
+// ----- alerts (web push from the band server) -----
 var KP="band.push";
 function b64ToU8(s){s=s.replace(/-/g,"+").replace(/_/g,"/");s+="===".slice((s.length+3)%4);var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 function pushPrefs(){try{return JSON.parse(st.get(KP)||"null")}catch(e){return null}}
 function reg(){return navigator.serviceWorker.ready}
 function sendSub(sub,prefs,quiet){var j=sub.toJSON();var on=Object.keys(prefs).filter(function(k){return prefs[k]}).join(",");
-  var q={api:"sub",k:st.get(KK)||"",m:whoNow(),ep:j.endpoint,p:j.keys.p256dh,a:j.keys.auth,prefs:on};if(!quiet)q.test="1";
+  var q={api:"sub",m:whoNow(),ep:j.endpoint,p:j.keys.p256dh,a:j.keys.auth,prefs:on};if(!quiet)q.test="1";
   return call(q).then(function(r){if(!r||!r.ok)throw new Error((r&&r.error)||"failed")})}
-// the key phones subscribe with: the new server's own (it may differ from the Apps Script's), or the Apps Script's from the data
-function pushKey(isNew){if(!isNew)return Promise.resolve((window.__BAND_DATA__||{}).vapid||"");
-  return fetch(NEW+"/v1/push/key",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){return (j&&j.ok&&j.key)||""})}
-// Moving servers with alerts on: unsubscribe from the server being left (api=unsub or /v1/push/unsubscribe), drop the
-// phone's subscription, and subscribe again with the other server's key and on that server, so alerts come from one only.
-// Called after the switch (from = the server being left). v7.3: the other server's key is fetched BEFORE anything is
-// dropped, so a failed fetch leaves the phone's alerts as they were; and if subscribing again fails, resync (below)
-// subscribes the phone again next time the app opens, instead of leaving alerts off.
-function movePush(from){var p=pushPrefs();if(!p||!("serviceWorker" in navigator))return Promise.resolve();
-  return reg().then(function(r){return r.pushManager.getSubscription().then(function(sub){if(!sub)return;var ep=sub.toJSON().endpoint;
-    return pushKey(onNew()).then(function(key){if(!key)throw new Error("no key");
-      var un=from==="new"?callNew({api:"unsub",ep:ep}):callOld({api:"unsub",k:st.get(KK)||"",ep:ep});
-      return un.catch(function(){}).then(function(){return sub.unsubscribe()}).then(function(){
-        return r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64ToU8(key)})}).then(function(s){return sendSub(s,p,true)})})})})}
+// the key phones subscribe with: the band server's own
+function pushKey(){return fetch(API+"/v1/push/key",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.ok||!j.key)throw new Error("no key");return j.key})}
+// Is this phone's subscription one the band server can send to? KPS says so once it has been checked. Before that, one made with
+// another key isn't, and nor is one from a phone that was on the old Apps Script server (no band.srv "new"), whatever its key:
+// a new address there also stops that server's alerts, so none comes twice.
+var KPS="band.pushSrv",KS="band.srv";
+function subOurs(sub,key){if(st.get(KPS)==="1")return true;if(st.get(KS)!=="new")return false;
+  var a=sub.options&&sub.options.applicationServerKey;if(!a)return true;   // an older phone doesn't say which key
+  a=new Uint8Array(a);var b=b64ToU8(key);if(a.length!==b.length)return false;for(var i=0;i<a.length;i++)if(a[i]!==b[i])return false;return true}
+// Tells the band server about this phone's subscription, making or replacing it first if needed. v7.3: the key is fetched BEFORE
+// anything is dropped, so a failed fetch leaves the phone's alerts as they were; and if subscribing again fails, resync (below)
+// does it again next time the app opens, instead of leaving alerts off. One at a time, so two can't undo each other.
+var pushP=Promise.resolve();
+function inTurn(f){var p=pushP.then(f,f);pushP=p.catch(function(){});return p}
+function subscribeHere(r,sub,prefs,quiet){
+  if(sub&&st.get(KPS)==="1")return sendSub(sub,prefs,quiet);
+  return pushKey().then(function(key){var make=function(){return r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64ToU8(key)})};
+    if(!sub)return make();if(subOurs(sub,key))return sub;
+    return call({api:"unsub",m:whoNow(),ep:sub.toJSON().endpoint}).catch(function(){}).then(function(){return sub.unsubscribe()}).then(make)})
+    .then(function(s){return sendSub(s,prefs,quiet)}).then(function(){st.set(KPS,"1");st.del(KS)})}
+function withSub(f){return inTurn(function(){return reg().then(function(r){return r.pushManager.getSubscription().then(function(sub){return f(r,sub)})})})}
 window.__bandPush={
   state:function(){var ok="serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
     var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -2268,28 +2263,26 @@ window.__bandPush={
     if(Notification.permission==="denied")return Promise.resolve({reason:"denied"});
     return reg().then(function(r){return r.pushManager.getSubscription()}).then(function(sub){var p=pushPrefs();return {on:!!(sub&&p),prefs:p||{notes:true,music:true,noted:true}}})},
   enable:function(prefs){return Notification.requestPermission().then(function(perm){if(perm!=="granted")throw new Error("denied");
-      return pushKey(onNew()).then(function(key){if(!key)throw new Error("no key");return reg().then(function(r){return r.pushManager.getSubscription().then(function(s){return s||r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64ToU8(key)})})})})})
-    .then(function(sub){return sendSub(sub,prefs).then(function(){st.set(KP,JSON.stringify(prefs))})})},
-  setPrefs:function(prefs){return reg().then(function(r){return r.pushManager.getSubscription()}).then(function(sub){if(!sub)throw new Error("off");
-    var j=sub.toJSON(),on=Object.keys(prefs).filter(function(k){return prefs[k]}).join(",");
-    return call({api:"sub",k:st.get(KK)||"",m:whoNow(),ep:j.endpoint,p:j.keys.p256dh,a:j.keys.auth,prefs:on}).then(function(r){if(!r||!r.ok)throw new Error("failed");st.set(KP,JSON.stringify(prefs))})})},
-  disable:function(){st.del(KP);if(!("serviceWorker" in navigator))return Promise.resolve();
-    return reg().then(function(r){return r.pushManager.getSubscription()}).then(function(sub){if(!sub)return;var ep=sub.toJSON().endpoint;
-      return call({api:"unsub",k:st.get(KK)||"",ep:ep}).catch(function(){}).then(function(){return sub.unsubscribe()})})},
-  // v7.3: alerts were turned on here but the phone has lost its subscription (a server move that failed part way, or the
-  // phone dropped it): subscribe again quietly, with no test alert, as long as alerts are still allowed for the app.
-  resync:function(){var p=pushPrefs();if(!p||!("serviceWorker" in navigator)||!("PushManager" in window))return Promise.resolve();
-    return reg().then(function(r){return r.pushManager.getSubscription().then(function(sub){if(sub)return window.__bandPush.setPrefs(p);
-      if(!("Notification" in window)||Notification.permission!=="granted")return;
-      return pushKey(onNew()).then(function(key){if(!key)throw new Error("no key");
-        return r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64ToU8(key)})}).then(function(s){return sendSub(s,p,true)})})}).catch(function(){})}
+      return withSub(function(r,sub){return subscribeHere(r,sub,prefs)})}).then(function(){st.set(KP,JSON.stringify(prefs))})},
+  setPrefs:function(prefs){return withSub(function(r,sub){if(!sub)throw new Error("off");return subscribeHere(r,sub,prefs,true)}).then(function(){st.set(KP,JSON.stringify(prefs))})},
+  // signing out clears the name first, so the subscription is taken off with the token of whoever was signed in
+  disable:function(){var m=whoNow()||st.get(KTM)||"";st.del(KP);if(!("serviceWorker" in navigator))return Promise.resolve();
+    return withSub(function(r,sub){if(!sub)return;
+      return call({api:"unsub",m:m,ep:sub.toJSON().endpoint}).catch(function(){}).then(function(){return sub.unsubscribe()})})},
+  // each time the app opens: send the saved choices again. It also moves a subscription from the old server, and (v7.3) subscribes
+  // again when alerts were turned on here but the phone has lost its subscription (a move that failed part way, or the phone
+  // dropped it): quietly, with no test alert, and only while alerts are still allowed for the app.
+  resync:function(){if(!whoNow()||!pushPrefs()||!("serviceWorker" in navigator)||!("PushManager" in window))return Promise.resolve();
+    return withSub(function(r,sub){var p=pushPrefs();if(!p)return;   // turned off while this waited its turn
+      if((!sub||st.get(KPS)!=="1")&&(!("Notification" in window)||Notification.permission!=="granted"))return;
+      return subscribeHere(r,sub,p,true)}).catch(function(){})}
 };
 $("gRetry").addEventListener("click",check);
 $("gForm").addEventListener("submit",function(ev){ev.preventDefault();var pw=$("gPw").value.trim();if(!pw)return;
   $("gGo").disabled=true;$("gErr").textContent="Checking…";
   sha(pw).then(function(h){return call({api:"data",k:h}).then(function(r){
     if(r&&r.ok){var t=Date.now();st.set(KK,h);st.set(KD,JSON.stringify(r.data));st.set(KT,String(t));$("gPw").value="";window.__bandStatus={checked:t};boot(r.data);return}
-    $("gErr").textContent=(r&&r.error==="password")?"That password is not right. Try again.":"Something went wrong. Try again."})})
+    $("gErr").textContent=(r&&r.error==="password")?"That password is not right. Try again.":(r&&r.error==="locked")?"Too many tries. Wait a few minutes, then try again.":"Something went wrong. Try again."})})
   .catch(function(){$("gErr").textContent="Couldn't connect. Check your connection and try again."})
   .then(function(){$("gGo").disabled=false})});
 // tip on how to add the app to the home screen (also shown from Settings > Use as an app)
