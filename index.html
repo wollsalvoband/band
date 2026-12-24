@@ -27,10 +27,10 @@
 @font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:800;font-display:swap;src:url(font-atkinson-next-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:800;font-display:swap;src:url(font-atkinson-next-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* v2 layout: in-flow header, three views (This week, My dates, Announcements) switched by a fixed bottom tab bar. Large type for older eyes, rem-based so the Text size setting scales everything. */
-:root{--fs:17px;--bg:#f1f3f7;--surface:#ffffff;--ink:#0f1629;--muted:#36415c;--line:#cfd5e1;--line-strong:#9aa3b8;--navy:#22305a;--on-navy:#ffffff;--brass:#8f620f;--on-brass:#ffffff;--brass-soft:#f4e8cf;--ok:#17673a;--ok-soft:#dcf1e3;--bad:#a8231b;--bad-soft:#fbe1de;--wait:#6e4a00;--wait-soft:#fdefc3;--focus:#1f5fd6;--scrim:rgba(8,12,22,.55);--off:#e4e6eb;--off-ink:#3f4757;--ev:#5b3a9e;--ev-soft:#ece5f8;--off-line:#a9b0bd;
+:root{--fs:17px;--bg:#f1f3f7;--surface:#ffffff;--ink:#0f1629;--muted:#36415c;--line:#cfd5e1;--line-strong:#9aa3b8;--navy:#22305a;--on-navy:#ffffff;--brass:#8f620f;--brass-ink:#6d4a14;--on-bad:#fff;--on-brass:#ffffff;--brass-soft:#f4e8cf;--ok:#17673a;--ok-soft:#dcf1e3;--bad:#a8231b;--bad-soft:#fbe1de;--wait:#6e4a00;--wait-soft:#fdefc3;--focus:#1f5fd6;--scrim:rgba(8,12,22,.55);--off:#e4e6eb;--off-ink:#3f4757;--ev:#5b3a9e;--ev-soft:#ece5f8;--off-line:#a9b0bd;
 --f-body:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11151f;--surface:#1b2130;--ink:#f1f3f8;--muted:#c2cadb;--line:#363f55;--line-strong:#59637c;--navy:#aebde9;--on-navy:#11151f;--brass:#e3b45c;--on-brass:#1b1406;--brass-soft:#3a2f18;--ok:#86d8a6;--ok-soft:#173424;--bad:#f39a90;--bad-soft:#3d1d1a;--wait:#f2cf6a;--wait-soft:#3a3014;--focus:#8db4ff;--scrim:rgba(0,0,0,.65);--off:#2a2f3b;--off-ink:#c2cadb;--ev:#c7b2f0;--ev-soft:#2c2342;--off-line:#59637c;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#11151f;--surface:#1b2130;--ink:#f1f3f8;--muted:#c2cadb;--line:#363f55;--line-strong:#59637c;--navy:#aebde9;--on-navy:#11151f;--brass:#e3b45c;--on-brass:#1b1406;--brass-soft:#3a2f18;--ok:#86d8a6;--ok-soft:#173424;--bad:#f39a90;--bad-soft:#3d1d1a;--wait:#f2cf6a;--wait-soft:#3a3014;--focus:#8db4ff;--scrim:rgba(0,0,0,.65);--off:#2a2f3b;--off-ink:#c2cadb;--ev:#c7b2f0;--ev-soft:#2c2342;--off-line:#59637c;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11151f;--surface:#1b2130;--ink:#f1f3f8;--muted:#c2cadb;--line:#363f55;--line-strong:#59637c;--navy:#aebde9;--on-navy:#11151f;--brass:#e3b45c;--brass-ink:#e3b45c;--on-bad:#2b0b08;--on-brass:#1b1406;--brass-soft:#3a2f18;--ok:#86d8a6;--ok-soft:#173424;--bad:#f39a90;--bad-soft:#3d1d1a;--wait:#f2cf6a;--wait-soft:#3a3014;--focus:#8db4ff;--scrim:rgba(0,0,0,.65);--off:#2a2f3b;--off-ink:#c2cadb;--ev:#c7b2f0;--ev-soft:#2c2342;--off-line:#59637c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11151f;--surface:#1b2130;--ink:#f1f3f8;--muted:#c2cadb;--line:#363f55;--line-strong:#59637c;--navy:#aebde9;--on-navy:#11151f;--brass:#e3b45c;--brass-ink:#e3b45c;--on-bad:#2b0b08;--on-brass:#1b1406;--brass-soft:#3a2f18;--ok:#86d8a6;--ok-soft:#173424;--bad:#f39a90;--bad-soft:#3d1d1a;--wait:#f2cf6a;--wait-soft:#3a3014;--focus:#8db4ff;--scrim:rgba(0,0,0,.65);--off:#2a2f3b;--off-ink:#c2cadb;--ev:#c7b2f0;--ev-soft:#2c2342;--off-line:#59637c;color-scheme:dark}
 html{font-size:var(--fs);-webkit-text-size-adjust:100%;scrollbar-gutter:stable}   /* same width on every tab, scrollbar or not, so the tab bar doesn't shift */
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -101,7 +101,7 @@ article.dc.hl{outline:4px solid var(--brass);outline-offset:2px}
 .msg .sub{margin:0;color:var(--muted)}
 .msg{background:var(--brass-soft);border:2px solid color-mix(in srgb,var(--brass) 45%,transparent);border-radius:16px;padding:14px;display:grid;gap:10px}
 .msg.read{background:var(--surface);border-color:var(--line)}
-.msg .from{font-weight:700;color:var(--brass);font-size:.92rem}
+.msg .from{font-weight:700;color:var(--brass-ink);font-size:.92rem}
 /* app v10.3: the Messages tab. Message the Bandmaster, the box to type in, and the member's own sent messages */
 #msgNew:empty{display:none}
 .btn svg.mi{width:24px;height:24px;flex:none}
@@ -117,7 +117,7 @@ article.dc.hl{outline:4px solid var(--brass);outline-offset:2px}
 .msg .nt{font-size:1.05rem;white-space:pre-wrap;overflow-wrap:anywhere}
 .msg .nt a{color:var(--navy)}
 .msg .nt .fpp{font-size:1.2rem}
-.more{font-size:.92rem;color:var(--muted)}
+#noteTop .btn.wide{margin-top:10px}
 /* date card */
 .dc{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:12px;min-width:0}
 /* grid children shrink to the phone's width: a long word or link in a card wraps instead of widening the whole list */
@@ -317,6 +317,64 @@ ol.mp li.band .mbtns{margin-top:8px}ol.mp li.band .mbtns .musb{margin-top:0}
 .mkc p{margin:0;font-size:1.15rem;font-weight:700}
 .mkc .btn.red{background:var(--bad);border-color:var(--bad);color:var(--surface)}
 /* ---- music reader css: end ---- */
+/* ---- the music page on an iPad (#mw, mw in the script): the date's list on the left, the player's music on top and its words below.
+   Tablets only: 700px or wider, 600px or taller, and never a PC. The music itself is the reader above (#mv), put in its place here.
+   Classes on <html>: mwon = open, mwsm = music showing, mwsw = words showing, mwhide = the list hidden (sideways), mwpeek = the list slid in (upright) */
+.mwgo{display:none}
+@media (min-width:700px) and (min-height:600px){
+:root:not(.pc) .mwgo{display:flex}
+:root:not(.pc) .hdr-in,:root:not(.pc) .updin,:root:not(.pc) #v-week{max-width:1240px}
+:root:not(.pc) #week{grid-template-columns:repeat(2,minmax(0,1fr))}
+:root:not(.pc) #week>.vbar,:root:not(.pc) #week>p,:root:not(.pc) #week>article:only-child{grid-column:1/-1}
+:root:not(.pc) #week>article{align-content:start}
+}
+.mwon{--mwl:0px;--mwp:70px;--mwf:calc(100% + var(--vg,0px));--mwr:.575}
+.mwl,.mww,.mwe{position:fixed;background:var(--surface);color:var(--ink)}
+.mwe{inset:0;bottom:calc(0px - var(--vg,0px));z-index:28;padding-left:var(--mwl);display:flex;flex-direction:column}
+.mwe p{margin:auto;padding:24px;color:var(--muted);font-weight:700;font-size:1.15rem;text-align:center}
+.mwl{left:0;top:0;height:var(--mwf);width:min(390px,86vw);z-index:34;display:flex;flex-direction:column;border-right:2px solid var(--line);transform:translateX(-102%);visibility:hidden;transition:transform .2s,visibility .2s}
+.mwpeek .mwl{transform:none;visibility:visible;box-shadow:0 0 40px rgba(0,0,0,.35)}
+.mws{position:fixed;inset:0;bottom:calc(0px - var(--vg,0px));z-index:33;background:var(--scrim);display:none}.mwpeek .mws{display:block}
+.mwlh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px max(12px,env(safe-area-inset-left,0px));border-bottom:2px solid var(--line)}
+.mwlh b{display:block;font:800 1.3rem/1.15 var(--f-body)}.mwlh span{color:var(--muted);font-size:.95rem;line-height:1.2;display:block;overflow-wrap:anywhere}.mwlh>div{min-width:0}
+.mwls{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:4px 12px calc(16px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));display:grid;gap:10px;align-content:start}
+.mwls h3{margin:8px 0 0;font:800 1rem/1.2 var(--f-body);color:var(--brass)}
+.mwpl{padding:4px 14px;color:var(--muted);font-weight:700;overflow-wrap:anywhere}.mwpl span{font-weight:400;font-size:.9rem;margin-left:8px}
+.mwc{border:2px solid var(--line);border-radius:14px;padding:10px 12px 12px;min-width:0;overflow-wrap:anywhere}
+.mwc.on{border-color:var(--navy);background:color-mix(in srgb,var(--navy) 10%,var(--surface))}
+.mwc b{display:block;font:800 1.08rem/1.25 var(--f-body)}.mwc small{display:block;color:var(--muted);font-size:.88rem;line-height:1.3}
+.mwc .mwt{color:var(--brass);font-weight:700}
+.mwbt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.mwb{appearance:none;position:relative;min-width:0;min-height:48px;padding:0 4px;border:2px solid var(--navy);border-radius:12px;background:var(--surface);color:var(--navy);font:700 min(1rem,19px) var(--f-body);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.mwb[aria-pressed="true"]{background:var(--navy);color:var(--on-navy)}
+.mwh{display:flex;align-items:center;gap:8px;min-height:64px;padding:6px max(8px,env(safe-area-inset-right,0px)) 6px 12px;border-bottom:2px solid var(--line);background:var(--surface)}
+.mwh>div{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.2}.mwh b{font:800 1.1rem/1.2 var(--f-body);display:block}.mwh span{color:var(--muted);font-size:.95rem}
+.mwq{flex:none;min-width:52px;width:auto;height:48px;min-height:48px;padding:0 14px;border-radius:12px;border-color:var(--navy);color:var(--navy);font-size:min(1rem,19px);white-space:nowrap;touch-action:manipulation}
+.mwq.mwx,.mwq.mwi{width:48px;min-width:48px;padding:0}.mwq.mwx{border-color:var(--bad);color:var(--bad)}.mwq svg{width:28px;height:28px}
+.mww{left:var(--mwl);right:0;bottom:calc(0px - var(--vg,0px));top:0;z-index:29;display:flex;flex-direction:column}
+.mww[hidden]{display:none}
+.mwwb{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:18px 34px calc(28px + env(safe-area-inset-bottom,0px));font-size:var(--mwz,1.5rem);line-height:1.45;overflow-wrap:anywhere}
+.mwwb p{margin:0 0 1em}
+.mwo{position:fixed;left:calc(10px + env(safe-area-inset-left,0px));top:calc(8px + env(safe-area-inset-top,0px));z-index:31}
+.mwon:not(.mwsm) .mwh.top,.mwe .mwh{padding-top:calc(6px + env(safe-area-inset-top,0px));padding-left:max(12px,var(--mwp))}
+.mwon.mwsm .mww{top:calc(var(--mwf)*var(--mwr));border-top:4px solid var(--navy)}
+#mwHm{display:none}
+.mwon #mwHm{display:inline-flex}
+/* the reader in its place. Its title bar always shows, above the music (--mh is the bar's height). While marking it has the whole screen */
+.mwon .mv:not(.mking){left:var(--mwl);bottom:auto;height:var(--mwf);padding-top:var(--mh,64px)}
+.mwon.mwsw .mv:not(.mking){height:calc(var(--mwf)*var(--mwr))}
+.mwon .mv:not(.mking) .mvh{visibility:visible;opacity:1;transition:none;box-shadow:none;border-bottom:2px solid var(--line);min-height:64px;padding-left:max(12px,var(--mwp))}
+.mwon .mvbars{display:none}.mwon .mvh .mvsq{color:var(--navy)}.mwon .mvh .mvx{color:var(--bad)}
+.mwon .mvb{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}.mwon.mwsw .mvb{padding-bottom:66px}.mwon .mv.mvturn .mvb{padding:0}
+.mwon .mvb .mvm{padding-top:60px}
+.mwon .sheet{z-index:40}.mwon .ptr{display:none}
+@media (orientation:landscape) and (min-width:1000px){
+.mwon{--mwr:.555}
+.mwon:not(.mwhide){--mwl:clamp(340px,28.6vw,420px);--mwp:0px}
+.mwon:not(.mwhide) .mwl{width:var(--mwl);z-index:29;transform:none;visibility:visible;box-shadow:none;transition:none}
+.mwon:not(.mwhide) .mwo,.mwon:not(.mwhide) .mvpcs,.mwon .mws{display:none!important}
+}
+.mwon:has(.mv.mking) .mwo{display:none}
 .bml{display:grid;gap:8px;margin-top:10px}
 .bml .mvpo small{display:inline}
 .bmq{width:100%;min-height:52px;font-size:1.1rem;padding:0 12px;border:2px solid var(--line-strong);border-radius:12px;margin-top:12px;background:var(--surface);color:var(--ink)}
@@ -375,7 +433,7 @@ ol.mp .mpd{font-weight:400;margin-top:3px;white-space:pre-line}
 .tbar button{appearance:none;border:0;background:none;color:var(--muted);display:grid;justify-items:center;gap:2px;padding:6px 2px;min-height:62px;font:700 13px var(--f-body);cursor:pointer;border-radius:12px;position:relative;-webkit-tap-highlight-color:transparent}
 .tbar button svg{width:28px;height:28px}
 .tbar button[aria-current="page"]{color:var(--navy);background:color-mix(in srgb,var(--navy) 13%,transparent)}
-.badge{position:absolute;top:2px;left:calc(50% + 6px);background:var(--bad);color:#fff;border-radius:999px;font-size:.78rem;min-width:22px;height:22px;display:grid;place-items:center;padding:0 6px}
+.badge{position:absolute;top:2px;left:calc(50% + 6px);background:var(--bad);color:var(--on-bad);border-radius:999px;font-size:.78rem;min-width:22px;height:22px;display:grid;place-items:center;padding:0 6px}
 /* toast */
 .toast{position:fixed;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:14;max-width:560px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:12px;font-weight:700;box-shadow:0 8px 28px rgba(0,0,0,.3)}
 .toast .ttxt{flex:1;min-width:0}
@@ -476,6 +534,7 @@ label.f{display:grid;gap:6px;font-weight:700}
 .pc .tbar{position:sticky;top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line);grid-template-columns:repeat(4,auto);justify-content:center;gap:10px;padding:8px 16px}
 .pc .tbar button{grid-auto-flow:column;align-items:center;gap:10px;min-height:52px;padding:8px 22px;font-size:16px}
 .pc .tbar button svg{width:24px;height:24px}
+.pc .tbar .badge{position:static}   /* beside the word, not over it */
 .pc.dts .hdr,.pc.dts .updbar{position:relative;top:auto}
 .pc .dhead{margin:-20px -24px 0;padding:12px 24px 10px;grid-template-columns:repeat(3,200px)}.pc .dhead.two{grid-template-columns:repeat(2,200px)}
 .pc #week,.pc #myarea,.pc #dpast{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
@@ -537,6 +596,7 @@ label.f{display:grid;gap:6px;font-weight:700}
 <div id="toast" class="toast" role="status" hidden></div>
 <div id="mpBox" class="mpbox" role="status" hidden></div>
 <div id="pick" class="pick" hidden><div class="pickcard"><h1><small>Wollongong Salvos</small>Who are you?</h1><p class="muted">Choose your name once. This phone will remember it.</p><label class="f">Your name<select id="who"><option value="">Choose your name</option></select></label><button class="btn send" id="pickGo" disabled>Continue</button><p class="err" id="pickErr" role="alert" hidden></p></div></div>
+<div id="mw" hidden><div class="mwe" id="mwE"><div class="mwh"><div><b id="mwET"></b></div><button type="button" class="btn mwq mwx" data-mwx aria-label="Close" title="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><p>Tap Music or Words beside a piece.</p></div><div class="mww" id="mwW" hidden role="region" aria-label="Words"><div class="mwh top"><div><b id="mwWT">Words</b><span id="mwWS"></span></div><button type="button" class="btn mwq" data-mwz="-1" aria-label="Smaller words">A−</button><button type="button" class="btn mwq" data-mwz="1" aria-label="Bigger words">A+</button><button type="button" class="btn mwq" data-mwoff="w">Hide words</button><button type="button" class="btn mwq mwx" data-mwx id="mwWX" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="mwwb" id="mwWB" tabindex="0"></div></div><button type="button" class="btn mwq mwi mwo" id="mwO" data-mwlist="1" aria-label="Show the list" title="Show the list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="1.5"/><path d="M9.5 5v14"/></svg></button><div class="mws" data-mwlist="0"></div><div class="mwl" id="mwL" role="region" aria-label="Music list"><div class="mwlh"><div><b id="mwLT"></b><span id="mwLS"></span></div><button type="button" class="btn mwq mwi" data-mwlist="0" aria-label="Hide the list" title="Hide the list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="1.5"/><path d="M9.5 5v14"/></svg></button></div><div class="mwls" id="mwLB"></div></div></div>
 <div id="mv" class="mv" hidden role="dialog" aria-modal="true" aria-labelledby="mvT"><div class="mvh" id="mvH"><div class="mvacts"><button type="button" class="btn mvsq mvmk" id="mvMk" data-mk="start" aria-label="Edit" title="Edit" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z M14 6l3 3"/></svg></button><button type="button" class="btn mvsq" id="mvMenu" aria-label="Menu" title="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="mvPop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button type="button" class="btn mvsq mvx" id="mvClose" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div class="mvpop" id="mvPop" hidden><div class="mvpl" id="mvPl"></div></div></div><div class="mvtx"><b id="mvT"></b><div><span id="mvS"></span><span class="yp" id="mvP"></span></div></div><div class="mvn" id="mvN" hidden></div><div class="mkn" id="mkN" hidden></div></div><button type="button" class="mvbars" id="mvBars" aria-label="Show the buttons" title="Show the buttons"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></i></button><div class="mvb" id="mvB" tabindex="0" role="region" aria-label="Music"></div><div class="mvnav"><button type="button" class="btn" id="mvPgB" data-mvt="-1">◀ Back</button><span id="mvPgT" aria-live="polite"></span><button type="button" class="btn navy" id="mvPgN" data-mvt="1">Next ▶</button></div><div class="mvpcs" id="mvPcs" hidden><button type="button" id="mvPv" data-mvs="-1"></button><button type="button" id="mvNx" data-mvs="1"></button></div><div class="mvpno" id="mvPno" role="status"></div><button type="button" class="mvpen" id="mvPen" data-mk="start" aria-label="Edit" title="Edit" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z M14 6l3 3"/></svg></button><button type="button" class="mvz" id="mvZ" hidden><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Tap here to go back</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Tap here for the buttons</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>Tap here for the next page</span></button><div class="mvtst" id="mvTst" role="status" hidden></div><div class="mkbar" id="mkBar" hidden></div><div class="mkc" id="mkC" hidden></div></div>
 <div id="sheet" class="sheet" hidden><div class="inner" id="sheetInner" role="dialog" aria-modal="true"></div></div>
 
@@ -724,7 +784,9 @@ let recs=[];
 const partOn=(m,s)=>((D.alloc||{})[s]||{})[m.id]||m.part||"";
 // v9.5: the tick: this music is saved on the phone (mpShow keeps it up to date)
 const SVB='<i class="svb" aria-hidden="true">'+ICON.in+'</i>',mvLabel=(t,sv)=>"View your music for "+t+(sv?", available offline":"");
-function viewBtn(p,s,t,i,lid){const m=me();if(!p||!m||!window.__bandApi||!(isViewer(m)?mvParts(p,"").length:((D.pics||{})[p]||[]).includes(partOn(m,s))))return "";
+// does this player have music to see for this piece on this date
+function mvHas(p,s){const m=me();return !!(p&&m&&window.__bandApi)&&(isViewer(m)?mvParts(p,"").length>0:((D.pics||{})[p]||[]).includes(partOn(m,s)))}
+function viewBtn(p,s,t,i,lid){if(!mvHas(p,s))return "";
   mpNote(p,s);const sv=mpSaved(p,s);
   return '<button type="button" class="musb'+(sv?' sv':'')+'" data-mv="'+esc(p)+'"'+(lid?' data-lid="'+esc(lid)+'"':'')+' data-s="'+s+'" data-t="'+esc(t)+'" data-i="'+esc(i||"")+'" aria-label="'+esc(mvLabel(t,sv))+'">'+ICON.note+'View'+SVB+'<i class="mpsp" aria-hidden="true"></i></button>'}
 // on a past date, poSun is the Sunday a play-out was planned for, so its label names the date. s = the date (for the part)
@@ -761,18 +823,18 @@ function offOf(s){return (D.off||{})[s]||null}
 const nxTag=s=>'<span class="ntag">'+(s.slice(0,10)===iso(new Date())?"Today":"Next date")+'</span>';
 function devoStrip(m,s){const W=myDevo(m);if(!W.includes(s))return "";const o=W.filter(x=>x!==s);
   return '<div class="dvs">You\'re on devotions'+(o.length?'<br>Also '+esc(o.map(x=>fmt(x,true)).join(", ")):'')+'</div>'}
-function evCardHtml(m,i,nx){const s=D.sessions[i],x=xOf(s)||{},L=x.list||[];
+function evCardHtml(m,i,nx,full){const s=D.sessions[i],x=xOf(s)||{},L=x.list||[];
   let h='<article class="dc evc" data-s="'+s+'"><span class="evtag">★ Extra event</span><div class="dh'+(nx?' nx':'')+'"><span class="evt">'+esc(x.t||"Band event")+'</span>'+(nx?nxTag(s):'')+'<span class="dk"><b class="dd" style="font-size:1rem">'+fmt(s,true)+'</b>'+(xWhen(x)?' · '+esc(xWhen(x)):'')+(x.pl?'<br>'+richText(x.pl):'')+'</span></div>'
-   +(x.n?'<div class="evn">'+richText(x.n)+'</div>':'')+statusHtml(m,i)+pairHtml(m,i);
+   +(x.n?'<div class="evn">'+richText(x.n)+'</div>':'')+statusHtml(m,i)+pairHtml(m,i)+(full?mwGo(s):"");
   if(L.length)h+=musicSec(L,"",null,s);
   // v10.7: an event run like a Sunday (Christmas Day worship) has a Meeting Plan too (x.mp, x.mu), the same as a Sunday's
   h+=planHtml(s,x);
   return h+awayHtml(m,i)+visHtml(s)+'</article>'}
 function cardHtml(m,i,full,nx){const s=D.sessions[i],k=kind(s),M=D.music||{},off=offOf(s);
-  if(k==="ev")return evCardHtml(m,i,nx);
+  if(k==="ev")return evCardHtml(m,i,nx,full);
   let h='<article class="dc'+(off?' off':'')+'" data-s="'+s+'"><div class="dh'+(nx?' nx':'')+'"><span class="dd">'+fmt(s,true)+'</span>'+(off?'':'<span class="dk">'+kindLabel(s)+'</span>')+(nx?nxTag(s):'')+'</div>'
    +(off?'<div class="offst">'+esc(off.l)+(off.n?'<small>'+esc(off.n)+'</small>':'')+'</div>':'')+statusHtml(m,i)+(off?'':pairHtml(m,i));
-  if(full&&!off)h+=fullMusicHtml(s,M);
+  if(full&&!off)h+=mwGo(s)+fullMusicHtml(s,M);
   // My dates: the Sunday's music, Meeting Plan and Band Message Words, each closed until tapped (only when the Bandmaster made them visible)
   // My dates: who's on devotions, the same line This week shows (its two Wednesdays from D.music, later ones from the roster)
   if(!full&&!off&&k==="wed")h+=devoStrip(m,s)||'<div class="who"><b>Devotions:</b> '+esc(devoWho(s,M)||"Not set yet")+'</div>';
@@ -808,6 +870,98 @@ function pastCardHtml(m,s){const PP=D.past||{},pj=(PP.sessions||[]).indexOf(s),l
    +evHtml(s)+visHtml(s)+'</article>'}
 function visHtml(s){const v=(D.visitors||{})[s]||[];
   return v.length?'<div class="vis"><div class="sec">Visiting players</div><ul>'+v.map(x=>'<li><b>'+esc(x.n)+'</b>'+(x.p?' <span class="muted">'+esc(x.p)+'</span>':'')+'</li>').join("")+'</ul></div>':''}
+
+// ----- the music page on an iPad or other tablet: the date's list, the player's own music and its words on one screen -----
+// Opened by Open music and words on Home, or by View or Words on any date. Phones and PCs never get it (mwTab), so there View
+// and Words open as they always have. The music is the same reader (mvOpen, closeMusic) as everywhere else.
+// mw: s the date, rows its list, n the open piece's row, m and w music and words showing, wm and ww whether the player wants them:
+// a piece with no words shows its music alone, and the words are back with the next piece that has them.
+const MWQ=!PC&&window.matchMedia?matchMedia("(min-width:700px) and (min-height:600px)"):null,mwTab=()=>!!MWQ&&MWQ.matches;
+const mwWide=()=>matchMedia("(orientation:landscape) and (min-width:1000px)").matches;   // the same as the CSS: the list stands beside the music
+let mw=null,mwAt=0;
+$("mvClose").insertAdjacentHTML("beforebegin",'<button type="button" class="btn mwq" id="mwHm" data-mwoff="m">Hide music</button>');   // put in here, as the Hub has a copy of the reader's own buttons
+const mwCls=(k,on)=>document.documentElement.classList.toggle(k,!!on);
+const mwBook=i=>String(i||"").replace(/^.+\(([A-Za-z]{2,8})\)(?= ?#)/,"$1");   // "Scripture Based Songs Compilation (SBSC) #33" is "SBSC #33"
+// the date's list: its Meeting Plan in order, then any piece on the Music list that isn't in it. With no plan (and at practice), the Music list
+function mwRows(s){const M=D.sessions.includes(s)?D.music||{}:D.past||{},k=kind(s),w=k==="ev"?xOf(s):((k==="wed"?M.weds:M.suns)||[]).find(x=>x.d===s);if(!w)return [];
+  const list=k==="wed"?(w.reh||[]).filter(r=>!r.devo):w.list||[],plan=k==="wed"?[]:w.mp||[],used=new Set(),out=[];
+  const row=(g,t,r,x)=>({g:g,t:t,i:(x||r).i||"",tag:x&&x!==r?"":r.cat||r.po||"",p:r.p||(x&&x.p)||"",lid:r.lid||(x&&x.lid)||"",l:r.l||(x&&x.l)||"",wk:[r.wk,x&&x.wk].find(q=>q&&(D.words||{})[q])||""});
+  for(const r of plan){const g=r.wh==="b"?"Before the service":r.wh==="a"?"After the service":"Service";
+    if(!r.b){out.push({g:g,plain:1,t:r.t,w:r.w||""});continue}
+    const x=list.find(y=>(r.p&&y.p===r.p)||(r.l&&y.l===r.l))||list.find(y=>y.t===r.t);if(x)used.add(x);out.push(row(g,x?x.t:r.t,r,x))}
+  for(const r of list)if(!used.has(r))out.push(row(plan.length?"More music":k==="wed"?"Practice music":"Music",r.t,r,r));
+  for(const r of out)r.m=!r.plain&&mvHas(r.p,s);
+  return out}
+const mwGo=s=>mwRows(s).some(r=>r.m||r.wk)?'<button type="button" class="btn navy wide mwgo" data-mwgo="'+s+'">Open music and words</button>':"";
+const mwList=()=>mw.rows.map((r,k)=>({id:r.p,s:mw.s,t:r.t,i:r.i,lid:r.lid,k:k,m:r.m})).filter(r=>r.m);
+// pick = finds the row to open. false when it isn't on the list, so the button can open as it does on a phone
+function mwOpen(s,pick,m,w,from){const R=mwRows(s),n=R.findIndex(pick);if(n<0)return false;
+  mw={s:s,rows:R,n:n,m:false,w:false,wm:m,ww:w,from:from};mwAt=Date.now();
+  $("mw").hidden=false;$("scr").inert=$("tbar").inert=true;$("mv").removeAttribute("aria-modal");
+  mwCls("mwon",true);mwCls("mwhide",store.get("band.mwHide",false));mwZoom(0);$("mwLB").scrollTop=0;
+  mwShow(n,m,w);const c=$("mwLB").querySelector(".mwc.on");if(c)c.scrollIntoView({block:"nearest"});return true}
+function mwClose(){if(!mw)return;const f=mw.from;if(mw.m)closeMusic();mw=null;
+  for(const k of ["mwon","mwsm","mwsw","mwhide","mwpeek"])mwCls(k,false);$("mw").hidden=true;$("mwW").hidden=true;$("mwWB").innerHTML="";
+  $("scr").inert=$("tbar").inert=false;$("mv").setAttribute("aria-modal","true");if(f&&f.isConnected)f.focus({preventScroll:true})}
+// show row n with its music, its words, or both
+function mwShow(n,m,w){const r=mw.rows[n],same=n===mw.n;m=!!(m&&r.m);w=!!(w&&r.wk);
+  const wasM=mw.m&&same,wasW=mw.w&&same;if(!m&&mw.m)closeMusic();
+  mw.n=n;mw.m=m;mw.w=w;mwDraw();   // the layout first, so the reader measures its real size
+  if(m&&!wasM){const L=mwList(),i=L.findIndex(x=>x.k===n),own=isViewer(me())?viewerPart(r.p):partOn(me(),mw.s);mvOpen(Object.assign({},L[i],{own:own,n:i,list:L}),own)}
+  if(w&&!wasW)$("mwWB").scrollTop=0}
+function mwDraw(){const r=mw.rows[mw.n],x=kindLabel(mw.s);
+  mwCls("mwsm",mw.m);mwCls("mwsw",mw.w);
+  $("mwLT").textContent=fmt(mw.s.slice(0,10),true);$("mwLS").innerHTML=x;
+  let g="",h="";mw.rows.forEach((q,k)=>{if(q.g!==g){g=q.g;h+='<h3>'+esc(g)+'</h3>'}
+    if(q.plain){h+='<div class="mwpl">'+esc(q.t)+(q.w?'<span>'+esc(q.w)+'</span>':'')+'</div>';return}
+    const on=k===mw.n,gap='<span aria-hidden="true"></span>';
+    h+='<div class="mwc'+(on?' on':'')+'"'+(on?' aria-current="true"':'')+'><b>'+esc(q.t)+'</b>'+(q.i||q.tag?'<small>'+esc(mwBook(q.i))+(q.tag?(q.i?' · ':'')+'<span class="mwt">'+esc(q.tag)+'</span>':'')+'</small>':'')
+      +(q.m||q.l||q.wk?'<div class="mwbt">'
+      +(q.m?'<button type="button" class="mwb" data-mwb="m" data-k="'+k+'" aria-pressed="'+(on&&mw.m)+'" aria-label="Music for '+esc(q.t)+'">Music</button>':gap)
+      +(q.l?'<button type="button" class="mwb" data-mwb="l" data-k="'+k+'" aria-label="Listen to '+esc(q.t)+'">Listen</button>':gap)
+      +(q.wk?'<button type="button" class="mwb" data-mwb="w" data-k="'+k+'" aria-pressed="'+(on&&mw.w)+'" aria-label="Words of '+esc(q.t)+'">Words</button>':gap)+'</div>':'')+'</div>'});
+  // the same list drawn again keeps the button you tapped, so the keyboard stays on it
+  const f=document.activeElement&&document.activeElement.closest?document.activeElement.closest("#mwLB [data-mwb]"):null;$("mwLB").innerHTML=h;
+  if(f){const b=$("mwLB").querySelector('[data-mwb="'+f.dataset.mwb+'"][data-k="'+f.dataset.k+'"]');if(b)b.focus({preventScroll:true})}
+  $("mwW").hidden=!mw.w;$("mwET").textContent=r.t;$("mwWT").textContent=mw.m?"Words":r.t;$("mwWS").textContent=mw.m?"":"Words";$("mwWX").hidden=mw.m;
+  const wh=mw.w?D.words[r.wk]:"";if(mw.wh!==wh){mw.wh=wh;$("mwWB").innerHTML=wh}}
+// the size of the words, remembered on this iPad
+const MWZ=[1.1,1.3,1.5,1.8,2.1,2.5,3];
+function mwZoom(d){const z=Math.max(0,Math.min(MWZ.length-1,(+store.get("band.mwZ",2)||0)+d));if(d)store.set("band.mwZ",z);
+  $("mwWB").style.setProperty("--mwz",MWZ[z]+"rem");for(const b of document.querySelectorAll("[data-mwz]"))b.disabled=+b.dataset.mwz<0?z===0:z===MWZ.length-1}
+// sideways: hide the list or stand it back beside the music (remembered). Upright: slide it in and out
+function mwSide(show){if(mwWide()){mwCls("mwhide",!show);store.set("band.mwHide",!show);mwCls("mwpeek",false)}else mwCls("mwpeek",show);
+  const b=show?$("mwL").querySelector("[data-mwlist]"):$("mwO");b.focus({preventScroll:true})}
+// new data came while it was open: draw the new list, and stay on the same piece. If the piece has gone, the old list stays until it is closed
+function mwRedraw(){if(!mw||!me())return;const o=mw.rows[mw.n],R=mwRows(mw.s),like=r=>!r.plain&&(o.p||o.wk?r.p===o.p&&r.wk===o.wk:r.t===o.t);let n=mw.n;
+  if(!R[n]||!like(R[n]))n=R.findIndex(like);if(n<0||(mw.m&&!R[n].m))return;
+  mw.rows=R;mw.n=n;mw.w=!!(mw.w&&R[n].wk);mwDraw();
+  if(mw.m&&mvCur){mvCur.list=mwList();mvCur.n=mvCur.list.findIndex(x=>x.k===n);mvCur.k=n;mvHead()}}
+// a tap: true when it was for this page
+function mwClick(e){const t=e.target,go=t.closest("[data-mwgo]");
+  if(go){if(mwTab()&&!mw)mwOpen(go.dataset.mwgo,r=>r.m||r.wk,true,true,go);return true}
+  if(!mw){if(!mwTab())return false;const b=t.closest("article[data-s] button[data-mv],article[data-s] button[data-wk]");if(!b)return false;const s=b.closest("article").dataset.s;
+    return b.dataset.mv?mwOpen(s,r=>r.m&&r.p===b.dataset.mv,true,false,b):mwOpen(s,r=>!!r.wk&&r.wk===b.dataset.wk,false,true,b)}
+  const inMv=t.closest("#mv");if(!inMv&&!t.closest("#mw"))return false;
+  if(Date.now()-mwAt<450||(inMv&&Date.now()-mkAt<500))return true;   // the second half of a double tap
+  if(t.closest("[data-mwx],#mvClose")){mwClose();return true}
+  const off=t.closest("[data-mwoff]");if(off){if(off.dataset.mwoff==="m"){mw.wm=false;mwShow(mw.n,false,mw.w)}else{mw.ww=false;mwShow(mw.n,mw.m,false)}return true}
+  const z=t.closest("[data-mwz]");if(z){mwZoom(+z.dataset.mwz);return true}
+  const l=t.closest("[data-mwlist]");if(l){mwSide(l.dataset.mwlist==="1");return true}
+  const b=t.closest("[data-mwb]");if(b){const n=+b.dataset.k,r=mw.rows[n],same=n===mw.n,k=b.dataset.mwb;
+    if(k==="l"){recSheet(r);return true}
+    if(k==="m"){mw.wm=!(same&&mw.m);mwShow(n,mw.wm,same?mw.w:mw.ww)}else{mw.ww=!(same&&mw.w);mwShow(n,same?mw.m:mw.wm,mw.ww)}
+    if(mw.m||mw.w)mwCls("mwpeek",false);return true}
+  if(!inMv)return true;
+  if(mvClick(e)&&mvCur&&mvCur.k!=null&&mvCur.k!==mw.n){mw.n=mvCur.k;mw.w=!!(mw.ww&&mw.rows[mw.n].wk);mwDraw();$("mwWB").scrollTop=0}   // the piece before or after
+  return true}
+// Escape: a pop-up first, then the reader's own menus (its handler), then the list, then the page
+document.addEventListener("keydown",e=>{if(e.key!=="Escape"||!mw)return;
+  if(!$("sheet").hidden)closeSheet();
+  else if(mw.m&&(!$("mkC").hidden||!$("mvZ").hidden||!$("mvPop").hidden||$("mv").classList.contains("mking")))return;
+  else if(document.documentElement.classList.contains("mwpeek"))mwSide(false);else mwClose();
+  e.stopImmediatePropagation()},true);
+if(window.ResizeObserver)new ResizeObserver(()=>{if(mw&&$("mvH").offsetHeight)$("mv").style.setProperty("--mh",$("mvH").offsetHeight+"px")}).observe($("mvH"));
 
 // ----- views -----
 function renderWeek(){const m=me();recs=[];
@@ -965,7 +1119,7 @@ function markNoted(n){const seen=store.get("band.noted",{});seen[n.id]=n.v;store
   if(m&&!isViewer(m)){const q=store.get("band.notedQ",[]).filter(y=>!(y.m===m.id&&y.id===n.id));q.push({m:m.id,id:n.id,v:n.v});store.set("band.notedQ",q.slice(-40));flushNoted()}
   renderNotes()}
 function renderNotes(){const {fresh,old}=notesSplit();
-  $("noteTop").innerHTML=fresh.length?noteHtml(fresh[0],true)+(fresh.length>1?'<p class="more">'+(fresh.length-1)+' more in Messages</p>':''):'';
+  $("noteTop").innerHTML=fresh.length?noteHtml(fresh[0],true)+(fresh.length>1?'<button type="button" class="btn wide" data-gomsg>'+(fresh.length-1)+' more in Messages<span aria-hidden="true"> \u203a</span></button>':''):'';
   // v10.3: the member's own messages to the Bandmaster sit among the read notes, newest first
   const rest=old.map(n=>({k:String(n.at||n.date||""),h:noteHtml(n,false)})).concat(myMsgs().map(x=>({k:String(x.at||""),h:umsgHtml(x)}))).sort((a,b)=>b.k.localeCompare(a.k));
   $("msgs").innerHTML=(fresh.map(n=>noteHtml(n,true)).join("")+rest.map(x=>x.h).join(""))||'<p class="muted">No messages yet.</p>';
@@ -1016,7 +1170,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("#mNew,#mX,#mGo,b
 document.addEventListener("input",e=>{if(e.target.id!=="mText")return;MDRAFT=e.target.value;MSENDID="";const g=$("mGo");if(g)g.disabled=!MDRAFT.trim()});
 function renderTabs(){document.documentElement.classList.toggle("dts",tab==="dates");for(const v of ["week","dates","msg","menu"])$("v-"+v).hidden=v!==tab;
   for(const b of document.querySelectorAll("#tbar button"))if(b.dataset.tab===tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")}
-function renderAll(){mpWant.clear();mergeX();renderTabs();renderNotes();renderWeek();renderDates();renderMenu();renderToast();mpShow();mpSchedule()}
+function renderAll(){mpWant.clear();mergeX();renderTabs();renderNotes();renderWeek();renderDates();renderMenu();renderToast();mwRedraw();mpShow();mpSchedule()}
 function setTab(t){tab=t;if(PAGEK.includes(sheetKind))closeSheet();if(t==="menu")renderMenu();
   if(t==="dates"){dview="list";pastOff=false;renderTabs();renderDates();dHome(false);dHead();return}   // always opens on the next date
   renderTabs();sTo(0)}
@@ -1099,15 +1253,15 @@ window.addEventListener("scroll",()=>{if(isDk()&&!$("sheet").hidden&&$("sheet").
 const REASONS=["Holidays","Work","Unwell","Family","Other"];
 function reasonsHtml(){return '<div class="reasons">'+REASONS.map(r=>'<button type="button" data-reason="'+r+'" aria-pressed="'+(reason===r)+'">'+r+'</button>').join("")+'</div>'+(reason==="Other"?'<input type="text" id="rOther" maxlength="60" placeholder="Type a short reason (optional)">':'')}
 function confirmSheet(i,want){const s=D.sessions[i],x=xOf(s);pendingSet={i,want};reason="";
-  if(want==="away")openSheet('<h2>Away '+(x?'for '+esc(x.t)+', ':'on ')+esc(fmtLong(s))+'?</h2><p class="sub">Add a reason if you like. You can skip this.</p><div id="rbox">'+reasonsHtml()+'</div>'+noteBox(want)+'<button type="button" class="btn brass" data-confirm>Submit to Bandmaster for noting</button><button type="button" class="btn" id="rangeMore">Away for more dates?<br>Update Multiple Dates</button><button type="button" class="btn" data-close>Cancel the change</button>',"confirm");
-  else openSheet('<h2>Can make it '+(x?'to '+esc(x.t)+', ':'on ')+esc(fmtLong(s))+'?</h2><p class="sub">We\'ll let the Bandmaster know you\'ll be there.</p>'+noteBox(want)+'<button type="button" class="btn brass" data-confirm>Submit to Bandmaster for noting</button><button type="button" class="btn" data-close>Cancel the change</button>',"confirm")}
+  if(want==="away")openSheet('<h2>Away '+(x?'for '+esc(x.t)+', ':'on ')+esc(fmtLong(s))+'?</h2><p class="sub">Add a reason if you like. You can skip this.</p><div id="rbox">'+reasonsHtml()+'</div>'+noteBox(want)+'<button type="button" class="btn brass" data-confirm>Send to the Bandmaster</button><button type="button" class="btn" id="rangeMore">Update Multiple Dates</button><button type="button" class="btn" data-close>Cancel the change</button>',"confirm");
+  else openSheet('<h2>Can make it '+(x?'to '+esc(x.t)+', ':'on ')+esc(fmtLong(s))+'?</h2><p class="sub">We\'ll let the Bandmaster know you\'ll be there.</p>'+noteBox(want)+'<button type="button" class="btn brass" data-confirm>Send to the Bandmaster</button><button type="button" class="btn" data-close>Cancel the change</button>',"confirm")}
 function noteBox(want){return '<label class="fl" for="bNote"><span>Note for the Bandmaster <span class="opt">(optional)</span></span><textarea id="bNote" rows="2" maxlength="300" placeholder="'+(want==="away"?"For example, back for Thursday practice":"For example, I can bring the stands")+'"></textarea></label>'}
 function noteVal(){const n=$("bNote");return n?n.value.replace(/\s+/g," ").trim().slice(0,300):""}
 function reasonVal(){if(reason!=="Other")return reason;const o=$("rOther");return (o&&o.value.trim())||"Other"}
 // from: the date of the I'm away box it was opened from, else today
 function rangeSheet(from){const m=me();if(!m||isViewer(m))return;reason="";
   const t=from?P(from):new Date(),f=iso(t),l=iso(new Date(t.getFullYear(),t.getMonth(),t.getDate()+14));
-  openSheet(pageTop("Update Multiple Dates",tab==="dates"?"My dates":"Home","data-rgback")+'<div class="two"><label class="fl">First day away<input type="date" id="rgF" value="'+f+'"></label><label class="fl">Day you\'re back<input type="date" id="rgT" value="'+l+'"></label></div><div id="rgList"></div><div class="sec">Reason (optional)</div><div id="rbox">'+reasonsHtml()+'</div>'+noteBox("away")+'<button type="button" class="btn brass" data-rgo>Submit to Bandmaster for noting</button><button type="button" class="btn" data-close>Cancel the change</button>'
+  openSheet(pageTop("Update Multiple Dates",tab==="dates"?"My dates":"Home","data-rgback")+'<div class="two"><label class="fl">First day away<input type="date" id="rgF" value="'+f+'"></label><label class="fl">Day you\'re back<input type="date" id="rgT" value="'+l+'"></label></div><div id="rgList"></div><div class="sec">Reason (optional)</div><div id="rbox">'+reasonsHtml()+'</div>'+noteBox("away")+'<button type="button" class="btn brass" data-rgo>Send to the Bandmaster</button><button type="button" class="btn" data-close>Cancel the change</button>'
    +'<div class="leave" id="rgLeave" hidden><div class="leavecard" role="alertdialog" aria-labelledby="rgLvT"><h2 id="rgLvT">Leave without saving?</h2><p class="sub">The dates you entered won\'t be sent to the Bandmaster.</p><button type="button" class="btn brass" data-close>Leave without saving</button><button type="button" class="btn" data-rgstay>Keep editing</button></div></div>',"range");
   rangeSel=null;rangeDirty=false;rangeList()}
 // the back arrow on Update Multiple Dates: straight out if nothing was changed, otherwise ask first
@@ -1122,7 +1276,7 @@ function rangeList(){const m=me(),f=$("rgF").value,t=$("rgT").value;const box=$(
     if(rangeSel[s]===undefined)rangeSel[s]=true;   // all ticked to start
     return '<li><label><input type="checkbox" data-rg="'+s+'"'+(rangeSel[s]?' checked':'')+(done?' disabled':'')+'><span class="tk"><b>'+esc(fmt(s,true))+'</b><small>'+(offOf(s)?esc(offOf(s).l):kindLabel(s))+(done?(e.st==="usual"?' · not usually on '+(kind(s)==="sun"?"Sundays":"Wednesdays"):' · already away'):'')+'</small></span></label></li>'}).join("")+'</ul>';
   updRangeBtn(ds.filter(i=>rangeSel[D.sessions[i]]&&eff(m,i).want!=="away").length)}
-function updRangeBtn(n){const b=document.querySelector("[data-rgo]");if(!b)return;b.disabled=!n;b.textContent=n?"Submit to Bandmaster for noting ("+n+" date"+(n>1?"s":"")+")":"No dates picked"}
+function updRangeBtn(n){const b=document.querySelector("[data-rgo]");if(!b)return;b.disabled=!n;b.textContent=n?"Send to the Bandmaster ("+n+" date"+(n>1?"s":"")+")":"No dates picked"}
 // the music viewer: asks the band server for the player's own part (api=music) and shows it full screen.
 // v7.1: the menu button (beside Close) holds Print and the other parts this piece has music for (D.pics), so a player can
 // look at another part. It always opens on their own part. The heading has no date, to leave the music more room.
@@ -1978,6 +2132,7 @@ document.addEventListener("click",e=>{
   const t=e.target;
   const tb=t.closest("#tbar button[data-tab]");if(tb){setTab(tb.dataset.tab);return}
   const sb=t.closest("button[data-set]");if(sb){const m=me(),i=+sb.dataset.i;if(!m)return;if(eff(m,i).want===sb.dataset.set)return;confirmSheet(i,sb.dataset.set);return}
+  if(mwClick(e))return;
   const rb=t.closest("button[data-rec]");if(rb){const r=recs[+rb.dataset.rec];if(r)recSheet(r);return}
   const mvb=t.closest("button[data-mv]");if(mvb){viewMusic(mvb);return}
   const wdb=t.closest("button[data-wk]");if(wdb){openWords(wdb);return}
@@ -1994,6 +2149,7 @@ document.addEventListener("click",e=>{
   if(t.closest("#moreBtn")){shown+=10;renderDates();return}
   const dg=t.closest("[data-devogo]");if(dg){devoGo(dg.dataset.devogo);return}
   if(t.closest("#rangeBtn")){rangeSheet();return}
+  if(t.closest("[data-gomsg]")){setTab("msg");return}
   if(t.closest("#rangeMore")){const s=pendingSet&&D.sessions[pendingSet.i];pendingSet=null;rangeSheet(s);return}
   if(t.closest("#sizeBtn")){sizeSheet();return}
   if(t.closest("#switchAsk")){switchSheet();return}
@@ -2093,7 +2249,7 @@ function setUpd(){const u=$("updNow"),b=$("refreshNow"),st=window.__bandStatus||
 (function(){
 "use strict";
 var KK="band.k",KD="band.data";
-window.__bandAppVer="11.0";
+window.__bandAppVer="11.1";
 var st={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 var $=function(id){return document.getElementById(id)};
 function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2)}).join("")})}
@@ -2208,7 +2364,7 @@ function start(){
 window.__bandRefresh=check;
 // Pull down from the top of the page to refresh, like other phone apps.
 (function(){var el=$("ptr"),y0=null,dy=0,PULL=70;
-  function blocked(){return !booted||!$("gate").hidden||!$("pick").hidden||!$("sheet").hidden||(window.scrollY||$("scr").scrollTop)>0}
+  function blocked(){return !booted||!$("gate").hidden||!$("pick").hidden||!$("sheet").hidden||!$("mw").hidden||(window.scrollY||$("scr").scrollTop)>0}
   function show(d){var r=Math.min(d,PULL*1.4);el.classList.remove("anim");el.style.opacity=String(Math.min(1,r/PULL));el.style.transform="translate(-50%,"+(r-60)+"px)";
     var ok=d>=PULL;el.classList.toggle("ready",ok);el.querySelector("span").textContent=ok?"Release to refresh":"Pull to refresh"}
   function hide(){el.classList.add("anim");el.classList.remove("ready","spin");el.style.opacity="0";el.style.transform="translate(-50%,-80px)"}
