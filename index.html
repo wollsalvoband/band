@@ -319,7 +319,7 @@ ol.mp li.band .mbtns{margin-top:8px}ol.mp li.band .mbtns .musb{margin-top:0}
 /* ---- music reader css: end ---- */
 /* ---- the music page on an iPad (#mw, mw in the script): the date's list on the left, the player's music on top and its words below.
    Tablets only: 700px or wider, 600px or taller, and never a PC. The music itself is the reader above (#mv), put in its place here.
-   Classes on <html>: mwon = open, mwsm = music showing, mwsw = words showing, mwhide = the list hidden (sideways), mwpeek = the list slid in (upright) */
+   Classes on <html>: mwon = open, mwsm = music showing, mwsw = words showing, mwhide = the list not pinned (sideways), mwpeek = the list slid in over the music (upright, or sideways when it isn't pinned) */
 .mwgo{display:none}
 @media (min-width:700px) and (min-height:600px){
 :root:not(.pc) .mwgo{display:flex}
@@ -337,6 +337,7 @@ ol.mp li.band .mbtns{margin-top:8px}ol.mp li.band .mbtns .musb{margin-top:0}
 .mws{position:fixed;inset:0;bottom:calc(0px - var(--vg,0px));z-index:33;background:var(--scrim);display:none}.mwpeek .mws{display:block}
 .mwlh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px max(12px,env(safe-area-inset-left,0px));border-bottom:2px solid var(--line)}
 .mwlh b{display:block;font:800 1.3rem/1.15 var(--f-body)}.mwlh span{color:var(--muted);font-size:.95rem;line-height:1.2;display:block;overflow-wrap:anywhere}.mwlh>div{min-width:0}
+.mwlh .mwlb{flex:none;display:flex;gap:8px}.mwpin{display:none}
 .mwls{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:4px 12px calc(16px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));display:grid;gap:10px;align-content:start}
 .mwls h3{margin:8px 0 0;font:800 1rem/1.2 var(--f-body);color:var(--brass)}
 .mwpl{padding:4px 14px;color:var(--muted);font-weight:700;overflow-wrap:anywhere}.mwpl span{font-weight:400;font-size:.9rem;margin-left:8px}
@@ -360,19 +361,29 @@ ol.mp li.band .mbtns{margin-top:8px}ol.mp li.band .mbtns .musb{margin-top:0}
 .mwon.mwsm .mww{top:calc(var(--mwf)*var(--mwr));border-top:4px solid var(--navy)}
 #mwHm{display:none}
 .mwon #mwHm{display:inline-flex}
-/* the reader in its place. Its title bar always shows, above the music (--mh is the bar's height). While marking it has the whole screen */
-.mwon .mv:not(.mking){left:var(--mwl);bottom:auto;height:var(--mwf);padding-top:var(--mh,64px)}
+/* the reader in its place. While marking it has the whole screen. Sideways its bars come and go over the music with a tap, as they do everywhere else,
+   whether the list is pinned or not. Upright its title bar always shows, above the music (--mh is the bar's height) */
+.mwon .mv:not(.mking){left:var(--mwl);bottom:auto;height:var(--mwf)}
 .mwon.mwsw .mv:not(.mking){height:calc(var(--mwf)*var(--mwr))}
-.mwon .mv:not(.mking) .mvh{visibility:visible;opacity:1;transition:none;box-shadow:none;border-bottom:2px solid var(--line);min-height:64px;padding-left:max(12px,var(--mwp))}
-.mwon .mvbars{display:none}.mwon .mvh .mvsq{color:var(--navy)}.mwon .mvh .mvx{color:var(--bad)}
+.mwon .mv:not(.mking) .mvh{min-height:64px;padding-left:max(12px,var(--mwp))}
+.mwon .mvh .mvsq{color:var(--navy)}.mwon .mvh .mvx{color:var(--bad)}
 .mwon .mvb{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}.mwon.mwsw .mvb{padding-bottom:66px}.mwon .mv.mvturn .mvb{padding:0}
+.mwon .mvb .mvm{padding-top:90px}
+@media (orientation:portrait),(max-width:999px){
+.mwon .mv:not(.mking){padding-top:var(--mh,64px)}
+.mwon .mv:not(.mking) .mvh{visibility:visible;opacity:1;transition:none;box-shadow:none;border-bottom:2px solid var(--line)}
+.mwon .mvbars{display:none}
 .mwon .mvb .mvm{padding-top:60px}
+}
 .mwon .sheet{z-index:40}.mwon .ptr{display:none}
 @media (orientation:landscape) and (min-width:1000px){
 .mwon{--mwr:.555}
 .mwon:not(.mwhide){--mwl:clamp(340px,28.6vw,420px);--mwp:0px}
 .mwon:not(.mwhide) .mwl{width:var(--mwl);z-index:29;transform:none;visibility:visible;box-shadow:none;transition:none}
-.mwon:not(.mwhide) .mwo,.mwon:not(.mwhide) .mvpcs,.mwon .mws{display:none!important}
+.mwon:not(.mwhide) .mwo,.mwon:not(.mwhide) .mws{display:none!important}
+.mwhide .mwpin{display:inline-flex}
+/* the music's bars are away: the List button is a round one like the menu's, so it covers less of the music */
+.mwhide.mwsm:not(:has(.mvh.on)) .mwo{border-color:#fff;border-radius:50%;background:rgba(34,48,90,.8);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 }
 .mwon:has(.mv.mking) .mwo{display:none}
 .bml{display:grid;gap:8px;margin-top:10px}
@@ -596,7 +607,7 @@ label.f{display:grid;gap:6px;font-weight:700}
 <div id="toast" class="toast" role="status" hidden></div>
 <div id="mpBox" class="mpbox" role="status" hidden></div>
 <div id="pick" class="pick" hidden><div class="pickcard"><h1><small>Wollongong Salvos</small>Who are you?</h1><p class="muted">Choose your name once. This phone will remember it.</p><label class="f">Your name<select id="who"><option value="">Choose your name</option></select></label><button class="btn send" id="pickGo" disabled>Continue</button><p class="err" id="pickErr" role="alert" hidden></p></div></div>
-<div id="mw" hidden><div class="mwe" id="mwE"><div class="mwh"><div><b id="mwET"></b></div><button type="button" class="btn mwq mwx" data-mwx aria-label="Close" title="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><p>Tap Music or Words beside a piece.</p></div><div class="mww" id="mwW" hidden role="region" aria-label="Words"><div class="mwh top"><div><b id="mwWT">Words</b><span id="mwWS"></span></div><button type="button" class="btn mwq" data-mwz="-1" aria-label="Smaller words">A−</button><button type="button" class="btn mwq" data-mwz="1" aria-label="Bigger words">A+</button><button type="button" class="btn mwq" data-mwoff="w">Hide words</button><button type="button" class="btn mwq mwx" data-mwx id="mwWX" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="mwwb" id="mwWB" tabindex="0"></div></div><button type="button" class="btn mwq mwi mwo" id="mwO" data-mwlist="1" aria-label="Show the list" title="Show the list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="1.5"/><path d="M9.5 5v14"/></svg></button><div class="mws" data-mwlist="0"></div><div class="mwl" id="mwL" role="region" aria-label="Music list"><div class="mwlh"><div><b id="mwLT"></b><span id="mwLS"></span></div><button type="button" class="btn mwq mwi" data-mwlist="0" aria-label="Hide the list" title="Hide the list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="1.5"/><path d="M9.5 5v14"/></svg></button></div><div class="mwls" id="mwLB"></div></div></div>
+<div id="mw" hidden><div class="mwe" id="mwE"><div class="mwh"><div><b id="mwET"></b></div><button type="button" class="btn mwq mwx" data-mwx aria-label="Close" title="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><p>Tap Music or Words beside a piece.</p></div><div class="mww" id="mwW" hidden role="region" aria-label="Words"><div class="mwh top"><div><b id="mwWT">Words</b><span id="mwWS"></span></div><button type="button" class="btn mwq" data-mwz="-1" aria-label="Smaller words">A−</button><button type="button" class="btn mwq" data-mwz="1" aria-label="Bigger words">A+</button><button type="button" class="btn mwq" data-mwoff="w">Hide words</button><button type="button" class="btn mwq mwx" data-mwx id="mwWX" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="mwwb" id="mwWB" tabindex="0"></div></div><button type="button" class="btn mwq mwi mwo" id="mwO" data-mwlist="1" aria-label="Show the list" title="Show the list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M13.500 9l3 3-3 3"/></svg></button><div class="mws" data-mwlist="0"></div><div class="mwl" id="mwL" role="region" aria-label="Music list"><div class="mwlh"><div><b id="mwLT"></b><span id="mwLS"></span></div><div class="mwlb"><button type="button" class="btn mwq mwi mwpin" data-mwlist="pin" aria-label="Pin the list" title="Pin the list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.500 3.500h7M9.500 3.500v6L7 13.500h10L14.500 9.500v-6M12 13.500v7"/></svg></button><button type="button" class="btn mwq mwi" data-mwlist="0" aria-label="Hide the list" title="Hide the list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M16.500 9l-3 3 3 3"/></svg></button></div></div><div class="mwls" id="mwLB"></div></div></div>
 <div id="mv" class="mv" hidden role="dialog" aria-modal="true" aria-labelledby="mvT"><div class="mvh" id="mvH"><div class="mvacts"><button type="button" class="btn mvsq mvmk" id="mvMk" data-mk="start" aria-label="Edit" title="Edit" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z M14 6l3 3"/></svg></button><button type="button" class="btn mvsq" id="mvMenu" aria-label="Menu" title="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="mvPop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button type="button" class="btn mvsq mvx" id="mvClose" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div class="mvpop" id="mvPop" hidden><div class="mvpl" id="mvPl"></div></div></div><div class="mvtx"><b id="mvT"></b><div><span id="mvS"></span><span class="yp" id="mvP"></span></div></div><div class="mvn" id="mvN" hidden></div><div class="mkn" id="mkN" hidden></div></div><button type="button" class="mvbars" id="mvBars" aria-label="Show the buttons" title="Show the buttons"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></i></button><div class="mvb" id="mvB" tabindex="0" role="region" aria-label="Music"></div><div class="mvnav"><button type="button" class="btn" id="mvPgB" data-mvt="-1">◀ Back</button><span id="mvPgT" aria-live="polite"></span><button type="button" class="btn navy" id="mvPgN" data-mvt="1">Next ▶</button></div><div class="mvpcs" id="mvPcs" hidden><button type="button" id="mvPv" data-mvs="-1"></button><button type="button" id="mvNx" data-mvs="1"></button></div><div class="mvpno" id="mvPno" role="status"></div><button type="button" class="mvpen" id="mvPen" data-mk="start" aria-label="Edit" title="Edit" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z M14 6l3 3"/></svg></button><button type="button" class="mvz" id="mvZ" hidden><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Tap here to go back</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Tap here for the buttons</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>Tap here for the next page</span></button><div class="mvtst" id="mvTst" role="status" hidden></div><div class="mkbar" id="mkBar" hidden></div><div class="mkc" id="mkC" hidden></div></div>
 <div id="sheet" class="sheet" hidden><div class="inner" id="sheetInner" role="dialog" aria-modal="true"></div></div>
 
@@ -929,9 +940,13 @@ function mwDraw(){const r=mw.rows[mw.n],x=kindLabel(mw.s);
 const MWZ=[1.1,1.3,1.5,1.8,2.1,2.5,3];
 function mwZoom(d){const z=Math.max(0,Math.min(MWZ.length-1,(+store.get("band.mwZ",2)||0)+d));if(d)store.set("band.mwZ",z);
   $("mwWB").style.setProperty("--mwz",MWZ[z]+"rem");for(const b of document.querySelectorAll("[data-mwz]"))b.disabled=+b.dataset.mwz<0?z===0:z===MWZ.length-1}
-// sideways: hide the list or stand it back beside the music (remembered). Upright: slide it in and out
-function mwSide(show){if(mwWide()){mwCls("mwhide",!show);store.set("band.mwHide",!show);mwCls("mwpeek",false)}else mwCls("mwpeek",show);
-  const b=show?$("mwL").querySelector("[data-mwlist]"):$("mwO");b.focus({preventScroll:true})}
+// the list. Sideways it is pinned beside the music or hidden (remembered on this iPad), and once hidden the List button slides it over the music,
+// where it can be pinned again. Upright it only slides in and out. how: "1" show it, "0" hide it, "pin"
+const mwSlid=()=>{const c=document.documentElement.classList;return c.contains("mwpeek")&&(!mwWide()||c.contains("mwhide"))};
+function mwSide(how){const slid=mwSlid(),pin=how==="pin";
+  if(pin||(how==="0"&&!slid&&mwWide())){mwCls("mwhide",!pin);store.set("band.mwHide",!pin)}
+  mwCls("mwpeek",how==="1");
+  const b=how==="0"?$("mwO"):$("mwL").querySelector('[data-mwlist="0"]');b.focus({preventScroll:true})}
 // new data came while it was open: draw the new list, and stay on the same piece. If the piece has gone, the old list stays until it is closed
 function mwRedraw(){if(!mw||!me())return;const o=mw.rows[mw.n],R=mwRows(mw.s),like=r=>!r.plain&&(o.p||o.wk?r.p===o.p&&r.wk===o.wk:r.t===o.t);let n=mw.n;
   if(!R[n]||!like(R[n]))n=R.findIndex(like);if(n<0||(mw.m&&!R[n].m))return;
@@ -947,7 +962,7 @@ function mwClick(e){const t=e.target,go=t.closest("[data-mwgo]");
   if(t.closest("[data-mwx],#mvClose")){mwClose();return true}
   const off=t.closest("[data-mwoff]");if(off){if(off.dataset.mwoff==="m"){mw.wm=false;mwShow(mw.n,false,mw.w)}else{mw.ww=false;mwShow(mw.n,mw.m,false)}return true}
   const z=t.closest("[data-mwz]");if(z){mwZoom(+z.dataset.mwz);return true}
-  const l=t.closest("[data-mwlist]");if(l){mwSide(l.dataset.mwlist==="1");return true}
+  const l=t.closest("[data-mwlist]");if(l){mwSide(l.dataset.mwlist);return true}
   const b=t.closest("[data-mwb]");if(b){const n=+b.dataset.k,r=mw.rows[n],same=n===mw.n,k=b.dataset.mwb;
     if(k==="l"){recSheet(r);return true}
     if(k==="m"){mw.wm=!(same&&mw.m);mwShow(n,mw.wm,same?mw.w:mw.ww)}else{mw.ww=!(same&&mw.w);mwShow(n,same?mw.m:mw.wm,mw.ww)}
@@ -959,7 +974,7 @@ function mwClick(e){const t=e.target,go=t.closest("[data-mwgo]");
 document.addEventListener("keydown",e=>{if(e.key!=="Escape"||!mw)return;
   if(!$("sheet").hidden)closeSheet();
   else if(mw.m&&(!$("mkC").hidden||!$("mvZ").hidden||!$("mvPop").hidden||$("mv").classList.contains("mking")))return;
-  else if(document.documentElement.classList.contains("mwpeek"))mwSide(false);else mwClose();
+  else if(mwSlid())mwSide("0");else mwClose();
   e.stopImmediatePropagation()},true);
 if(window.ResizeObserver)new ResizeObserver(()=>{if(mw&&$("mvH").offsetHeight)$("mv").style.setProperty("--mh",$("mvH").offsetHeight+"px")}).observe($("mvH"));
 
@@ -2249,7 +2264,7 @@ function setUpd(){const u=$("updNow"),b=$("refreshNow"),st=window.__bandStatus||
 (function(){
 "use strict";
 var KK="band.k",KD="band.data";
-window.__bandAppVer="11.1";
+window.__bandAppVer="11.2";
 var st={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 var $=function(id){return document.getElementById(id)};
 function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2)}).join("")})}
