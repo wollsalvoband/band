@@ -1516,7 +1516,7 @@ function mvSwitch(b){mkAt=Date.now();mvHold=false;
   if(mk&&mk.on){const p=$("mkBar").querySelector(".mkb");if(p)p.focus({preventScroll:true})}
   else{$("mvB").focus({preventScroll:true});mvBar()}}
 // ---- music reader: end ----
-// PRINT (v6.0: the printer button beside Close): an A4 PDF of the music on screen (the piece, the part, then the picture as large as fits), like the Hub's Print.
+// PRINT (v6.0: the printer button beside Close): an A4 PDF of the music on screen (one small heading line, then the picture as large as fits), like the Hub's Print.
 // jsPDF loads only when the printer button is tapped. The tab is opened straight away so the phone doesn't block it; if it can't open, the PDF downloads.
 const JSPDF_URL="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";let jspdfP=null;
 function loadJsPdf(){if(window.jspdf)return Promise.resolve(window.jspdf);if(jspdfP)return jspdfP;
@@ -1529,14 +1529,35 @@ const pdfSafe=t=>String(t==null?"":t).normalize("NFKC").replace(/[‘’‚′]/
 function a4Pages(id,W,H){if(!/^(US|NJS|TS|KG)-/.test(id||""))return null;
   const pad=24,a4=(W-2*pad)*(W<2000?842/595:595/842),n=Math.round((H-pad)/(a4+pad));if(n<1)return null;const h=(H-pad)/n-pad;if(Math.abs(h-a4)>a4*.02)return null;
   return Array.from({length:n},(_,i)=>({x:pad,y:Math.round(pad+i*(h+pad)),w:W-2*pad,h:Math.round(h)}))}
-// one page on each A4 sheet, turned the way the page is, with the heading (and the page number, if there are more) along the top
-function a4Pdf(J,img,pages,head){const land=pages[0].w>pages[0].h,or=land?"landscape":"portrait",doc=new J({unit:"mm",format:"a4",orientation:or}),PW=land?297:210,PH=land?210:297,M=8,T=7;
-  pages.forEach((p,i)=>{if(i)doc.addPage("a4",or);
-    doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(80);doc.text(doc.splitTextToSize(pdfSafe(head),PW-2*M-30)[0],M,M+2);if(pages.length>1)doc.text("Page "+(i+1)+" of "+pages.length,PW-M,M+2,{align:"right"});
-    const c=document.createElement("canvas");c.width=p.w;c.height=p.h;c.getContext("2d").drawImage(img,p.x,p.y,p.w,p.h,0,0,p.w,p.h);
-    const k=Math.min((PW-2*M)/p.w,(PH-2*M-T)/p.h),w=p.w*k,h=p.h*k;
-    doc.addImage(c.toDataURL("image/jpeg",0.9),"JPEG",(PW-w)/2,M+T,w,h,undefined,"FAST")});
+// one page on each A4 sheet, turned whichever way prints it largest, with one small heading line along the top: the title (cut
+// short if it has to be), then rest, and the page number if there are more. Each sheet sets its own way round, since pages in one
+// PDF can differ. o.note is a bold line under the heading, o.doc a PDF to add to, and o.jpegs (a Map) with o.key keeps a picture's
+// pages so another copy of it isn't encoded again.
+function a4Pdf(J,img,pages,title,rest,o){o=o||{};let doc=o.doc;const T=o.note?10:4.5,saved=(o.jpegs&&o.jpegs.get(o.key))||[];
+  pages.forEach((p,i)=>{const f=a4Fit(p.w,p.h,T),M=f.M;
+    if(doc)doc.addPage("a4",f.or);else doc=new J({unit:"mm",format:"a4",orientation:f.or});
+    doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(80);const tail=pdfSafe(rest),room=f.PW-2*M-(pages.length>1?25:0)-doc.getTextWidth(tail);
+    doc.text(doc.splitTextToSize(pdfSafe(title),Math.max(room,20))[0]+tail,M,M+2.5);if(pages.length>1)doc.text("Page "+(i+1)+" of "+pages.length,f.PW-M,M+2.5,{align:"right"});
+    if(o.note){doc.setFont("helvetica","bold");doc.setFontSize(12);doc.setTextColor(0);doc.text(pdfSafe(o.note),M,M+8)}
+    if(!saved[i]){const c=document.createElement("canvas");c.width=p.w;c.height=p.h;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,p.w,p.h);g.drawImage(img,p.x,p.y,p.w,p.h,0,0,p.w,p.h);saved[i]=c.toDataURL("image/jpeg",0.9)}
+    doc.addImage(saved[i],"JPEG",(f.PW-f.w)/2,M+T,f.w,f.h,o.key?o.key+"-"+i:undefined,"FAST")});
+  if(o.jpegs)o.jpegs.set(o.key,saved);
   return doc}
+// the largest a picture w by h goes on A4 with 5mm margins and T mm of heading: tries it both ways round and uses the larger scale
+function a4Fit(w,h,T){const M=5,up=Math.min((210-2*M)/w,(297-2*M-T)/h),side=Math.min((297-2*M)/w,(210-2*M-T)/h),land=side>up,k=land?side:up;
+  return {or:land?"landscape":"portrait",PW:land?297:210,M,k,w:w*k,h:h*k}}
+// the part of a picture inside its near-white border, from its RGBA pixels, or null if it's all white. A speck doesn't count. pad keeps a little white.
+function trimBox(px,W,H,pad){const rows=new Uint32Array(H),cols=new Uint32Array(W);
+  for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i+=4)if(px[i+3]>40&&Math.min(px[i],px[i+1],px[i+2])<235){rows[y]++;cols[x]++}
+  const rMin=Math.max(1,W*.002),cMin=Math.max(1,H*.002);let t=0,b=H-1,l=0,r=W-1;
+  while(t<H&&rows[t]<rMin)t++;if(t===H)return null;while(b>t&&rows[b]<rMin)b--;while(l<W-1&&cols[l]<cMin)l++;while(r>l&&cols[r]<cMin)r--;
+  const x=Math.max(0,l-pad),y=Math.max(0,t-pad);return {x,y,w:Math.min(W-1,r+pad)-x+1,h:Math.min(H-1,b+pad)-y+1}}
+// the sheets a picture prints on: a journal piece's own A4 pages, or any other picture once, trimmed (read at up to 1600 pixels, which is plenty to find a border)
+function a4Sheets(id,img){const W=img.naturalWidth,H=img.naturalHeight,sp=a4Pages(id,W,H);if(sp)return sp;
+  try{const s=Math.min(1,1600/Math.max(W,H)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(W*s));c.height=Math.max(1,Math.round(H*s));const g=c.getContext("2d");g.drawImage(img,0,0,c.width,c.height);
+    const b=trimBox(g.getImageData(0,0,c.width,c.height).data,c.width,c.height,2);
+    if(b){const x=Math.floor(b.x/s),y=Math.floor(b.y/s);return [{x,y,w:Math.min(W-x,Math.ceil(b.w/s)),h:Math.min(H-y,Math.ceil(b.h/s))}]}}catch(e){}
+  return [{x:0,y:0,w:W,h:H}]}
 // ---- music reader: start ----
 // v8.8: the music with its marks drawn on, for Print with marking
 async function mkFlat(img){const W=img.naturalWidth,H=img.naturalHeight,c=document.createElement("canvas"),g=c.getContext("2d");c.width=W;c.height=H;g.fillStyle="#fff";g.fillRect(0,0,W,H);g.drawImage(img,0,0);
@@ -1553,16 +1574,10 @@ async function printMusic(marks){const img=$("mvB").querySelector("img");mvMenu(
   if(win){try{win.document.title="Making the PDF…";win.document.body.innerHTML='<p style="font:700 1.3rem sans-serif;padding:30px;text-align:center">Making the PDF…</p>'}catch(e){}}
   mvPrinting=true;
   try{const flat=marks&&mk&&mk.img===img&&mk.rec.items.length?await mkFlat(img):null,J=(await loadJsPdf()).jsPDF;
-    let src=flat?flat.toDataURL("image/jpeg",0.92):img.src,ft=(src.match(/^data:image\/(png|jpe?g)/i)||[])[1];
-    if(!ft){const c=document.createElement("canvas");c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext("2d").drawImage(img,0,0);src=c.toDataURL("image/png");ft="png"}
-    const title=$("mvT").textContent,sp=a4Pages(mvPic,img.naturalWidth,img.naturalHeight);let doc;
-    if(sp&&$("mvN").hidden)doc=a4Pdf(J,flat||img,sp,title+" - "+sub+" - "+pt);
-    else{doc=new J({unit:"mm",format:"a4"});const PW=210,PH=297,M=12,W=PW-2*M;let y=M;
-    doc.setFont("helvetica","bold");doc.setFontSize(16);doc.setTextColor(0);const tl=doc.splitTextToSize(pdfSafe(title),W);doc.text(tl,M,y+5);y+=tl.length*7+1;
-    doc.setFont("helvetica","normal");doc.setFontSize(10);doc.setTextColor(80);const sl=doc.splitTextToSize(pdfSafe(sub+" - "+pt),W);doc.text(sl,M,y+3);y+=sl.length*4.5+3;
-    if(!$("mvN").hidden){doc.setFont("helvetica","bold");doc.setFontSize(13);doc.setTextColor(0);doc.text(pdfSafe("No percussion part. "+$("mvN").querySelector("small").textContent),M,y+3);y+=7}
-    const k=Math.min(W/img.naturalWidth,(PH-M-10-y)/img.naturalHeight),w=img.naturalWidth*k,h=img.naturalHeight*k;
-    doc.addImage(src,/png/i.test(ft)?"PNG":"JPEG",M+(W-w)/2,y,w,h,undefined,"FAST")}
+    // a marked copy keeps its white border: trimming skips thin lines, so it could cut off a mark written in the margin
+    let pic=img;if(flat){pic=new Image();pic.src=flat.toDataURL("image/png");await pic.decode()}
+    const title=$("mvT").textContent,W=pic.naturalWidth,H=pic.naturalHeight,sheets=flat?a4Pages(mvPic,W,H)||[{x:0,y:0,w:W,h:H}]:a4Sheets(mvPic,pic),
+      doc=a4Pdf(J,pic,sheets,title," - "+sub+" - "+pt,{note:$("mvN").hidden?"":"No percussion part. "+$("mvN").querySelector("small").textContent});
     const url=URL.createObjectURL(doc.output("blob")),name=(pdfSafe(title).replace(/[\\/:*?"<>|]/g,"-").slice(0,80)||"music")+".pdf";
     let shown=false;if(win&&!win.closed){try{win.location.href=url;shown=true}catch(e){}}
     if(!shown){const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();showMsg("PDF saved","Look in your downloads to print it.")}
@@ -2264,7 +2279,7 @@ function setUpd(){const u=$("updNow"),b=$("refreshNow"),st=window.__bandStatus||
 (function(){
 "use strict";
 var KK="band.k",KD="band.data";
-window.__bandAppVer="11.2";
+window.__bandAppVer="11.3";
 var st={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 var $=function(id){return document.getElementById(id)};
 function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2)}).join("")})}
