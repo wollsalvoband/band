@@ -1341,8 +1341,28 @@ function mpBoxDone(){const el=typeof document!=="undefined"&&document.getElement
   el.innerHTML='<div class="mpt"><span class="svb" aria-hidden="true">'+ICON.in+'</span>All your music is saved</div><div>It will open even with no connection.</div>';el.hidden=false;
   clearTimeout(mpDoneT);mpDoneT=setTimeout(()=>{mpDoneT=0;el.hidden=true;el.classList.remove("done")},4000)}
 function mpNote(p,s){if(s>=iso(new Date()))mpWant.set(s+"|"+p,{p:p,s:s})}
-async function mpGet(mid,id,q){if(!mpOk())return "";try{const r=await (await caches.open(MP_C)).match(mpUrl(mid,id,q));return r?await r.text():""}catch(e){return ""}}
-async function mpPut(mid,id,q,src){if(!mpOk())return;try{await (await caches.open(MP_C)).put(mpUrl(mid,id,q),new Response(src));mpShow()}catch(e){}}
+// Reading a saved picture can be slow on a phone, so the next date's music is also kept in memory (mpMem, by saved address; mpWarm),
+// and the background work waits while a piece is being read to open (mpYield).
+const mpMem=new Map();let mpReading=null;
+const mpRead=async u=>{const r=await (await caches.open(MP_C)).match(u);return r?await r.text():""};
+async function mpGet(mid,id,q){if(!mpOk())return "";const u=mpUrl(mid,id,q),t=mpTimeStart(id),m=mpMem.get(u);if(m){mpTimeRead(t,"memory");return m}
+  const p=mpRead(u).catch(()=>"");mpReading=p;const src=await p;if(mpReading===p)mpReading=null;mpTimeRead(t,src?"phone":"online");return src}
+async function mpYield(){while(mpReading){const p=mpReading;try{await mpLimit(p,5000)}catch(e){if(mpReading===p)mpReading=null}}}
+async function mpPut(mid,id,q,src){if(!mpOk())return;const u=mpUrl(mid,id,q);if(mpMem.has(u))mpMem.set(u,src);
+  try{await (await caches.open(MP_C)).put(u,new Response(src));mpHave.add(u);mpShow()}catch(e){}}
+// the soonest date's saved music into memory, one piece at a time, at most 15 pieces. Anything else is let go.
+async function mpWarm(todo){const day=todo.length?todo[0].s.slice(0,10):"",L=todo.filter(t=>t.s.slice(0,10)===day).slice(0,15),want=new Set(L.map(t=>t.u));
+  for(const u of [...mpMem.keys()])if(!want.has(u))mpMem.delete(u);
+  for(const t of L){if(mpMem.has(t.u)||!mpHave.has(t.u))continue;await mpYield();
+    try{const src=await mpRead(t.u);if(src&&!mpMem.has(t.u)&&mpHave.has(t.u))mpMem.set(t.u,src)}catch(e){}}}
+// How long the last 20 openings took, kept only on this phone (band.mvTimes): how = where the music came from (memory, phone or online),
+// read = ms to look for the saved copy, total = ms until the picture had loaded, up = seconds since the app opened, busy = saving was running.
+let mpTm=null;
+const mpNow=()=>typeof performance!=="undefined"?performance.now():Date.now();
+function mpTimeStart(id){return mpTm={id:id,t0:mpNow(),busy:mpRun}}
+function mpTimeRead(t,how){t.how=how;t.read=Math.round(mpNow()-t.t0)}
+function mpTimeDone(id){const t=mpTm;mpTm=null;if(!t||!t.how||t.id!==id)return;
+  store.set("band.mvTimes",[{at:new Date().toISOString(),id:id,how:t.how,read:t.read,total:Math.round(mpNow()-t.t0),up:Math.round(t.t0/1000),busy:t.busy}].concat(store.get("band.mvTimes",[])).slice(0,20))}
 // v10.1: after a music push (D.musicAt is new to this phone) phones start 5 to 35 seconds after the data arrives, so they
 // don't all hit the server at once. Otherwise only a piece or two is missing, so it starts after 2 seconds.
 function mpSchedule(){if(!mpOk())return;if(mpRun){mpAgain=true;return}clearTimeout(mpT);clearTimeout(mpRetryT);
@@ -1353,18 +1373,21 @@ const mpLimit=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new 
 async function mpSync(){const m=me();if(mpRun||!m||!mpOk())return;mpRun=true;mpAgain=false;mpPause=false;mpCur="";mpTot=mpLeft=0;mpBoxOn=false;
   let failed=0;
   try{const c=await caches.open(MP_C),at=String(D.musicAt||"");
-    if(store.get("band.mpAt","")!==at){for(const k of await c.keys())await c.delete(k);mvCache.clear();store.set("band.mpAt",at)}
+    if(store.get("band.mpAt","")!==at){for(const k of await c.keys())await c.delete(k);mvCache.clear();mpMem.clear();store.set("band.mpAt",at)}
     const vw=isViewer(m),keep=new Set(),todo=[];
     // v10.1: soonest date first
     for(const w of [...mpWant.values()].sort((a,b)=>a.s<b.s?-1:a.s>b.s?1:0)){const q=vw?viewerPart(w.p):partOn(m,w.s);if(!q)continue;const u=mpUrl(m.id,w.p,q);
       if(!keep.has(u)){keep.add(u);todo.push({p:w.p,s:w.s,q:q,u:u})}}
-    for(const k of await c.keys())if(!keep.has(k.url))await c.delete(k);
-    const miss=[];for(const t of todo)if(!(await c.match(t.u))&&(mpFail.get(t.u)||0)<2)miss.push(t);
+    // what's saved comes from the list of addresses: looking up each piece would read its whole picture
+    await mpYield();const have=new Set();
+    for(const k of await c.keys())if(keep.has(k.url))have.add(k.url);else{await mpYield();await c.delete(k)}
+    const miss=todo.filter(t=>!have.has(t.u)&&(mpFail.get(t.u)||0)<2);
     mpTot=mpLeft=miss.length;mpBoxOn=miss.length>=2;
-    await mpShow();
+    await mpShow();await mpWarm(todo);
     for(const t of miss){if(navigator.onLine===false){mpPause=true;break}
       if(typeof document!=="undefined"&&document.visibilityState==="hidden")break;   // carries on when the app is back on screen
-      if(!(await c.match(t.u))){mpCur=t.u;await mpShow();let ok=false;
+      await mpYield();
+      if(!mpHave.has(t.u)){mpCur=t.u;await mpShow();let ok=false;
         try{const r=await mpLimit(window.__bandApi(Object.assign({api:"music",m:m.id,d:t.s,id:t.p},vw?{part:t.q}:{})),60000);
           if(r&&r.ok&&r.b64){const src=mvSrc(r);mvCache.set(t.p+"|"+t.q,src);await c.put(t.u,new Response(src));ok=true}}catch(e){}
         if(!ok){failed++;mpFail.set(t.u,(mpFail.get(t.u)||0)+1)}
@@ -1379,10 +1402,11 @@ const mpBusy=new Map();
 function mpFresh(mid,id,q,ask,old){const k=id+"|"+q;if(navigator.onLine===false)return Promise.resolve("");
   if(!mpBusy.has(k))mpBusy.set(k,(async()=>{try{const r=await window.__bandApi(ask);
       if(r&&r.ok&&r.b64){const src=mvSrc(r);mvCache.set(k,src);if(src!==old)await mpPut(mid,id,q,src);return src}
-      if(r&&r.error==="none"){await (await caches.open(MP_C)).delete(mpUrl(mid,id,q));mpShow()}}catch(e){}
+      if(r&&r.error==="none"){mpMem.delete(mpUrl(mid,id,q));await (await caches.open(MP_C)).delete(mpUrl(mid,id,q));mpShow()}}catch(e){}
     return ""})().finally(()=>mpBusy.delete(k)));
   return mpBusy.get(k).then(src=>src===old?"":src)}
 addEventListener("online",()=>mpSchedule());
+$("mvB").addEventListener("load",()=>{if(mvCur)mpTimeDone(mvCur.id)},true);   // a picture's load doesn't bubble, so it is caught on the way down
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")mpSchedule()});
 // ---- music reader: start ----
 // the parts in the menu: their own first, then the band's order (the order of the members who play them), then the rest A-Z.
@@ -2279,7 +2303,7 @@ function setUpd(){const u=$("updNow"),b=$("refreshNow"),st=window.__bandStatus||
 (function(){
 "use strict";
 var KK="band.k",KD="band.data";
-window.__bandAppVer="11.3";
+window.__bandAppVer="11.4";
 var st={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 var $=function(id){return document.getElementById(id)};
 function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2)}).join("")})}
